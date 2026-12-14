@@ -1,0 +1,2 @@
+Part_19__01 Part_20__01 Part_2__01 Part_3__01 Base__01 EyeAdaptor__01 2xBottomLidLever__01 2xTopLidLever__01 4xTopLidHorn__01 Base__02:BaseOuter VerticalHorn__01 VerticalLever__01 SnapEyemech_v20__01 SnapEyemech_v20__03:SnapEyemechB Part_9__01 Part_13__01
+--auto Part_8__01 Part_11__01 Part_12__01 Component74__01 EyeCorePivotHolder__01

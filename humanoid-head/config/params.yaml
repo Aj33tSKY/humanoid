@@ -1,0 +1,60 @@
+# Master parameters. Units: mm, degrees, kg unless stated.
+# conf: V=verified from source file/web, O=observed/interpreted from reference media, A=assumption (seed), T=to be tested
+# RULE: no code may hard-code a value that lives here. Changing a V/O value needs a written reason.
+
+scale_s: {value: 1.2, conf: A, source: "user 9 Dec: proportionate, fit-driven; seed from drawing 74.91 vs 63 mm IPD"}
+
+eye:
+  ipd:                    {value: 74.91, unit: mm,  conf: O, source: "Husk drawing B-B, between eye pivots"}
+  ball_radius:            {value: 15.0,  unit: mm,  conf: O, source: "Husk drawing R15"}
+  lid_inner_radius_ref:   {value: 15.29, unit: mm,  conf: O, source: "Husk drawing R15.29"}
+  lid_gap_fdm:            {value: 0.6,   unit: mm,  conf: T, source: "PLA/PETG FDM; set by tolerance coupon"}
+  lid_outer_radius:       {value: 20.0,  unit: mm,  conf: O, source: "Husk drawing R20"}
+  pan_range_deg:          {value: [-30, 30], conf: A}
+  tilt_range_deg:         {value: [-25, 20], conf: A}
+  upper_lid_range_deg:    {value: [0, 85],   conf: A}
+  lower_lid_range_deg:    {value: [0, 35],   conf: A}
+
+frame:
+  width:        {value: 163.21, unit: mm, conf: O, source: "Husk drawing front view"}
+  height:       {value: 221.88, unit: mm, conf: O, source: "Husk drawing front view"}
+  depth:        {value: 194.71, unit: mm, conf: O, source: "Husk drawing side view"}
+  rear_rack_width:  {value: 78.3,  unit: mm, conf: O, source: "Husk drawing B-B"}
+  rear_rack_height: {value: 41.45, unit: mm, conf: O, source: "Husk drawing A-A"}
+
+mouth:
+  # Mouth opening is shared between lower-lip/jaw drop and upper-lip lift (clip 3 observation)
+  jaw_open_max_deg:     {value: 28,   conf: A, source: "blueprint; to be re-split with upper-lip lift"}
+  speech_amp_deg:       {value: 6,    conf: A}
+  speech_freq_hz:       {value: 5,    conf: A}
+  link_coupler:         {value: 47.12, unit: mm, conf: O, source: "Husk drawing lower link span (seed only)"}
+  crank_radius:         {value: 25,   unit: mm, conf: A}
+  jaw_mass_kg:          {value: 0.20, conf: T, source: "MUST be measured on rig"}
+  jaw_cg_radius_mm:     {value: 85,   conf: T, source: "MUST be measured on rig"}
+
+head:
+  mass_kg_estimate:     {value: 1.4, conf: A, source: "plan 7.6; plan for 2.0"}
+  mass_kg_design:       {value: 2.0, conf: A}
+  cog_offset_mm:        {value: 40,  conf: T, source: "measure after weigh-in"}
+
+clearance:
+  plate_gap_static:         {value: 2.5, unit: mm, conf: A, source: "2.0-3.0 band"}
+  plate_min_static:         {value: 2.0, unit: mm, conf: A}
+  plate_min_dynamic:        {value: 1.0, unit: mm, conf: A}
+  mech_min:                 {value: 1.5, unit: mm, conf: A}
+  cable_min:                {value: 3.0, unit: mm, conf: A}
+  tol_stack_print:          {value: 0.2, unit: mm, conf: A, source: "per interface, RSS combine"}
+  transmission_angle_min_deg: {value: 40, conf: A, source: "four-bar design rule"}
+  stop_margin_deg:          {value: 2,  conf: A}
+  singularity_margin_deg:   {value: 10, conf: A}
+
+print:
+  # PLA + PETG only (user 9 Dec). PETG structural, PLA plates.
+  moving_clearance:  {value: 0.4, unit: mm, conf: T, source: "per side; set by coupon"}
+  press_fit:         {value: 0.15, unit: mm, conf: T}
+  m2_clear:          {value: 2.2, unit: mm, conf: T}
+  m3_clear:          {value: 3.3, unit: mm, conf: T}
+  plate_wall:        {value: 2.5, unit: mm, conf: A}
+  pla_max_service_c: {value: 50,  conf: A, source: "PLA softens ~55-60 C; keep away from warm servos"}
+  build_volume:      {value: [256, 256, 260], conf: V, source: "X2D single nozzle"}
+  build_volume_dual: {value: [235.5, 256, 256], conf: V, source: "X2D dual nozzle"}

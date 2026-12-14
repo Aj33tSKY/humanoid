@@ -1,0 +1,21 @@
+{
+ "wall": [],
+ "access": [
+  [
+   "horn screw",
+   [
+    "LipUpArm"
+   ],
+   "clear 10 of 30 mm",
+   [
+    "SmileUp_L"
+   ],
+   [
+    16.9,
+    12.0,
+    -48.0
+   ]
+  ]
+ ],
+ "secs": 12.9
+}

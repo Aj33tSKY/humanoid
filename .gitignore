@@ -1,0 +1,17 @@
+# environments / caches
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+*.blend1
+humanoid-head/logs/*
+!humanoid-head/logs/.gitkeep
+humanoid-head/manufacturing/smoke/
+
+# third-party material (kept local only; repo is public)
+Head_v2/
+reference_material/
+humanoid-head/headv3/out/blender/Screenshot*.png
+
+# large regenerable scratch
+humanoid-head/headv3/out/blender/plate_poc.blend

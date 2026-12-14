@@ -1,0 +1,602 @@
+{
+ "parts": {
+  "base": {
+   "bbox_mm": [
+    190.0,
+    70.0,
+    8.0
+   ],
+   "volume_cm3": 104.04,
+   "watertight": true,
+   "fits_x2d": true
+  },
+  "cheek_R": {
+   "bbox_mm": [
+    8.0,
+    110.0,
+    94.0
+   ],
+   "volume_cm3": 81.85,
+   "watertight": true,
+   "fits_x2d": true
+  },
+  "cheek_L": {
+   "bbox_mm": [
+    8.0,
+    110.0,
+    94.0
+   ],
+   "volume_cm3": 81.85,
+   "watertight": true,
+   "fits_x2d": true
+  },
+  "crossbar": {
+   "bbox_mm": [
+    136.0,
+    14.0,
+    8.0
+   ],
+   "volume_cm3": 15.23,
+   "watertight": true,
+   "fits_x2d": true
+  },
+  "shaft": {
+   "bbox_mm": [
+    144.0,
+    5.0,
+    5.0
+   ],
+   "volume_cm3": 2.83,
+   "watertight": true,
+   "fits_x2d": true
+  },
+  "servo_main": {
+   "bbox_mm": [
+    35.0,
+    45.0,
+    24.7
+   ],
+   "volume_cm3": 38.9,
+   "watertight": true,
+   "fits_x2d": true
+  },
+  "cradle": {
+   "bbox_mm": [
+    35.0,
+    49.0,
+    3.7
+   ],
+   "volume_cm3": 6.26,
+   "watertight": true,
+   "fits_x2d": true
+  },
+  "horn": {
+   "bbox_mm": [
+    3.0,
+    26.8,
+    31.3
+   ],
+   "volume_cm3": 1.14,
+   "watertight": true,
+   "fits_x2d": true
+  },
+  "coupler": {
+   "bbox_mm": [
+    3.0,
+    36.4,
+    21.2
+   ],
+   "volume_cm3": 0.95,
+   "watertight": true,
+   "fits_x2d": true
+  },
+  "arm_R": {
+   "bbox_mm": [
+    8.0,
+    123.1,
+    53.0
+   ],
+   "volume_cm3": 33.91,
+   "watertight": true,
+   "fits_x2d": true
+  },
+  "arm_L": {
+   "bbox_mm": [
+    8.0,
+    123.1,
+    53.0
+   ],
+   "volume_cm3": 34.06,
+   "watertight": true,
+   "fits_x2d": true
+  },
+  "lug_beam": {
+   "bbox_mm": [
+    26.6,
+    20.0,
+    20.0
+   ],
+   "volume_cm3": 2.9,
+   "watertight": true,
+   "fits_x2d": true
+  },
+  "bridge": {
+   "bbox_mm": [
+    116.0,
+    8.0,
+    24.0
+   ],
+   "volume_cm3": 22.27,
+   "watertight": true,
+   "fits_x2d": true
+  },
+  "chin_cup": {
+   "bbox_mm": [
+    100.0,
+    22.0,
+    24.0
+   ],
+   "volume_cm3": 52.8,
+   "watertight": true,
+   "fits_x2d": true
+  },
+  "lower_plates": {
+   "bbox_mm": [
+    91.0,
+    2.5,
+    18.0
+   ],
+   "volume_cm3": 3.92,
+   "watertight": true,
+   "fits_x2d": true
+  },
+  "upper_plate_R": {
+   "bbox_mm": [
+    4.0,
+    52.0,
+    36.0
+   ],
+   "volume_cm3": 7.46,
+   "watertight": true,
+   "fits_x2d": true
+  },
+  "upper_plate_L": {
+   "bbox_mm": [
+    4.0,
+    52.0,
+    36.0
+   ],
+   "volume_cm3": 7.46,
+   "watertight": true,
+   "fits_x2d": true
+  },
+  "upper_arm_R": {
+   "bbox_mm": [
+    4.0,
+    74.1,
+    37.6
+   ],
+   "volume_cm3": 6.6,
+   "watertight": true,
+   "fits_x2d": true
+  },
+  "upper_arm_L": {
+   "bbox_mm": [
+    4.0,
+    74.1,
+    37.6
+   ],
+   "volume_cm3": 6.62,
+   "watertight": true,
+   "fits_x2d": true
+  },
+  "upper_pad": {
+   "bbox_mm": [
+    81.8,
+    8.0,
+    25.5
+   ],
+   "volume_cm3": 16.69,
+   "watertight": true,
+   "fits_x2d": true
+  },
+  "palate": {
+   "bbox_mm": [
+    70.0,
+    52.0,
+    3.0
+   ],
+   "volume_cm3": 10.92,
+   "watertight": true,
+   "fits_x2d": true
+  },
+  "upper_plates": {
+   "bbox_mm": [
+    91.0,
+    2.5,
+    22.5
+   ],
+   "volume_cm3": 4.89,
+   "watertight": true,
+   "fits_x2d": true
+  },
+  "lip_servo": {
+   "bbox_mm": [
+    24.0,
+    23.0,
+    12.0
+   ],
+   "volume_cm3": 6.62,
+   "watertight": true,
+   "fits_x2d": true
+  },
+  "lip_bracket": {
+   "bbox_mm": [
+    21.5,
+    27.0,
+    10.0
+   ],
+   "volume_cm3": 5.8,
+   "watertight": true,
+   "fits_x2d": true
+  },
+  "lip_horn": {
+   "bbox_mm": [
+    3.0,
+    19.6,
+    17.0
+   ],
+   "volume_cm3": 0.48,
+   "watertight": true,
+   "fits_x2d": true
+  },
+  "lip_coupler": {
+   "bbox_mm": [
+    3.0,
+    22.2,
+    22.9
+   ],
+   "volume_cm3": 0.53,
+   "watertight": true,
+   "fits_x2d": true
+  }
+ },
+ "linkage": {
+  "jaw_operating": {
+   "min_transmission_deg": 72.26801008487101,
+   "speed_ratio_min": 0.9805637110887346,
+   "speed_ratio_max": 1.019822193746677,
+   "crank_sweep_deg": 27.899692969647646,
+   "stop_range_deg": [
+    -0.4000000000000057,
+    31.659231866483125
+   ]
+  },
+  "jaw_incl_stops": {
+   "min_transmission_deg": 70.62885144442538,
+   "speed_ratio_min": 0.97678290519019,
+   "speed_ratio_max": 1.019822193746677,
+   "crank_sweep_deg": 32.0,
+   "stop_range_deg": [
+    -0.4000000000000057,
+    31.659231866483125
+   ]
+  },
+  "lip_operating": {
+   "min_transmission_deg": 83.5667307551338,
+   "speed_ratio_min": 0.9982840162738285,
+   "speed_ratio_max": 1.001718940230603,
+   "crank_sweep_deg": 11.999966705467557,
+   "stop_range_deg": [
+    -0.4000000000000057,
+    13.60153628050486
+   ]
+  },
+  "lip_incl_stops": {
+   "min_transmission_deg": 82.18994479012729,
+   "speed_ratio_min": 0.9982840162738285,
+   "speed_ratio_max": 1.001718940230603,
+   "crank_sweep_deg": 14.0,
+   "stop_range_deg": [
+    -0.4000000000000057,
+    13.60153628050486
+   ]
+  },
+  "max_coupler_length_error_mm": 9.28110090114842e-07
+ },
+ "clearance": {
+  "closed_pose_min_by_pair": {
+   "base|horn": 9.02,
+   "base|coupler": 31.31,
+   "base|arm_R": 33.21,
+   "base|arm_L": 33.21,
+   "base|lug_beam": 38.04,
+   "base|bridge": 72.62,
+   "base|chin_cup": 59.14,
+   "base|lower_plates": 82.35,
+   "base|upper_arm_R": 71.97,
+   "base|upper_arm_L": 71.97,
+   "base|upper_pad": 86.68,
+   "base|palate": 57.01,
+   "base|upper_plates": 93.01,
+   "base|lip_horn": 102.13,
+   "base|lip_coupler": 84.33,
+   "cheek_R|horn": 41.2,
+   "cheek_R|coupler": 37.4,
+   "cheek_R|arm_R": 2.0,
+   "cheek_R|arm_L": 110.0,
+   "cheek_R|lug_beam": 10.0,
+   "cheek_R|bridge": 7.28,
+   "cheek_R|chin_cup": 10.0,
+   "cheek_R|lower_plates": 20.86,
+   "cheek_R|upper_arm_R": 19.1,
+   "cheek_R|upper_arm_L": 96.9,
+   "cheek_R|upper_pad": 20.34,
+   "cheek_R|palate": 25.0,
+   "cheek_R|upper_plates": 20.86,
+   "cheek_R|lip_horn": 28.34,
+   "cheek_R|lip_coupler": 23.9,
+   "cheek_L|horn": 75.8,
+   "cheek_L|coupler": 79.6,
+   "cheek_L|arm_R": 110.0,
+   "cheek_L|arm_L": 2.0,
+   "cheek_L|lug_beam": 83.4,
+   "cheek_L|bridge": 7.28,
+   "cheek_L|chin_cup": 10.0,
+   "cheek_L|lower_plates": 20.86,
+   "cheek_L|upper_arm_R": 96.9,
+   "cheek_L|upper_arm_L": 19.1,
+   "cheek_L|upper_pad": 20.34,
+   "cheek_L|palate": 25.0,
+   "cheek_L|upper_plates": 20.86,
+   "cheek_L|lip_horn": 89.5,
+   "cheek_L|lip_coupler": 93.1,
+   "crossbar|horn": 47.69,
+   "crossbar|coupler": 37.57,
+   "crossbar|arm_R": 8.06,
+   "crossbar|arm_L": 8.06,
+   "crossbar|lug_beam": 30.12,
+   "crossbar|bridge": 80.5,
+   "crossbar|chin_cup": 87.73,
+   "crossbar|lower_plates": 87.73,
+   "crossbar|upper_arm_R": 5.9,
+   "crossbar|upper_arm_L": 5.9,
+   "crossbar|upper_pad": 72.39,
+   "crossbar|palate": 36.06,
+   "crossbar|upper_plates": 80.69,
+   "crossbar|lip_horn": 16.93,
+   "crossbar|lip_coupler": 7.39,
+   "shaft|horn": 34.48,
+   "shaft|coupler": 18.0,
+   "shaft|lug_beam": 11.46,
+   "shaft|bridge": 91.65,
+   "shaft|chin_cup": 92.33,
+   "shaft|lower_plates": 99.48,
+   "shaft|upper_arm_R": 27.13,
+   "shaft|upper_arm_L": 27.13,
+   "shaft|upper_pad": 89.51,
+   "shaft|palate": 39.88,
+   "shaft|upper_plates": 97.51,
+   "shaft|lip_horn": 45.65,
+   "shaft|lip_coupler": 28.62,
+   "servo_main|horn": 0.8,
+   "servo_main|coupler": 6.4,
+   "servo_main|arm_R": 35.48,
+   "servo_main|arm_L": 30.56,
+   "servo_main|lug_beam": 17.8,
+   "servo_main|bridge": 77.0,
+   "servo_main|chin_cup": 69.0,
+   "servo_main|lower_plates": 85.19,
+   "servo_main|upper_arm_R": 53.42,
+   "servo_main|upper_arm_L": 51.57,
+   "servo_main|upper_pad": 81.48,
+   "servo_main|palate": 36.54,
+   "servo_main|upper_plates": 89.08,
+   "servo_main|lip_horn": 79.14,
+   "servo_main|lip_coupler": 60.63,
+   "cradle|horn": 5.42,
+   "cradle|coupler": 28.2,
+   "cradle|arm_R": 46.26,
+   "cradle|arm_L": 42.6,
+   "cradle|lug_beam": 41.26,
+   "cradle|bridge": 78.85,
+   "cradle|chin_cup": 67.0,
+   "cradle|lower_plates": 88.37,
+   "cradle|upper_arm_R": 74.2,
+   "cradle|upper_arm_L": 72.88,
+   "cradle|upper_pad": 90.89,
+   "cradle|palate": 56.27,
+   "cradle|upper_plates": 97.6,
+   "cradle|lip_horn": 101.53,
+   "cradle|lip_coupler": 83.61,
+   "horn|coupler": 0.8,
+   "horn|arm_R": 31.2,
+   "horn|arm_L": 65.8,
+   "horn|lug_beam": 18.77,
+   "horn|bridge": 67.26,
+   "horn|chin_cup": 59.74,
+   "horn|lower_plates": 75.26,
+   "horn|upper_plate_R": 31.2,
+   "horn|upper_plate_L": 62.01,
+   "horn|upper_arm_R": 39.57,
+   "horn|upper_arm_L": 63.37,
+   "horn|upper_pad": 69.77,
+   "horn|palate": 23.05,
+   "horn|upper_plates": 77.53,
+   "horn|lip_servo": 65.69,
+   "horn|lip_bracket": 55.69,
+   "horn|lip_horn": 65.32,
+   "horn|lip_coupler": 47.13,
+   "coupler|arm_R": 27.4,
+   "coupler|arm_L": 69.6,
+   "coupler|lug_beam": 0.8,
+   "coupler|bridge": 67.25,
+   "coupler|chin_cup": 59.74,
+   "coupler|lower_plates": 75.25,
+   "coupler|upper_plate_R": 23.56,
+   "coupler|upper_plate_L": 63.7,
+   "coupler|upper_arm_R": 37.99,
+   "coupler|upper_arm_L": 66.56,
+   "coupler|upper_pad": 69.77,
+   "coupler|palate": 23.05,
+   "coupler|upper_plates": 77.53,
+   "coupler|lip_servo": 58.68,
+   "coupler|lip_bracket": 48.73,
+   "coupler|lip_horn": 64.71,
+   "coupler|lip_coupler": 44.9,
+   "arm_R|upper_plate_R": 3.0,
+   "arm_R|upper_plate_L": 93.0,
+   "arm_R|upper_arm_R": 9.1,
+   "arm_R|upper_arm_L": 86.9,
+   "arm_R|upper_pad": 9.1,
+   "arm_R|palate": 15.0,
+   "arm_R|upper_plates": 4.85,
+   "arm_R|lip_servo": 35.81,
+   "arm_R|lip_bracket": 30.68,
+   "arm_R|lip_horn": 35.15,
+   "arm_R|lip_coupler": 17.7,
+   "arm_L|upper_plate_R": 93.0,
+   "arm_L|upper_plate_L": 3.0,
+   "arm_L|upper_arm_R": 86.9,
+   "arm_L|upper_arm_L": 9.1,
+   "arm_L|upper_pad": 9.1,
+   "arm_L|palate": 15.0,
+   "arm_L|upper_plates": 4.85,
+   "arm_L|lip_servo": 61.57,
+   "arm_L|lip_bracket": 57.07,
+   "arm_L|lip_horn": 84.92,
+   "arm_L|lip_coupler": 83.82,
+   "lug_beam|upper_plate_R": 3.7,
+   "lug_beam|upper_plate_L": 67.5,
+   "lug_beam|upper_arm_R": 35.51,
+   "lug_beam|upper_arm_L": 74.37,
+   "lug_beam|upper_pad": 89.29,
+   "lug_beam|palate": 38.74,
+   "lug_beam|upper_plates": 97.14,
+   "lug_beam|lip_servo": 53.25,
+   "lug_beam|lip_bracket": 45.1,
+   "lug_beam|lip_horn": 59.41,
+   "lug_beam|lip_coupler": 38.55,
+   "bridge|upper_plate_R": 34.93,
+   "bridge|upper_plate_L": 34.93,
+   "bridge|upper_arm_R": 3.0,
+   "bridge|upper_arm_L": 3.0,
+   "bridge|upper_pad": 3.0,
+   "bridge|palate": 3.0,
+   "bridge|upper_plates": 3.0,
+   "bridge|lip_servo": 74.28,
+   "bridge|lip_bracket": 65.86,
+   "bridge|lip_horn": 65.47,
+   "bridge|lip_coupler": 65.26,
+   "chin_cup|upper_plate_R": 41.23,
+   "chin_cup|upper_plate_L": 41.23,
+   "chin_cup|upper_arm_R": 27.0,
+   "chin_cup|upper_arm_L": 27.0,
+   "chin_cup|upper_pad": 27.0,
+   "chin_cup|palate": 27.0,
+   "chin_cup|upper_plates": 27.0,
+   "chin_cup|lip_servo": 89.07,
+   "chin_cup|lip_bracket": 79.4,
+   "chin_cup|lip_horn": 80.98,
+   "chin_cup|lip_coupler": 76.36,
+   "lower_plates|upper_plate_R": 42.76,
+   "lower_plates|upper_plate_L": 42.76,
+   "lower_plates|upper_arm_R": 3.0,
+   "lower_plates|upper_arm_L": 3.0,
+   "lower_plates|upper_pad": 3.0,
+   "lower_plates|palate": 8.54,
+   "lower_plates|upper_plates": 3.0,
+   "lower_plates|lip_servo": 79.98,
+   "lower_plates|lip_bracket": 72.01,
+   "lower_plates|lip_horn": 71.03,
+   "lower_plates|lip_coupler": 71.03,
+   "upper_plate_R|upper_arm_L": 79.9,
+   "upper_plate_R|upper_pad": 34.06,
+   "upper_plate_R|palate": 8.25,
+   "upper_plate_R|upper_plates": 42.0,
+   "upper_plate_R|lip_horn": 11.42,
+   "upper_plate_R|lip_coupler": 6.9,
+   "upper_plate_L|upper_arm_R": 79.9,
+   "upper_plate_L|upper_pad": 34.06,
+   "upper_plate_L|palate": 8.25,
+   "upper_plate_L|upper_plates": 42.0,
+   "upper_plate_L|lip_horn": 72.41,
+   "upper_plate_L|lip_coupler": 76.1,
+   "upper_arm_R|lip_servo": 15.79,
+   "upper_arm_R|lip_bracket": 11.89,
+   "upper_arm_R|lip_horn": 10.81,
+   "upper_arm_R|lip_coupler": 0.8,
+   "upper_arm_L|lip_servo": 43.51,
+   "upper_arm_L|lip_bracket": 41.04,
+   "upper_arm_L|lip_horn": 66.92,
+   "upper_arm_L|lip_coupler": 70.0,
+   "upper_pad|lip_servo": 57.02,
+   "upper_pad|lip_bracket": 51.39,
+   "upper_pad|lip_horn": 47.82,
+   "upper_pad|lip_coupler": 47.82,
+   "palate|lip_servo": 48.0,
+   "palate|lip_bracket": 38.0,
+   "palate|lip_horn": 42.0,
+   "palate|lip_coupler": 27.5,
+   "upper_plates|lip_servo": 65.52,
+   "upper_plates|lip_bracket": 59.93,
+   "upper_plates|lip_horn": 56.32,
+   "upper_plates|lip_coupler": 56.32,
+   "lip_servo|lip_horn": 0.8,
+   "lip_servo|lip_coupler": 4.99,
+   "lip_bracket|lip_horn": 3.8,
+   "lip_bracket|lip_coupler": 7.6,
+   "lip_horn|lip_coupler": 0.8
+  },
+  "nominal": {
+   "n_poses": 406,
+   "violations": 0,
+   "truncated": false,
+   "worst_pairs_mm": {
+    "upper_arm_R|lip_coupler": 0.8,
+    "coupler|lug_beam": 0.8,
+    "horn|coupler": 0.8,
+    "lip_servo|lip_horn": 0.8,
+    "servo_main|horn": 0.8,
+    "lip_horn|lip_coupler": 0.8,
+    "lower_plates|upper_plates": 1.85,
+    "bridge|upper_plates": 1.88
+   },
+   "first_violations": []
+  },
+  "tolerance_stack_0.2mm": {
+   "n_poses": 406,
+   "violations": 0,
+   "truncated": false,
+   "worst_pairs_mm": {
+    "upper_arm_R|lip_coupler": 0.8,
+    "coupler|lug_beam": 0.8,
+    "horn|coupler": 0.8,
+    "lip_servo|lip_horn": 0.8,
+    "servo_main|horn": 0.8,
+    "lip_horn|lip_coupler": 0.8,
+    "lower_plates|upper_plates": 1.85,
+    "bridge|upper_plates": 1.88
+   },
+   "first_violations": []
+  }
+ },
+ "mass": {
+  "jaw_group_kg_est": 0.109,
+  "jaw_cog_closed_mm_(x,y,z)": [
+   0.7,
+   71.6,
+   -37.6
+  ],
+  "gravity_torque_max_Nm": 0.076,
+  "dynamic_torque_Nm_speech": 0.086,
+  "peak_total_Nm": 0.162,
+  "peak_velocity_dps": 188.0,
+  "assumption": "effective densities PETG 0.5 fill, PLA plates 0.9; chin cup 45 g override; replace with weighed values",
+  "servo_check_sts3215_12v": {
+   "usable_35pct_Nm": 1.03,
+   "needed_with_2x_margin_Nm": 0.32,
+   "torque_ok": true
+  }
+ }
+}

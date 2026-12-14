@@ -1,0 +1,46 @@
+moving with jaw: ['Component1__01', 'Hex_socket_head_cap_screw_M2_5x0_45_x_8__04', 'Hex_socket_head_cap_screw_M2_5x0_45_x_8__05', 'Hex_socket_head_cap_screw_M2x0_40_x_6__01', 'Hex_socket_head_cap_screw_M2x0_40_x_6__02', 'Hex_socket_head_cap_screw_M2x0_40_x_6__04', 'Hex_socket_head_cap_screw_M2x0_40_x_6__06', 'Hex_socket_head_cap_screw_M2x0_40_x_6__07', 'Hex_socket_head_cap_screw_M2x0_40_x_6__09', 'Hex_socket_head_cap_screw_M2x0_40_x_6__13', 'Hex_socket_head_cap_screw_M2x0_40_x_6__14', 'Hex_socket_head_cap_screw_M2x0_40_x_6__15', 'Hex_socket_head_cap_screw_M2x0_40_x_6__16', 'Hex_socket_head_cap_screw_M2x0_40_x_6__17', 'Hex_socket_head_cap_screw_M2x0_40_x_6__18', 'Hex_socket_head_cap_screw_M2x0_40_x_6__20', 'Hex_socket_head_cap_screw_M2x0_40_x_6__22', 'Hex_socket_head_cap_screw_M4x0_70_x_8__01', 'Hex_socket_head_cap_screw_M4x0_70_x_8__02', 'Hex_socket_head_cap_screw_M4x0_70_x_8__03', 'Hex_socket_head_cap_screw_M4x0_70_x_8__04', 'JawBase__01', 'JawLink__01', 'LowerLeftLip__01', 'M4Insert__01', 'M4Insert__02', 'MG90s_servo_FIX_v1_Mirror__03', 'MG90s_servo_FIX_v1_Mirror__08', 'MG90s_servo_FIX_v1_Mirror__11', 'MG996R_v6__01', 'Part_19__01', 'Part_1__01', 'Part_1__02', 'Part_1__03', 'Part_1__04', 'Part_20__01', 'Part_21__01', 'Part_27__01', 'Part_28__01', 'Part_33__01', 'Part_38__01']
+
+== ORIGINAL: pairs whose overlap grows > 5 mm3 above the closed pose (0 deg) ==
+  JawBase__01                      vs Part_37__01                      base    0.0  worst    22.9 at  -5.0 deg
+  JawBase__01                      vs TopBase__01                      base    0.0  worst   226.9 at  -5.0 deg
+  JawLink__01                      vs TopBase__01                      base    0.0  worst    46.5 at  -5.0 deg
+  M4Insert__01                     vs MG90s_servo_FIX_v1_Mirror__10    base    0.0  worst    85.4 at  -5.0 deg
+  M4Insert__01                     vs TopBase__01                      base  118.6  worst   144.9 at  -5.0 deg
+  MG90s_servo_FIX_v1_Mirror__08    vs Part_37__01                      base    0.0  worst    58.9 at  -5.0 deg
+  MG90s_servo_FIX_v1_Mirror__08    vs Part_39__01                      base    0.0  worst    32.5 at  -5.0 deg
+  MG90s_servo_FIX_v1_Mirror__11    vs MG90s_servo_FIX_v1_Mirror__06    base    0.0  worst     8.4 at  -5.0 deg
+  Part_1__02                       vs MG90s_servo_FIX_v1_Mirror__06    base    0.0  worst    17.8 at +25.0 deg
+  Part_1__02                       vs MG90s_servo_FIX_v1_Mirror__07    base    0.0  worst    17.8 at +25.0 deg
+  Part_1__02                       vs TopBase__01                      base    0.0  worst   494.0 at +25.0 deg
+  Part_1__03                       vs MG90s_servo_FIX_v1_Mirror__06    base    0.0  worst   496.4 at +30.0 deg
+  Part_1__03                       vs MG90s_servo_FIX_v1_Mirror__07    base    0.0  worst   495.8 at +30.0 deg
+  Part_1__03                       vs TopBase__01                      base  380.0  worst  4736.0 at  -5.0 deg
+  Part_33__01                      vs TopBase__01                      base    0.0  worst    44.0 at  -5.0 deg
+  Part_38__01                      vs Part_39__01                      base    0.0  worst    47.2 at  -5.0 deg
+
+== CLEAN PARTS SWAPPED IN: pairs whose overlap grows > 5 mm3 above the closed pose (0 deg) ==
+  JawBase__01                      vs Part_37__01                      base    0.0  worst    38.5 at  -5.0 deg
+  JawBase__01                      vs TopBase__01                      base    0.0  worst   224.2 at  -5.0 deg
+  JawLink__01                      vs TopBase__01                      base    1.5  worst    75.2 at  -5.0 deg
+  M4Insert__01                     vs MG90s_servo_FIX_v1_Mirror__10    base    0.0  worst    85.4 at  -5.0 deg
+  M4Insert__01                     vs TopBase__01                      base  118.6  worst   144.9 at  -5.0 deg
+  MG90s_servo_FIX_v1_Mirror__08    vs Part_37__01                      base    0.0  worst    58.9 at  -5.0 deg
+  MG90s_servo_FIX_v1_Mirror__08    vs Part_39__01                      base    0.0  worst    32.5 at  -5.0 deg
+  MG90s_servo_FIX_v1_Mirror__11    vs MG90s_servo_FIX_v1_Mirror__06    base    0.0  worst     8.4 at  -5.0 deg
+  Part_1__02                       vs MG90s_servo_FIX_v1_Mirror__06    base    0.0  worst    17.8 at +25.0 deg
+  Part_1__02                       vs MG90s_servo_FIX_v1_Mirror__07    base    0.0  worst    17.8 at +25.0 deg
+  Part_1__02                       vs TopBase__01                      base    0.0  worst   494.0 at +25.0 deg
+  Part_1__03                       vs MG90s_servo_FIX_v1_Mirror__06    base    0.0  worst   496.4 at +30.0 deg
+  Part_1__03                       vs MG90s_servo_FIX_v1_Mirror__07    base    0.0  worst   495.8 at +30.0 deg
+  Part_1__03                       vs TopBase__01                      base  380.0  worst  4736.0 at  -5.0 deg
+  Part_33__01                      vs TopBase__01                      base    0.0  worst    44.0 at  -5.0 deg
+  Part_38__01                      vs Part_39__01                      base    0.0  worst    47.2 at  -5.0 deg
+
+== clean vs original, pairs involving a rebuilt part (max overlap over the sweep, mm3) ==
+  JawBase__01                  vs Component2__02               orig     0.0  clean     0.4
+  JawBase__01                  vs MG90s_servo_FIX_v1_Mirror__06 orig     4.0  clean     4.0
+  JawBase__01                  vs MG90s_servo_FIX_v1_Mirror__07 orig     4.4  clean     4.2
+  JawBase__01                  vs Part_37__01                  orig    22.9  clean    38.5  <-- worse
+  JawBase__01                  vs TopBase__01                  orig   226.9  clean   224.2
+  JawLink__01                  vs Hex_socket_head_cap_screw_M4x0_70_x_16__02 orig     0.2  clean     1.1
+  JawLink__01                  vs TopBase__01                  orig    46.5  clean    75.2  <-- worse

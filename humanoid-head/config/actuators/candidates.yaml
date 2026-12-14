@@ -1,0 +1,68 @@
+# Actuator candidate specs. NOTHING here is selected. status: candidate | bench-tested | rejected | selected
+# conf: V = from a web source below (retailer/manufacturer pages, not yet bench-verified); A = assumed
+# Rule: never choose from stall torque alone; fill the bench_* fields from tests/bench before selecting.
+
+sts3215_7v4:
+  maker: Feetech
+  status: candidate
+  bus: serial half-duplex TTL
+  voltage_v: [4, 7.4]
+  stall_torque_kgcm: {at_6v: 16.5, at_7v4: 19.5}
+  stall_current_a: 2.5
+  rated_current_a: 0.65
+  dims_mm: [45.0, 24.7, 35.0]     # L x W x H approx
+  weight_g: 55
+  spline: 25T
+  conf: V
+  sources:
+    - https://docs.waveshare.com/ST3215_Servo
+    - https://www.dfrobot.com/product-2961.html
+  caveat: "Sub-model codes with different gear materials exist; check exact model code"
+  bench_speed_dps: null
+  bench_jitter_deg: null
+  bench_temp_rise_c: null
+
+sts3215_12v:
+  maker: Feetech
+  status: candidate
+  bus: serial half-duplex TTL
+  voltage_v: [6, 12.6]
+  stall_torque_kgcm: {at_12v: 30}
+  stall_current_a: 2.7
+  rated_current_a: 0.9
+  dims_mm: [45.0, 24.7, 35.0]
+  weight_g: 55
+  conf: V
+  sources:
+    - https://docs.waveshare.com/ST3215_Servo
+    - https://eu.robotshop.com/products/feetech-12v-30kgcm-magnetic-encoding-servo-sts3215
+  bench_speed_dps: null
+
+xl330_m288:
+  maker: ROBOTIS Dynamixel
+  status: candidate
+  bus: Dynamixel TTL protocol 2.0
+  voltage_v: [3.7, 6.0]
+  stall_torque_nm: {at_5v: 0.52}
+  stall_current_a: 1.47
+  noload_rpm_at_5v: 103
+  dims_mm: [34.0, 20.0, 26.0]
+  weight_g: 18
+  conf: V
+  sources:
+    - https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/
+  caveat: "Retailer listings disagree on some figures; confirm on e-Manual"
+
+es08ma2:
+  maker: EMAX
+  status: candidate
+  bus: PWM 50 Hz (ANALOG, not digital)
+  voltage_v: [4.8, 6.0]
+  speed_s_per_60deg: {at_4v8: 0.12, at_6v: 0.10}
+  stall_torque_kgcm: {at_4v8: 1.6, at_6v: 2.0}
+  dims_mm: [23.0, 12.0, 24.0]     # ASSUMED envelope; confirm from datasheet/caliper before any pocket is frozen
+  weight_g: 12
+  conf: A
+  sources:
+    - https://www.getfpv.com/electronics/servos/emax-es08ma-ii-12g-mini-metal-gear-analog-servo-for-rc-model.html
+  caveat: "Analog servos hunt/buzz at hold; consider a digital metal-gear micro servo of the same footprint"

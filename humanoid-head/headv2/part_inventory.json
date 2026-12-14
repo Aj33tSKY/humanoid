@@ -1,0 +1,235 @@
+{
+ "designs": {
+  "2xBottomLidLever": [
+   "2xBottomLidLever__01",
+   "2xBottomLidLever__02",
+   "2xBottomLidLever__03"
+  ],
+  "2xTopLidLever": [
+   "2xTopLidLever__01",
+   "2xTopLidLever__02"
+  ],
+  "4xTopLidHorn": [
+   "4xTopLidHorn__01",
+   "4xTopLidHorn__02",
+   "4xTopLidHorn__03",
+   "4xTopLidHorn__04"
+  ],
+  "Base": [
+   "Base__01",
+   "Base__02",
+   "Base__03",
+   "Base__04"
+  ],
+  "CheekBone": [
+   "CheekBone__01"
+  ],
+  "Component74": [
+   "Component74__01",
+   "Component74__02"
+  ],
+  "EyeAdaptor": [
+   "EyeAdaptor__01",
+   "EyeAdaptor__02"
+  ],
+  "EyeCorePivotHolder": [
+   "EyeCorePivotHolder__01"
+  ],
+  "FanBracket": [
+   "FanBracket__01"
+  ],
+  "FrontPlate": [
+   "FrontPlate__01"
+  ],
+  "FrontVent": [
+   "FrontVent__01"
+  ],
+  "JawBase": [
+   "JawBase__01"
+  ],
+  "JawLink": [
+   "JawLink__01"
+  ],
+  "LidBR": [
+   "LidBR__01",
+   "LidBR__02"
+  ],
+  "LidTR": [
+   "LidTR__01",
+   "LidTR__02"
+  ],
+  "LowerLeftLip": [
+   "LowerLeftLip__01"
+  ],
+  "Part_11": [
+   "Part_11__01"
+  ],
+  "Part_12": [
+   "Part_12__01"
+  ],
+  "Part_13": [
+   "Part_13__01"
+  ],
+  "Part_14": [
+   "Part_14__01"
+  ],
+  "Part_19": [
+   "Part_19__01"
+  ],
+  "Part_1": [
+   "Part_1__01",
+   "Part_1__02",
+   "Part_1__03",
+   "Part_1__04"
+  ],
+  "Part_20": [
+   "Part_20__01"
+  ],
+  "Part_21": [
+   "Part_21__01"
+  ],
+  "Part_27": [
+   "Part_27__01"
+  ],
+  "Part_28": [
+   "Part_28__01"
+  ],
+  "Part_29": [
+   "Part_29__01"
+  ],
+  "Part_2": [
+   "Part_2__01",
+   "Part_2__02",
+   "Part_2__03",
+   "Part_2__04"
+  ],
+  "Part_30": [
+   "Part_30__01"
+  ],
+  "Part_31": [
+   "Part_31__01"
+  ],
+  "Part_32": [
+   "Part_32__01"
+  ],
+  "Part_33": [
+   "Part_33__01"
+  ],
+  "Part_34": [
+   "Part_34__01"
+  ],
+  "Part_35": [
+   "Part_35__01"
+  ],
+  "Part_36": [
+   "Part_36__01"
+  ],
+  "Part_37": [
+   "Part_37__01"
+  ],
+  "Part_38": [
+   "Part_38__01"
+  ],
+  "Part_39": [
+   "Part_39__01"
+  ],
+  "Part_3": [
+   "Part_3__01",
+   "Part_3__02",
+   "Part_3__03",
+   "Part_3__04"
+  ],
+  "Part_40": [
+   "Part_40__01"
+  ],
+  "Part_41": [
+   "Part_41__01"
+  ],
+  "Part_42": [
+   "Part_42__01"
+  ],
+  "Part_43": [
+   "Part_43__01"
+  ],
+  "Part_4": [
+   "Part_4__01"
+  ],
+  "Part_8": [
+   "Part_8__01"
+  ],
+  "Part_9": [
+   "Part_9__01"
+  ],
+  "RearPlate": [
+   "RearPlate__01"
+  ],
+  "RearVent": [
+   "RearVent__01"
+  ],
+  "SkullFrame": [
+   "SkullFrame__01"
+  ],
+  "SnapEyemech_v20": [
+   "SnapEyemech_v20__01",
+   "SnapEyemech_v20__02",
+   "SnapEyemech_v20__03",
+   "SnapEyemech_v20__04"
+  ],
+  "TopBase": [
+   "TopBase__01"
+  ],
+  "ULLLinkA": [
+   "ULLLinkA__01"
+  ],
+  "ULLLinkB": [
+   "ULLLinkB__01"
+  ],
+  "UpperLeftLip": [
+   "UpperLeftLip__01"
+  ],
+  "VerticalHorn": [
+   "VerticalHorn__01"
+  ],
+  "VerticalLever": [
+   "VerticalLever__01"
+  ]
+ },
+ "twins": {
+  "Part_33": [
+   "JawLink",
+   -0.12
+  ],
+  "Part_14": [
+   "Part_11",
+   0.0
+  ],
+  "Part_40": [
+   "Part_29",
+   1.1
+  ],
+  "Part_41": [
+   "Part_30",
+   1.1
+  ],
+  "Part_42": [
+   "Part_31",
+   0.0
+  ],
+  "Part_43": [
+   "Part_32",
+   0.0
+  ],
+  "UpperLeftLip": [
+   "Part_34",
+   0.0
+  ],
+  "ULLLinkA": [
+   "Part_35",
+   -0.5
+  ],
+  "ULLLinkB": [
+   "Part_36",
+   -0.5
+  ]
+ }
+}

@@ -1,0 +1,63 @@
+# Mouth rig design inputs. mm / deg. Rig frame: origin = jaw hinge axis (along X); +Y forward; +Z up; base top at z = base_top.
+# jaw_linkage / lip_linkage numbers are OUTPUT of sim/linkage_search.py (computed, not guessed); everything else is [A] seed.
+# Servo shaft positions assume the shaft is on the HEIGHT axis of the servo body (standard servo layout) -- verify vs real STEP/caliper.
+
+base_top: -150
+base: {x: [-95, 95], y: [-60, 150], t: 8}
+
+jaw_linkage:      # crank (servo horn) -> coupler -> lug on jaw arm; rocker pivot B = hinge (0,0)
+  A: [0.0, -90.0]            # servo shaft (y, z)
+  r_crank: 40.0
+  L_coupler: 47.12           # = Husk drawing lower-link span (seed)
+  r_rocker: 40.0             # hinge -> lug radius
+  branch: -1
+  theta_start: 102.0
+  theta_end: 134.0
+  margin_deg: 0.4            # CLOSED-end hard stop sits 0.4 deg past soft-zero (plate gap is only ~3 mm); open end gets the rest of the window
+  op_range_deg: [0, 28]
+  opening_sign: -1
+
+lip_linkage:      # upper-lip carrier pivot U; lifts front by rotating +beta about X
+  U: [62.0, 28.0]
+  A: [57.0, 63.0]            # micro-servo shaft (y, z)  (search result A_rel=(-5,+35) from U)
+  r_crank: 14.0
+  L_coupler: 22.0
+  r_rocker: 14.0
+  branch: -1
+  theta_start: 309.0
+  theta_end: 323.0
+  margin_deg: 0.4
+  op_range_deg: [0, 12]
+  opening_sign: 1
+
+hinge: {shaft_d: 5.0, shaft_x: [-72, 72], bearing: MR105ZZ, seat_clear: 0.10, seat_depth: 4.2}
+cheek: {x_in: 60.0, t: 8.0, y: [-25, 85], z_top: 92, slot_w: 5.4, slot_len: 16.0}
+jaw_arm: {x_in: 50.0, t: 8.0, boss_r: 9.0}
+chin: {bridge_y: [92, 100], bridge_z: [-62, -20], cup_y: [84, 126], cup_z: [-92, -62], cup_x: 50, plate_t: 2.5}
+mouth_line_z: -20.0           # closed mouth line; lower plates below, upper plates above (2.5 mm gap)
+lip_gap: 3.0
+
+servo_main:
+  name: sts3215_12v
+  x: [-20.0, 15.0]           # body span along X (height axis = shaft axis)
+  shaft_end_offset: 10.0     # shaft distance from the +Y end of the body [A]
+  horn_x: [15.8, 18.8]
+  coupler_x: [19.6, 22.6]
+  beam_x_inner: 23.4
+servo_lip:
+  name: es08ma2
+  x: [4.5, 28.5]
+  shaft_end_offset: 6.0
+  horn_x: [29.3, 32.3]
+  coupler_x: [33.1, 36.1]
+  arm_x: [36.9, 40.9]
+  plate_x: [43.0, 47.0]
+crossbar: {y: [30, 80], z: [80, 90]}
+
+contact_clearance_min:       # per-pair required minimum for washered contact pairs (mm); everything else uses clearance.mech_min
+  "horn|servo_main": 0.4
+  "horn|coupler": 0.4
+  "coupler|lug_beam": 0.4
+  "lip_horn|lip_servo": 0.4
+  "lip_horn|lip_coupler": 0.4
+  "lip_coupler|upper_arm_R": 0.4

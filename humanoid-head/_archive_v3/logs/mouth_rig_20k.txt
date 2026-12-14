@@ -1,0 +1,71 @@
+{
+ "linkage": {
+  "jaw_operating": {
+   "min_transmission_deg": 72.221806839197,
+   "speed_ratio_min": 0.9839986158503962,
+   "speed_ratio_max": 1.0157160511566303,
+   "crank_sweep_deg": 27.93284564049,
+   "stop_range_deg": [
+    -0.3999999999999986,
+    31.60528182266774
+   ]
+  },
+  "jaw_incl_stops": {
+   "min_transmission_deg": 72.03057558770193,
+   "speed_ratio_min": 0.9806939715197973,
+   "speed_ratio_max": 1.0157160511566303,
+   "crank_sweep_deg": 32.0,
+   "stop_range_deg": [
+    -0.3999999999999986,
+    31.60528182266774
+   ]
+  },
+  "lip_operating": {
+   "min_transmission_deg": 83.56673075513385,
+   "speed_ratio_min": 0.9982840162738285,
+   "speed_ratio_max": 1.0017189402301483,
+   "crank_sweep_deg": 11.9999667054675,
+   "stop_range_deg": [
+    -0.4000000000000057,
+    13.601536280504831
+   ]
+  },
+  "lip_incl_stops": {
+   "min_transmission_deg": 82.1899447901273,
+   "speed_ratio_min": 0.9982840162738285,
+   "speed_ratio_max": 1.0017189402301483,
+   "crank_sweep_deg": 14.0,
+   "stop_range_deg": [
+    -0.4000000000000057,
+    13.601536280504831
+   ]
+  },
+  "max_coupler_length_error_mm": 1.2858595184184196e-06
+ },
+ "mass": {
+  "jaw_group_kg_est": 0.119,
+  "jaw_cog_closed_mm_(x,y,z)": [
+   0.6,
+   83.9,
+   -48.7
+  ],
+  "gravity_torque_max_Nm": 0.098,
+  "dynamic_torque_Nm_speech": 0.128,
+  "peak_total_Nm": 0.226,
+  "peak_velocity_dps": 188.0,
+  "assumption": "effective densities PETG 0.5 fill, PLA plates 0.9; chin cup 45 g override; replace with weighed values",
+  "servo_check_sts3215_12v": {
+   "usable_35pct_Nm": 1.03,
+   "needed_with_2x_margin_Nm": 0.45,
+   "torque_ok": true
+  }
+ }
+}
+
+[nominal] poses=20106 violations=0 truncated=False
+  worst pairs: {'upper_arm_R|lip_coupler': 0.8, 'coupler|lug_beam': 0.8, 'lip_servo|lip_horn': 0.8, 'servo_main|horn': 0.8, 'horn|coupler': 0.8, 'lip_horn|lip_coupler': 0.8, 'cheek_R|arm_R': 2.0, 'cheek_R|bridge': 2.0}
+
+[tolerance_stack_0.2mm] poses=20106 violations=0 truncated=False
+  worst pairs: {'upper_arm_R|lip_coupler': 0.8, 'coupler|lug_beam': 0.8, 'lip_servo|lip_horn': 0.8, 'servo_main|horn': 0.8, 'horn|coupler': 0.8, 'lip_horn|lip_coupler': 0.8, 'cheek_R|arm_R': 2.0, 'cheek_R|bridge': 2.0}
+
+non-watertight / non-fitting parts: none

@@ -1,0 +1,132 @@
+{
+ "moving": [
+  "Component1__01",
+  "Hex_socket_head_cap_screw_M2_5x0_45_x_8__04",
+  "Hex_socket_head_cap_screw_M2_5x0_45_x_8__05",
+  "Hex_socket_head_cap_screw_M2x0_40_x_6__01",
+  "Hex_socket_head_cap_screw_M2x0_40_x_6__02",
+  "Hex_socket_head_cap_screw_M2x0_40_x_6__04",
+  "Hex_socket_head_cap_screw_M2x0_40_x_6__06",
+  "Hex_socket_head_cap_screw_M2x0_40_x_6__07",
+  "Hex_socket_head_cap_screw_M2x0_40_x_6__09",
+  "Hex_socket_head_cap_screw_M2x0_40_x_6__13",
+  "Hex_socket_head_cap_screw_M2x0_40_x_6__14",
+  "Hex_socket_head_cap_screw_M2x0_40_x_6__15",
+  "Hex_socket_head_cap_screw_M2x0_40_x_6__16",
+  "Hex_socket_head_cap_screw_M2x0_40_x_6__17",
+  "Hex_socket_head_cap_screw_M2x0_40_x_6__18",
+  "Hex_socket_head_cap_screw_M2x0_40_x_6__20",
+  "Hex_socket_head_cap_screw_M2x0_40_x_6__22",
+  "Hex_socket_head_cap_screw_M4x0_70_x_8__01",
+  "Hex_socket_head_cap_screw_M4x0_70_x_8__02",
+  "Hex_socket_head_cap_screw_M4x0_70_x_8__03",
+  "Hex_socket_head_cap_screw_M4x0_70_x_8__04",
+  "JawBase__01",
+  "JawLink__01",
+  "LowerLeftLip__01",
+  "M4Insert__01",
+  "M4Insert__02",
+  "MG90s_servo_FIX_v1_Mirror__03",
+  "MG90s_servo_FIX_v1_Mirror__08",
+  "MG90s_servo_FIX_v1_Mirror__11",
+  "MG996R_v6__01",
+  "Part_19__01",
+  "Part_1__01",
+  "Part_1__02",
+  "Part_1__03",
+  "Part_1__04",
+  "Part_20__01",
+  "Part_21__01",
+  "Part_27__01",
+  "Part_28__01",
+  "Part_33__01",
+  "Part_37__01",
+  "Part_38__01",
+  "Part_39__01"
+ ],
+ "angles": [
+  0.0,
+  5.0,
+  10.0,
+  15.0,
+  20.0,
+  25.0,
+  30.0
+ ],
+ "bad_orig": [
+  [
+   "Part_1__02",
+   "MG90s_servo_FIX_v1_Mirror__06",
+   "0.0",
+   "(25.0, 17.75)"
+  ],
+  [
+   "Part_1__02",
+   "MG90s_servo_FIX_v1_Mirror__07",
+   "0.0",
+   "(25.0, 17.75)"
+  ],
+  [
+   "Part_1__02",
+   "TopBase__01",
+   "0.0",
+   "(25.0, 494.0)"
+  ],
+  [
+   "Part_1__03",
+   "MG90s_servo_FIX_v1_Mirror__06",
+   "0.0",
+   "(30.0, 496.375)"
+  ],
+  [
+   "Part_1__03",
+   "MG90s_servo_FIX_v1_Mirror__07",
+   "0.0",
+   "(30.0, 495.75)"
+  ],
+  [
+   "Part_1__03",
+   "TopBase__01",
+   "380.0",
+   "(30.0, 708.125)"
+  ]
+ ],
+ "bad_clean": [
+  [
+   "Part_1__02",
+   "MG90s_servo_FIX_v1_Mirror__06",
+   "0.0",
+   "(25.0, 17.75)"
+  ],
+  [
+   "Part_1__02",
+   "MG90s_servo_FIX_v1_Mirror__07",
+   "0.0",
+   "(25.0, 17.75)"
+  ],
+  [
+   "Part_1__02",
+   "TopBase__01",
+   "0.0",
+   "(25.0, 494.0)"
+  ],
+  [
+   "Part_1__03",
+   "MG90s_servo_FIX_v1_Mirror__06",
+   "0.0",
+   "(30.0, 496.375)"
+  ],
+  [
+   "Part_1__03",
+   "MG90s_servo_FIX_v1_Mirror__07",
+   "0.0",
+   "(30.0, 495.75)"
+  ],
+  [
+   "Part_1__03",
+   "TopBase__01",
+   "380.0",
+   "(30.0, 708.125)"
+  ]
+ ]
+}

@@ -1,0 +1,3874 @@
+[
+ {
+  "connector": "Hex_socket_head_cap_screw_M2_5x0_45_x_8__01",
+  "type": "Hex_socket_head_cap_screw_M2_5x0_45_x_8",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -37.846,
+   -52.741,
+   -34.499
+  ],
+  "tip_point": [
+   -29.846,
+   -52.741,
+   -34.499
+  ],
+  "segments": [
+   {
+    "from_head": -2.5,
+    "to": 0.0,
+    "d": 4.5
+   },
+   {
+    "from_head": 0.0,
+    "to": 0.5,
+    "d": 3.15
+   },
+   {
+    "from_head": 0.5,
+    "to": 8.0,
+    "d": 2.5
+   }
+  ],
+  "parts": [
+   {
+    "part": "Part_35__01",
+    "from_head": 0.25,
+    "to": 5.25,
+    "desc": "hole d 3.2-3.5 (screw d 2.5)"
+   },
+   {
+    "part": "MG90s_servo_FIX_v1_Mirror__04",
+    "from_head": 3.75,
+    "to": 9.25,
+    "desc": "SOLID (no hole modelled)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2_5x0_45_x_8__02",
+  "type": "Hex_socket_head_cap_screw_M2_5x0_45_x_8",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   36.596,
+   -52.741,
+   -34.501
+  ],
+  "tip_point": [
+   28.596,
+   -52.741,
+   -34.501
+  ],
+  "segments": [
+   {
+    "from_head": -2.75,
+    "to": 0.0,
+    "d": 4.5
+   },
+   {
+    "from_head": 0.0,
+    "to": 7.75,
+    "d": 2.77
+   }
+  ],
+  "parts": [
+   {
+    "part": "ULLLinkA__01",
+    "from_head": 0.25,
+    "to": 5.25,
+    "desc": "hole d 3.8-4.8 (screw d 2.8)"
+   },
+   {
+    "part": "MG90s_servo_FIX_v1_Mirror__10",
+    "from_head": 3.25,
+    "to": 9.25,
+    "desc": "SOLID (no hole modelled)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2_5x0_45_x_8__03",
+  "type": "Hex_socket_head_cap_screw_M2_5x0_45_x_8",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -46.9,
+   -20.256,
+   -44.356
+  ],
+  "tip_point": [
+   -38.9,
+   -20.256,
+   -44.356
+  ],
+  "segments": [
+   {
+    "from_head": -2.5,
+    "to": 0.0,
+    "d": 4.5
+   },
+   {
+    "from_head": 0.0,
+    "to": 0.5,
+    "d": 3.14
+   },
+   {
+    "from_head": 0.5,
+    "to": 8.0,
+    "d": 2.5
+   }
+  ],
+  "parts": [
+   {
+    "part": "Part_42__01",
+    "from_head": 0.0,
+    "to": 5.5,
+    "desc": "hole d 3.5-4.5 (screw d 2.5)"
+   },
+   {
+    "part": "MG90s_servo_FIX_v1_Mirror__09",
+    "from_head": 3.5,
+    "to": 9.0,
+    "desc": "SOLID (no hole modelled)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2_5x0_45_x_8__04",
+  "type": "Hex_socket_head_cap_screw_M2_5x0_45_x_8",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -37.846,
+   -42.922,
+   -97.041
+  ],
+  "tip_point": [
+   -29.846,
+   -42.922,
+   -97.041
+  ],
+  "segments": [
+   {
+    "from_head": -2.5,
+    "to": 0.0,
+    "d": 4.5
+   },
+   {
+    "from_head": 0.0,
+    "to": 0.5,
+    "d": 3.15
+   },
+   {
+    "from_head": 0.5,
+    "to": 8.0,
+    "d": 2.5
+   }
+  ],
+  "parts": [
+   {
+    "part": "Part_38__01",
+    "from_head": 0.25,
+    "to": 4.75,
+    "desc": "hole d 3.5-4.5 (screw d 2.5)"
+   },
+   {
+    "part": "MG90s_servo_FIX_v1_Mirror__08",
+    "from_head": 4.25,
+    "to": 9.25,
+    "desc": "SOLID (no hole modelled)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2_5x0_45_x_8__05",
+  "type": "Hex_socket_head_cap_screw_M2_5x0_45_x_8",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   36.476,
+   -43.481,
+   -96.817
+  ],
+  "tip_point": [
+   28.726,
+   -43.481,
+   -96.817
+  ],
+  "segments": [
+   {
+    "from_head": -2.75,
+    "to": 0.0,
+    "d": 4.5
+   },
+   {
+    "from_head": 0.0,
+    "to": 7.75,
+    "d": 2.77
+   }
+  ],
+  "parts": [
+   {
+    "part": "Part_27__01",
+    "from_head": 0.25,
+    "to": 4.25,
+    "desc": "hole d 3.8-4.8 (screw d 2.8)"
+   },
+   {
+    "part": "MG90s_servo_FIX_v1_Mirror__03",
+    "from_head": 2.75,
+    "to": 8.75,
+    "desc": "SOLID (no hole modelled)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2_5x0_45_x_8__06",
+  "type": "Hex_socket_head_cap_screw_M2_5x0_45_x_8",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   44.05,
+   -23.294,
+   -61.593
+  ],
+  "tip_point": [
+   36.3,
+   -23.294,
+   -61.593
+  ],
+  "segments": [
+   {
+    "from_head": -2.75,
+    "to": 0.0,
+    "d": 4.5
+   },
+   {
+    "from_head": 0.0,
+    "to": 7.75,
+    "d": 2.77
+   }
+  ],
+  "parts": [
+   {
+    "part": "Part_32__01",
+    "from_head": -0.25,
+    "to": 5.25,
+    "desc": "hole d 3.8-4.7 (screw d 2.8)"
+   },
+   {
+    "part": "MG90s_servo_FIX_v1_Mirror__06",
+    "from_head": 5.75,
+    "to": 8.75,
+    "desc": "SOLID (no hole modelled)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2_5x0_45_x_8__07",
+  "type": "Hex_socket_head_cap_screw_M2_5x0_45_x_8",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   46.65,
+   -20.255,
+   -44.361
+  ],
+  "tip_point": [
+   38.9,
+   -20.255,
+   -44.361
+  ],
+  "segments": [
+   {
+    "from_head": -2.75,
+    "to": 0.0,
+    "d": 4.5
+   },
+   {
+    "from_head": 0.0,
+    "to": 7.75,
+    "d": 2.77
+   }
+  ],
+  "parts": [
+   {
+    "part": "Part_31__01",
+    "from_head": -0.25,
+    "to": 5.25,
+    "desc": "hole d 3.8-4.7 (screw d 2.8)"
+   },
+   {
+    "part": "MG90s_servo_FIX_v1_Mirror__05",
+    "from_head": 5.75,
+    "to": 8.75,
+    "desc": "SOLID (no hole modelled)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2_5x0_45_x_8__08",
+  "type": "Hex_socket_head_cap_screw_M2_5x0_45_x_8",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -44.3,
+   -23.295,
+   -61.589
+  ],
+  "tip_point": [
+   -36.3,
+   -23.295,
+   -61.589
+  ],
+  "segments": [
+   {
+    "from_head": -2.5,
+    "to": 0.0,
+    "d": 4.5
+   },
+   {
+    "from_head": 0.0,
+    "to": 0.5,
+    "d": 3.14
+   },
+   {
+    "from_head": 0.5,
+    "to": 8.0,
+    "d": 2.5
+   }
+  ],
+  "parts": [
+   {
+    "part": "Part_43__01",
+    "from_head": 0.0,
+    "to": 5.5,
+    "desc": "hole d 3.5-4.5 (screw d 2.5)"
+   },
+   {
+    "part": "MG90s_servo_FIX_v1_Mirror__07",
+    "from_head": 3.0,
+    "to": 9.0,
+    "desc": "SOLID (no hole modelled)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__01",
+  "type": "Hex_socket_head_cap_screw_M2x0_40_x_6",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -53.24,
+   -9.471,
+   -39.282
+  ],
+  "tip_point": [
+   -47.24,
+   -9.471,
+   -39.282
+  ],
+  "segments": [
+   {
+    "from_head": -2.0,
+    "to": 0.0,
+    "d": 3.8
+   },
+   {
+    "from_head": 0.0,
+    "to": 0.5,
+    "d": 2.66
+   },
+   {
+    "from_head": 0.5,
+    "to": 6.0,
+    "d": 2.01
+   }
+  ],
+  "parts": [
+   {
+    "part": "Part_33__01",
+    "from_head": -2.5,
+    "to": 2.5,
+    "desc": "hole d 2.7-3.0 (screw d 2.7)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__02",
+  "type": "Hex_socket_head_cap_screw_M2x0_40_x_6",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -3.47,
+   -9.132,
+   -74.307
+  ],
+  "tip_point": [
+   2.53,
+   -9.132,
+   -74.307
+  ],
+  "segments": [
+   {
+    "from_head": -2.0,
+    "to": 0.0,
+    "d": 3.8
+   },
+   {
+    "from_head": 0.0,
+    "to": 0.5,
+    "d": 2.65
+   },
+   {
+    "from_head": 0.5,
+    "to": 6.0,
+    "d": 2.01
+   }
+  ],
+  "parts": [
+   {
+    "part": "Part_21__01",
+    "from_head": -3.5,
+    "to": -2.0,
+    "desc": "SOLID (no hole modelled)"
+   },
+   {
+    "part": "MG90s_servo_FIX_v1_Mirror__11",
+    "from_head": -1.0,
+    "to": 7.0,
+    "desc": "hole d 2.0-2.1 (screw d 2.0)"
+   },
+   {
+    "part": "JawBase__01",
+    "from_head": 3.0,
+    "to": 7.0,
+    "desc": "hole d 3.0-4.0 (screw d 2.0)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__03",
+  "type": "Hex_socket_head_cap_screw_M2x0_40_x_6",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -23.246,
+   -61.488,
+   -34.504
+  ],
+  "tip_point": [
+   -17.246,
+   -61.488,
+   -34.504
+  ],
+  "segments": [
+   {
+    "from_head": -2.0,
+    "to": 0.0,
+    "d": 3.81
+   },
+   {
+    "from_head": 0.0,
+    "to": 0.5,
+    "d": 2.65
+   },
+   {
+    "from_head": 0.5,
+    "to": 6.0,
+    "d": 2.01
+   }
+  ],
+  "parts": [
+   {
+    "part": "MG90s_servo_FIX_v1_Mirror__04",
+    "from_head": -3.5,
+    "to": 7.0,
+    "desc": "hole d 2.0-2.1 (screw d 2.0)"
+   },
+   {
+    "part": "TopBase__01",
+    "from_head": 3.0,
+    "to": 7.0,
+    "desc": "hole d 3.0-4.0 (screw d 2.0)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__04",
+  "type": "Hex_socket_head_cap_screw_M2x0_40_x_6",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -53.24,
+   4.764,
+   -42.039
+  ],
+  "tip_point": [
+   -47.24,
+   4.764,
+   -42.039
+  ],
+  "segments": [
+   {
+    "from_head": -2.0,
+    "to": 0.0,
+    "d": 3.8
+   },
+   {
+    "from_head": 0.0,
+    "to": 0.5,
+    "d": 2.65
+   },
+   {
+    "from_head": 0.5,
+    "to": 6.0,
+    "d": 2.01
+   }
+  ],
+  "parts": [
+   {
+    "part": "Part_33__01",
+    "from_head": -2.5,
+    "to": 2.5,
+    "desc": "hole d 2.6-3.0 (screw d 2.6)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__05",
+  "type": "Hex_socket_head_cap_screw_M2x0_40_x_6",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   29.95,
+   -26.634,
+   -80.546
+  ],
+  "tip_point": [
+   24.2,
+   -26.634,
+   -80.546
+  ],
+  "segments": [
+   {
+    "from_head": -2.25,
+    "to": 0.0,
+    "d": 3.81
+   },
+   {
+    "from_head": 0.0,
+    "to": 5.75,
+    "d": 2.28
+   }
+  ],
+  "parts": [
+   {
+    "part": "MG90s_servo_FIX_v1_Mirror__06",
+    "from_head": -1.25,
+    "to": 6.75,
+    "desc": "hole d 2.3-2.4 (screw d 2.3)"
+   },
+   {
+    "part": "TopBase__01",
+    "from_head": 2.75,
+    "to": 6.75,
+    "desc": "hole d 2.7-3.3 (screw d 2.3)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__06",
+  "type": "Hex_socket_head_cap_screw_M2x0_40_x_6",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   52.75,
+   -3.732,
+   -47.772
+  ],
+  "tip_point": [
+   47.0,
+   -3.732,
+   -47.772
+  ],
+  "segments": [
+   {
+    "from_head": -2.25,
+    "to": 0.0,
+    "d": 3.8
+   },
+   {
+    "from_head": 0.0,
+    "to": 5.75,
+    "d": 2.28
+   }
+  ],
+  "parts": [
+   {
+    "part": "JawLink__01",
+    "from_head": -3.25,
+    "to": 2.25,
+    "desc": "hole d 2.4-2.7 (screw d 2.3)"
+   },
+   {
+    "part": "Component1__01",
+    "from_head": 3.25,
+    "to": 4.25,
+    "desc": "hole d 2.3-2.4 (screw d 2.3)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__07",
+  "type": "Hex_socket_head_cap_screw_M2x0_40_x_6",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   52.75,
+   -9.472,
+   -39.276
+  ],
+  "tip_point": [
+   47.0,
+   -9.472,
+   -39.276
+  ],
+  "segments": [
+   {
+    "from_head": -2.25,
+    "to": 0.0,
+    "d": 3.8
+   },
+   {
+    "from_head": 0.0,
+    "to": 5.75,
+    "d": 2.28
+   }
+  ],
+  "parts": [
+   {
+    "part": "JawLink__01",
+    "from_head": -2.75,
+    "to": 2.25,
+    "desc": "hole d 2.4-2.7 (screw d 2.3)"
+   },
+   {
+    "part": "Component1__01",
+    "from_head": 3.25,
+    "to": 4.25,
+    "desc": "hole d 2.3-2.4 (screw d 2.3)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__08",
+  "type": "Hex_socket_head_cap_screw_M2x0_40_x_6",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   22.496,
+   -33.488,
+   -34.496
+  ],
+  "tip_point": [
+   16.746,
+   -33.488,
+   -34.496
+  ],
+  "segments": [
+   {
+    "from_head": -2.25,
+    "to": 0.0,
+    "d": 3.81
+   },
+   {
+    "from_head": 0.0,
+    "to": 5.75,
+    "d": 2.28
+   }
+  ],
+  "parts": [
+   {
+    "part": "TopBase__01",
+    "from_head": -3.75,
+    "to": 5.75,
+    "desc": "hole d 2.7-3.3 (screw d 2.3)"
+   },
+   {
+    "part": "MG90s_servo_FIX_v1_Mirror__10",
+    "from_head": -1.25,
+    "to": 6.75,
+    "desc": "hole d 2.3-2.4 (screw d 2.3)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__09",
+  "type": "Hex_socket_head_cap_screw_M2x0_40_x_6",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -3.22,
+   -14.457,
+   -101.797
+  ],
+  "tip_point": [
+   2.53,
+   -14.457,
+   -101.797
+  ],
+  "segments": [
+   {
+    "from_head": -2.25,
+    "to": 0.0,
+    "d": 3.8
+   },
+   {
+    "from_head": 0.0,
+    "to": 5.75,
+    "d": 2.28
+   }
+  ],
+  "parts": [
+   {
+    "part": "MG90s_servo_FIX_v1_Mirror__11",
+    "from_head": -3.75,
+    "to": 6.75,
+    "desc": "hole d 2.3-2.4 (screw d 2.3)"
+   },
+   {
+    "part": "JawBase__01",
+    "from_head": 2.75,
+    "to": 6.75,
+    "desc": "hole d 2.7-3.3 (screw d 2.3)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__10",
+  "type": "Hex_socket_head_cap_screw_M2x0_40_x_6",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -23.246,
+   -33.488,
+   -34.504
+  ],
+  "tip_point": [
+   -17.246,
+   -33.488,
+   -34.504
+  ],
+  "segments": [
+   {
+    "from_head": -2.0,
+    "to": 0.0,
+    "d": 3.81
+   },
+   {
+    "from_head": 0.0,
+    "to": 0.5,
+    "d": 2.65
+   },
+   {
+    "from_head": 0.5,
+    "to": 6.0,
+    "d": 2.01
+   }
+  ],
+  "parts": [
+   {
+    "part": "TopBase__01",
+    "from_head": -3.5,
+    "to": 6.5,
+    "desc": "hole d 3.0-4.0 (screw d 2.0)"
+   },
+   {
+    "part": "MG90s_servo_FIX_v1_Mirror__04",
+    "from_head": -1.0,
+    "to": 7.0,
+    "desc": "hole d 2.0-2.1 (screw d 2.0)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__11",
+  "type": "Hex_socket_head_cap_screw_M2x0_40_x_6",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   22.496,
+   -61.488,
+   -34.496
+  ],
+  "tip_point": [
+   16.746,
+   -61.488,
+   -34.496
+  ],
+  "segments": [
+   {
+    "from_head": -2.25,
+    "to": 0.0,
+    "d": 3.81
+   },
+   {
+    "from_head": 0.0,
+    "to": 5.75,
+    "d": 2.28
+   }
+  ],
+  "parts": [
+   {
+    "part": "MG90s_servo_FIX_v1_Mirror__10",
+    "from_head": -3.75,
+    "to": 6.75,
+    "desc": "hole d 2.3-2.4 (screw d 2.3)"
+   },
+   {
+    "part": "TopBase__01",
+    "from_head": 2.25,
+    "to": 6.75,
+    "desc": "hole d 2.7-3.3 (screw d 2.3)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__12",
+  "type": "Hex_socket_head_cap_screw_M2x0_40_x_6",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   32.55,
+   -16.91,
+   -25.395
+  ],
+  "tip_point": [
+   26.8,
+   -16.91,
+   -25.395
+  ],
+  "segments": [
+   {
+    "from_head": -2.25,
+    "to": 0.0,
+    "d": 3.81
+   },
+   {
+    "from_head": 0.0,
+    "to": 5.75,
+    "d": 2.28
+   }
+  ],
+  "parts": [
+   {
+    "part": "MG90s_servo_FIX_v1_Mirror__05",
+    "from_head": -1.25,
+    "to": 6.75,
+    "desc": "hole d 2.3-2.4 (screw d 2.3)"
+   },
+   {
+    "part": "TopBase__01",
+    "from_head": 2.25,
+    "to": 6.75,
+    "desc": "hole d 2.7-3.3 (screw d 2.3)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__13",
+  "type": "Hex_socket_head_cap_screw_M2x0_40_x_6",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   52.75,
+   4.764,
+   -42.033
+  ],
+  "tip_point": [
+   47.0,
+   4.764,
+   -42.033
+  ],
+  "segments": [
+   {
+    "from_head": -2.25,
+    "to": 0.0,
+    "d": 3.8
+   },
+   {
+    "from_head": 0.0,
+    "to": 5.75,
+    "d": 2.28
+   }
+  ],
+  "parts": [
+   {
+    "part": "JawLink__01",
+    "from_head": -2.75,
+    "to": 2.25,
+    "desc": "hole d 2.4-2.7 (screw d 2.3)"
+   },
+   {
+    "part": "Component1__01",
+    "from_head": 3.25,
+    "to": 4.25,
+    "desc": "hole d 2.3-2.4 (screw d 2.3)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__14",
+  "type": "Hex_socket_head_cap_screw_M2x0_40_x_6",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   52.75,
+   -0.975,
+   -33.536
+  ],
+  "tip_point": [
+   47.0,
+   -0.975,
+   -33.536
+  ],
+  "segments": [
+   {
+    "from_head": -2.25,
+    "to": 0.0,
+    "d": 3.81
+   },
+   {
+    "from_head": 0.0,
+    "to": 5.75,
+    "d": 2.28
+   }
+  ],
+  "parts": [
+   {
+    "part": "JawLink__01",
+    "from_head": -2.75,
+    "to": 2.25,
+    "desc": "hole d 2.4-2.7 (screw d 2.3)"
+   },
+   {
+    "part": "Component1__01",
+    "from_head": 3.25,
+    "to": 4.25,
+    "desc": "hole d 2.3-2.4 (screw d 2.3)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__15",
+  "type": "Hex_socket_head_cap_screw_M2x0_40_x_6",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -53.24,
+   -0.975,
+   -33.544
+  ],
+  "tip_point": [
+   -47.24,
+   -0.975,
+   -33.544
+  ],
+  "segments": [
+   {
+    "from_head": -2.0,
+    "to": 0.0,
+    "d": 3.8
+   },
+   {
+    "from_head": 0.0,
+    "to": 0.5,
+    "d": 2.65
+   },
+   {
+    "from_head": 0.5,
+    "to": 6.0,
+    "d": 2.01
+   }
+  ],
+  "parts": [
+   {
+    "part": "Part_33__01",
+    "from_head": -2.5,
+    "to": 2.5,
+    "desc": "hole d 2.7-3.0 (screw d 2.7)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__16",
+  "type": "Hex_socket_head_cap_screw_M2x0_40_x_6",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   22.876,
+   -24.439,
+   -97.134
+  ],
+  "tip_point": [
+   17.126,
+   -24.439,
+   -97.134
+  ],
+  "segments": [
+   {
+    "from_head": -2.25,
+    "to": 0.0,
+    "d": 3.8
+   },
+   {
+    "from_head": 0.0,
+    "to": 5.75,
+    "d": 2.28
+   }
+  ],
+  "parts": [
+   {
+    "part": "JawBase__01",
+    "from_head": -3.75,
+    "to": 6.75,
+    "desc": "hole d 2.7-3.3 (screw d 2.3)"
+   },
+   {
+    "part": "MG90s_servo_FIX_v1_Mirror__03",
+    "from_head": -1.25,
+    "to": 6.75,
+    "desc": "hole d 2.3-2.4 (screw d 2.3)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__17",
+  "type": "Hex_socket_head_cap_screw_M2x0_40_x_6",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -22.966,
+   -52.436,
+   -96.671
+  ],
+  "tip_point": [
+   -16.966,
+   -52.436,
+   -96.671
+  ],
+  "segments": [
+   {
+    "from_head": -2.0,
+    "to": 0.0,
+    "d": 3.8
+   },
+   {
+    "from_head": 0.0,
+    "to": 0.5,
+    "d": 2.65
+   },
+   {
+    "from_head": 0.5,
+    "to": 6.0,
+    "d": 2.01
+   }
+  ],
+  "parts": [
+   {
+    "part": "MG90s_servo_FIX_v1_Mirror__08",
+    "from_head": -3.5,
+    "to": 7.0,
+    "desc": "hole d 2.0-2.1 (screw d 2.0)"
+   },
+   {
+    "part": "JawBase__01",
+    "from_head": 2.5,
+    "to": 7.0,
+    "desc": "hole d 3.0-4.0 (screw d 2.0)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__18",
+  "type": "Hex_socket_head_cap_screw_M2x0_40_x_6",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -22.966,
+   -24.439,
+   -97.14
+  ],
+  "tip_point": [
+   -16.966,
+   -24.439,
+   -97.14
+  ],
+  "segments": [
+   {
+    "from_head": -2.0,
+    "to": 0.0,
+    "d": 3.8
+   },
+   {
+    "from_head": 0.0,
+    "to": 0.5,
+    "d": 2.66
+   },
+   {
+    "from_head": 0.5,
+    "to": 6.0,
+    "d": 2.01
+   }
+  ],
+  "parts": [
+   {
+    "part": "JawBase__01",
+    "from_head": -3.5,
+    "to": 7.0,
+    "desc": "hole d 3.0-4.0 (screw d 2.0)"
+   },
+   {
+    "part": "MG90s_servo_FIX_v1_Mirror__08",
+    "from_head": -1.0,
+    "to": 7.0,
+    "desc": "hole d 2.0-2.1 (screw d 2.0)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__19",
+  "type": "Hex_socket_head_cap_screw_M2x0_40_x_6",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -32.8,
+   -16.91,
+   -25.398
+  ],
+  "tip_point": [
+   -26.8,
+   -16.91,
+   -25.398
+  ],
+  "segments": [
+   {
+    "from_head": -2.0,
+    "to": 0.0,
+    "d": 3.8
+   },
+   {
+    "from_head": 0.0,
+    "to": 0.5,
+    "d": 2.65
+   },
+   {
+    "from_head": 0.5,
+    "to": 6.0,
+    "d": 2.01
+   }
+  ],
+  "parts": [
+   {
+    "part": "MG90s_servo_FIX_v1_Mirror__09",
+    "from_head": -1.0,
+    "to": 7.0,
+    "desc": "hole d 2.0-2.1 (screw d 2.0)"
+   },
+   {
+    "part": "TopBase__01",
+    "from_head": 2.5,
+    "to": 7.0,
+    "desc": "hole d 3.0-4.0 (screw d 2.0)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__20",
+  "type": "Hex_socket_head_cap_screw_M2x0_40_x_6",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -53.24,
+   -3.732,
+   -47.779
+  ],
+  "tip_point": [
+   -47.24,
+   -3.732,
+   -47.779
+  ],
+  "segments": [
+   {
+    "from_head": -2.0,
+    "to": 0.0,
+    "d": 3.81
+   },
+   {
+    "from_head": 0.0,
+    "to": 0.5,
+    "d": 2.65
+   },
+   {
+    "from_head": 0.5,
+    "to": 6.0,
+    "d": 2.01
+   }
+  ],
+  "parts": [
+   {
+    "part": "Part_33__01",
+    "from_head": -3.0,
+    "to": 2.5,
+    "desc": "hole d 2.7-3.0 (screw d 2.7)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__21",
+  "type": "Hex_socket_head_cap_screw_M2x0_40_x_6",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -30.5,
+   -26.641,
+   -80.552
+  ],
+  "tip_point": [
+   -24.5,
+   -26.641,
+   -80.552
+  ],
+  "segments": [
+   {
+    "from_head": -2.0,
+    "to": 0.0,
+    "d": 3.8
+   },
+   {
+    "from_head": 0.0,
+    "to": 0.5,
+    "d": 2.65
+   },
+   {
+    "from_head": 0.5,
+    "to": 6.0,
+    "d": 2.01
+   }
+  ],
+  "parts": [
+   {
+    "part": "MG90s_servo_FIX_v1_Mirror__07",
+    "from_head": -1.0,
+    "to": 7.0,
+    "desc": "hole d 2.0-2.1 (screw d 2.0)"
+   },
+   {
+    "part": "TopBase__01",
+    "from_head": 3.5,
+    "to": 7.0,
+    "desc": "hole d 3.0-4.0 (screw d 2.0)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__22",
+  "type": "Hex_socket_head_cap_screw_M2x0_40_x_6",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   22.876,
+   -52.436,
+   -96.664
+  ],
+  "tip_point": [
+   17.126,
+   -52.436,
+   -96.664
+  ],
+  "segments": [
+   {
+    "from_head": -2.25,
+    "to": 0.0,
+    "d": 3.8
+   },
+   {
+    "from_head": 0.0,
+    "to": 5.75,
+    "d": 2.28
+   }
+  ],
+  "parts": [
+   {
+    "part": "MG90s_servo_FIX_v1_Mirror__03",
+    "from_head": -3.75,
+    "to": 6.75,
+    "desc": "hole d 2.3-2.4 (screw d 2.3)"
+   },
+   {
+    "part": "JawBase__01",
+    "from_head": 2.75,
+    "to": 6.75,
+    "desc": "hole d 2.7-3.3 (screw d 2.3)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2x0_40_x_8__01",
+  "type": "Hex_socket_head_cap_screw_M2x0_40_x_8",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   32.55,
+   -21.777,
+   -52.97
+  ],
+  "tip_point": [
+   24.8,
+   -21.777,
+   -52.97
+  ],
+  "segments": [
+   {
+    "from_head": -2.25,
+    "to": 0.0,
+    "d": 3.81
+   },
+   {
+    "from_head": 0.0,
+    "to": 7.75,
+    "d": 2.27
+   }
+  ],
+  "parts": [
+   {
+    "part": "MG90s_servo_FIX_v1_Mirror__05",
+    "from_head": -3.75,
+    "to": 8.75,
+    "desc": "hole d 2.3-2.4 (screw d 2.3)"
+   },
+   {
+    "part": "MG90s_servo_FIX_v1_Mirror__06",
+    "from_head": -3.75,
+    "to": 8.75,
+    "desc": "hole d 2.3-2.4 (screw d 2.3)"
+   },
+   {
+    "part": "TopBase__01",
+    "from_head": 5.25,
+    "to": 8.75,
+    "desc": "hole d 2.7-3.3 (screw d 2.3)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M2x0_40_x_8__02",
+  "type": "Hex_socket_head_cap_screw_M2x0_40_x_8",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -32.35,
+   -21.771,
+   -52.977
+  ],
+  "tip_point": [
+   -24.6,
+   -21.771,
+   -52.977
+  ],
+  "segments": [
+   {
+    "from_head": -2.25,
+    "to": 0.0,
+    "d": 3.81
+   },
+   {
+    "from_head": 0.0,
+    "to": 7.75,
+    "d": 2.27
+   }
+  ],
+  "parts": [
+   {
+    "part": "MG90s_servo_FIX_v1_Mirror__07",
+    "from_head": -3.75,
+    "to": 8.75,
+    "desc": "hole d 2.3-2.4 (screw d 2.3)"
+   },
+   {
+    "part": "MG90s_servo_FIX_v1_Mirror__09",
+    "from_head": -3.75,
+    "to": 8.75,
+    "desc": "hole d 2.3-2.4 (screw d 2.3)"
+   },
+   {
+    "part": "TopBase__01",
+    "from_head": 5.25,
+    "to": 8.75,
+    "desc": "hole d 2.7-3.3 (screw d 2.3)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M3x0_50_x_6__01",
+  "type": "Hex_socket_head_cap_screw_M3x0_50_x_6",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -33.0,
+   5.492,
+   -27.823
+  ],
+  "tip_point": [
+   -27.0,
+   5.492,
+   -27.823
+  ],
+  "segments": [
+   {
+    "from_head": -3.0,
+    "to": 0.0,
+    "d": 5.5
+   },
+   {
+    "from_head": 0.0,
+    "to": 0.5,
+    "d": 3.65
+   },
+   {
+    "from_head": 0.5,
+    "to": 6.0,
+    "d": 3.0
+   }
+  ],
+  "parts": [
+   {
+    "part": "Component2__01",
+    "from_head": -4.5,
+    "to": 7.0,
+    "desc": "hole d 5.0-7.0 (screw d 3.0)"
+   },
+   {
+    "part": "TopBase__01",
+    "from_head": 3.0,
+    "to": 7.0,
+    "desc": "hole d 4.0-5.0 (screw d 3.0)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M3x0_50_x_6__02",
+  "type": "Hex_socket_head_cap_screw_M3x0_50_x_6",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -33.0,
+   -2.844,
+   -75.094
+  ],
+  "tip_point": [
+   -27.0,
+   -2.844,
+   -75.094
+  ],
+  "segments": [
+   {
+    "from_head": -3.0,
+    "to": 0.0,
+    "d": 5.5
+   },
+   {
+    "from_head": 0.0,
+    "to": 0.5,
+    "d": 3.64
+   },
+   {
+    "from_head": 0.5,
+    "to": 6.0,
+    "d": 3.0
+   }
+  ],
+  "parts": [
+   {
+    "part": "Component2__01",
+    "from_head": -4.5,
+    "to": 7.0,
+    "desc": "hole d 5.0-7.0 (screw d 3.0)"
+   },
+   {
+    "part": "TopBase__01",
+    "from_head": 3.0,
+    "to": 7.0,
+    "desc": "hole d 4.0-5.0 (screw d 3.0)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M3x0_50_x_6__03",
+  "type": "Hex_socket_head_cap_screw_M3x0_50_x_6",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -33.0,
+   -13.676,
+   -73.184
+  ],
+  "tip_point": [
+   -27.0,
+   -13.676,
+   -73.184
+  ],
+  "segments": [
+   {
+    "from_head": -3.0,
+    "to": 0.0,
+    "d": 5.5
+   },
+   {
+    "from_head": 0.0,
+    "to": 0.5,
+    "d": 3.65
+   },
+   {
+    "from_head": 0.5,
+    "to": 6.0,
+    "d": 3.0
+   }
+  ],
+  "parts": [
+   {
+    "part": "Component2__01",
+    "from_head": -4.5,
+    "to": 7.0,
+    "desc": "hole d 5.0-7.0 (screw d 3.0)"
+   },
+   {
+    "part": "TopBase__01",
+    "from_head": 3.0,
+    "to": 7.0,
+    "desc": "hole d 4.0-5.0 (screw d 3.0)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M3x0_50_x_6__04",
+  "type": "Hex_socket_head_cap_screw_M3x0_50_x_6",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   32.75,
+   5.491,
+   -27.823
+  ],
+  "tip_point": [
+   27.0,
+   5.491,
+   -27.823
+  ],
+  "segments": [
+   {
+    "from_head": -3.25,
+    "to": 0.0,
+    "d": 5.5
+   },
+   {
+    "from_head": 0.0,
+    "to": 5.75,
+    "d": 3.28
+   }
+  ],
+  "parts": [
+   {
+    "part": "Component2__02",
+    "from_head": -4.75,
+    "to": 6.75,
+    "desc": "hole d 5.3-7.3 (screw d 3.3)"
+   },
+   {
+    "part": "TopBase__01",
+    "from_head": 2.75,
+    "to": 6.75,
+    "desc": "hole d 4.3-5.3 (screw d 3.3)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M3x0_50_x_6__05",
+  "type": "Hex_socket_head_cap_screw_M3x0_50_x_6",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   32.75,
+   -5.341,
+   -25.911
+  ],
+  "tip_point": [
+   27.0,
+   -5.341,
+   -25.911
+  ],
+  "segments": [
+   {
+    "from_head": -3.25,
+    "to": 0.0,
+    "d": 5.5
+   },
+   {
+    "from_head": 0.0,
+    "to": 5.75,
+    "d": 3.28
+   }
+  ],
+  "parts": [
+   {
+    "part": "Component2__02",
+    "from_head": -4.75,
+    "to": 6.75,
+    "desc": "hole d 5.3-7.3 (screw d 3.3)"
+   },
+   {
+    "part": "TopBase__01",
+    "from_head": 2.75,
+    "to": 6.75,
+    "desc": "hole d 4.3-5.3 (screw d 3.3)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M3x0_50_x_6__06",
+  "type": "Hex_socket_head_cap_screw_M3x0_50_x_6",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   32.75,
+   -2.843,
+   -75.092
+  ],
+  "tip_point": [
+   27.0,
+   -2.843,
+   -75.092
+  ],
+  "segments": [
+   {
+    "from_head": -3.25,
+    "to": 0.0,
+    "d": 5.5
+   },
+   {
+    "from_head": 0.0,
+    "to": 5.75,
+    "d": 3.28
+   }
+  ],
+  "parts": [
+   {
+    "part": "Component2__02",
+    "from_head": -4.75,
+    "to": 6.75,
+    "desc": "hole d 5.3-7.3 (screw d 3.3)"
+   },
+   {
+    "part": "TopBase__01",
+    "from_head": 2.75,
+    "to": 6.75,
+    "desc": "hole d 4.3-5.3 (screw d 3.3)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M3x0_50_x_6__07",
+  "type": "Hex_socket_head_cap_screw_M3x0_50_x_6",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -33.0,
+   -5.341,
+   -25.913
+  ],
+  "tip_point": [
+   -27.0,
+   -5.341,
+   -25.913
+  ],
+  "segments": [
+   {
+    "from_head": -3.0,
+    "to": 0.0,
+    "d": 5.5
+   },
+   {
+    "from_head": 0.0,
+    "to": 0.5,
+    "d": 3.64
+   },
+   {
+    "from_head": 0.5,
+    "to": 6.0,
+    "d": 3.0
+   }
+  ],
+  "parts": [
+   {
+    "part": "Component2__01",
+    "from_head": -4.5,
+    "to": 7.0,
+    "desc": "hole d 5.0-7.0 (screw d 3.0)"
+   },
+   {
+    "part": "TopBase__01",
+    "from_head": 3.0,
+    "to": 7.0,
+    "desc": "hole d 4.0-5.0 (screw d 3.0)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M3x0_50_x_6__08",
+  "type": "Hex_socket_head_cap_screw_M3x0_50_x_6",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   32.75,
+   -13.678,
+   -73.182
+  ],
+  "tip_point": [
+   27.0,
+   -13.678,
+   -73.182
+  ],
+  "segments": [
+   {
+    "from_head": -3.25,
+    "to": 0.0,
+    "d": 5.5
+   },
+   {
+    "from_head": 0.0,
+    "to": 5.75,
+    "d": 3.28
+   }
+  ],
+  "parts": [
+   {
+    "part": "Component2__02",
+    "from_head": -4.75,
+    "to": 6.75,
+    "desc": "hole d 5.3-7.3 (screw d 3.3)"
+   },
+   {
+    "part": "TopBase__01",
+    "from_head": 2.75,
+    "to": 6.75,
+    "desc": "hole d 4.3-5.3 (screw d 3.3)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M3x0_50_x_8__01",
+  "type": "Hex_socket_head_cap_screw_M3x0_50_x_8",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -76.7,
+   -8.805,
+   -15.192
+  ],
+  "tip_point": [
+   -68.7,
+   -8.805,
+   -15.192
+  ],
+  "segments": [
+   {
+    "from_head": -3.0,
+    "to": 0.0,
+    "d": 5.5
+   },
+   {
+    "from_head": 0.0,
+    "to": 0.5,
+    "d": 3.64
+   },
+   {
+    "from_head": 0.5,
+    "to": 8.0,
+    "d": 3.0
+   }
+  ],
+  "parts": [
+   {
+    "part": "SnapEyemech_v20__02",
+    "from_head": 4.5,
+    "to": 9.0,
+    "desc": "hole d 4.0-5.0 (screw d 3.0)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M3x0_50_x_8__02",
+  "type": "Hex_socket_head_cap_screw_M3x0_50_x_8",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   76.45,
+   -25.622,
+   -27.189
+  ],
+  "tip_point": [
+   68.7,
+   -25.622,
+   -27.189
+  ],
+  "segments": [
+   {
+    "from_head": -3.25,
+    "to": 0.0,
+    "d": 5.5
+   },
+   {
+    "from_head": 0.0,
+    "to": 7.75,
+    "d": 3.27
+   }
+  ],
+  "parts": [
+   {
+    "part": "CheekBone__01",
+    "from_head": 4.25,
+    "to": 8.75,
+    "desc": "hole d 4.3-5.3 (screw d 3.3)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M3x0_50_x_8__03",
+  "type": "Hex_socket_head_cap_screw_M3x0_50_x_8",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   76.45,
+   -8.805,
+   -27.19
+  ],
+  "tip_point": [
+   68.7,
+   -8.805,
+   -27.19
+  ],
+  "segments": [
+   {
+    "from_head": -3.25,
+    "to": 0.0,
+    "d": 5.5
+   },
+   {
+    "from_head": 0.0,
+    "to": 7.75,
+    "d": 3.27
+   }
+  ],
+  "parts": [
+   {
+    "part": "CheekBone__01",
+    "from_head": 4.25,
+    "to": 8.75,
+    "desc": "hole d 4.3-5.3 (screw d 3.3)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M3x0_50_x_8__04",
+  "type": "Hex_socket_head_cap_screw_M3x0_50_x_8",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   76.45,
+   -25.622,
+   -15.189
+  ],
+  "tip_point": [
+   68.7,
+   -25.622,
+   -15.189
+  ],
+  "segments": [
+   {
+    "from_head": -3.25,
+    "to": 0.0,
+    "d": 5.5
+   },
+   {
+    "from_head": 0.0,
+    "to": 7.75,
+    "d": 3.27
+   }
+  ],
+  "parts": [
+   {
+    "part": "SnapEyemech_v20__02",
+    "from_head": 4.25,
+    "to": 8.75,
+    "desc": "hole d 4.3-5.3 (screw d 3.3)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M3x0_50_x_8__05",
+  "type": "Hex_socket_head_cap_screw_M3x0_50_x_8",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -76.7,
+   -8.805,
+   -27.192
+  ],
+  "tip_point": [
+   -68.7,
+   -8.805,
+   -27.192
+  ],
+  "segments": [
+   {
+    "from_head": -3.0,
+    "to": 0.0,
+    "d": 5.5
+   },
+   {
+    "from_head": 0.0,
+    "to": 0.5,
+    "d": 3.64
+   },
+   {
+    "from_head": 0.5,
+    "to": 8.0,
+    "d": 3.0
+   }
+  ],
+  "parts": [
+   {
+    "part": "CheekBone__01",
+    "from_head": 4.5,
+    "to": 9.0,
+    "desc": "hole d 4.0-5.0 (screw d 3.0)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M3x0_50_x_8__06",
+  "type": "Hex_socket_head_cap_screw_M3x0_50_x_8",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -76.7,
+   -25.622,
+   -15.193
+  ],
+  "tip_point": [
+   -68.7,
+   -25.622,
+   -15.193
+  ],
+  "segments": [
+   {
+    "from_head": -3.0,
+    "to": 0.0,
+    "d": 5.5
+   },
+   {
+    "from_head": 0.0,
+    "to": 0.5,
+    "d": 3.63
+   },
+   {
+    "from_head": 0.5,
+    "to": 8.0,
+    "d": 3.0
+   }
+  ],
+  "parts": [
+   {
+    "part": "SnapEyemech_v20__02",
+    "from_head": 4.5,
+    "to": 9.0,
+    "desc": "hole d 4.0-5.0 (screw d 3.0)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M3x0_50_x_8__07",
+  "type": "Hex_socket_head_cap_screw_M3x0_50_x_8",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   76.45,
+   -8.805,
+   -15.19
+  ],
+  "tip_point": [
+   68.7,
+   -8.805,
+   -15.19
+  ],
+  "segments": [
+   {
+    "from_head": -3.25,
+    "to": 0.0,
+    "d": 5.5
+   },
+   {
+    "from_head": 0.0,
+    "to": 7.75,
+    "d": 3.27
+   }
+  ],
+  "parts": [
+   {
+    "part": "SnapEyemech_v20__02",
+    "from_head": 4.25,
+    "to": 8.75,
+    "desc": "hole d 4.3-5.3 (screw d 3.3)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M3x0_50_x_8__08",
+  "type": "Hex_socket_head_cap_screw_M3x0_50_x_8",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -76.7,
+   -25.622,
+   -27.192
+  ],
+  "tip_point": [
+   -68.7,
+   -25.622,
+   -27.192
+  ],
+  "segments": [
+   {
+    "from_head": -3.0,
+    "to": 0.0,
+    "d": 5.5
+   },
+   {
+    "from_head": 0.0,
+    "to": 0.5,
+    "d": 3.63
+   },
+   {
+    "from_head": 0.5,
+    "to": 8.0,
+    "d": 3.0
+   }
+  ],
+  "parts": [
+   {
+    "part": "CheekBone__01",
+    "from_head": 4.5,
+    "to": 9.0,
+    "desc": "hole d 4.0-5.0 (screw d 3.0)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M4x0_70_x_16__01",
+  "type": "Hex_socket_head_cap_screw_M4x0_70_x_16",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   34.25,
+   14.333,
+   -57.726
+  ],
+  "tip_point": [
+   18.5,
+   14.333,
+   -57.726
+  ],
+  "segments": [
+   {
+    "from_head": -4.25,
+    "to": 0.0,
+    "d": 7.02
+   },
+   {
+    "from_head": 0.0,
+    "to": 15.5,
+    "d": 4.38
+   }
+  ],
+  "parts": [
+   {
+    "part": "TopBase__01",
+    "from_head": 4.25,
+    "to": 13.25,
+    "desc": "hole d 4.8-5.4 (screw d 4.4)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M4x0_70_x_16__02",
+  "type": "Hex_socket_head_cap_screw_M4x0_70_x_16",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   34.25,
+   11.673,
+   -72.819
+  ],
+  "tip_point": [
+   18.5,
+   11.673,
+   -72.819
+  ],
+  "segments": [
+   {
+    "from_head": -4.25,
+    "to": 0.0,
+    "d": 7.02
+   },
+   {
+    "from_head": 0.0,
+    "to": 15.5,
+    "d": 4.38
+   }
+  ],
+  "parts": [
+   {
+    "part": "TopBase__01",
+    "from_head": 4.25,
+    "to": 13.25,
+    "desc": "hole d 4.8-5.4 (screw d 4.4)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M4x0_70_x_16__03",
+  "type": "Hex_socket_head_cap_screw_M4x0_70_x_16",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -34.5,
+   16.995,
+   -42.662
+  ],
+  "tip_point": [
+   -18.5,
+   16.995,
+   -42.662
+  ],
+  "segments": [
+   {
+    "from_head": -4.0,
+    "to": 0.0,
+    "d": 7.02
+   },
+   {
+    "from_head": 0.25,
+    "to": 15.75,
+    "d": 4.38
+   }
+  ],
+  "parts": [
+   {
+    "part": "TopBase__01",
+    "from_head": 4.5,
+    "to": 13.5,
+    "desc": "hole d 4.8-5.4 (screw d 4.4)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M4x0_70_x_16__04",
+  "type": "Hex_socket_head_cap_screw_M4x0_70_x_16",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -34.5,
+   14.334,
+   -57.755
+  ],
+  "tip_point": [
+   -18.5,
+   14.334,
+   -57.755
+  ],
+  "segments": [
+   {
+    "from_head": -4.0,
+    "to": 0.0,
+    "d": 7.02
+   },
+   {
+    "from_head": 0.25,
+    "to": 15.75,
+    "d": 4.38
+   }
+  ],
+  "parts": [
+   {
+    "part": "TopBase__01",
+    "from_head": 4.5,
+    "to": 13.5,
+    "desc": "hole d 4.8-5.4 (screw d 4.4)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M4x0_70_x_16__05",
+  "type": "Hex_socket_head_cap_screw_M4x0_70_x_16",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   34.25,
+   16.995,
+   -42.633
+  ],
+  "tip_point": [
+   18.5,
+   16.995,
+   -42.633
+  ],
+  "segments": [
+   {
+    "from_head": -4.25,
+    "to": 0.0,
+    "d": 7.02
+   },
+   {
+    "from_head": 0.0,
+    "to": 15.5,
+    "d": 4.38
+   }
+  ],
+  "parts": [
+   {
+    "part": "TopBase__01",
+    "from_head": 4.25,
+    "to": 13.25,
+    "desc": "hole d 4.8-5.4 (screw d 4.4)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M4x0_70_x_16__06",
+  "type": "Hex_socket_head_cap_screw_M4x0_70_x_16",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -34.5,
+   11.673,
+   -72.848
+  ],
+  "tip_point": [
+   -18.5,
+   11.673,
+   -72.848
+  ],
+  "segments": [
+   {
+    "from_head": -4.0,
+    "to": 0.0,
+    "d": 7.02
+   },
+   {
+    "from_head": 0.25,
+    "to": 15.75,
+    "d": 4.38
+   }
+  ],
+  "parts": [
+   {
+    "part": "TopBase__01",
+    "from_head": 4.5,
+    "to": 13.5,
+    "desc": "hole d 4.8-5.4 (screw d 4.4)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M4x0_70_x_6__01",
+  "type": "Hex_socket_head_cap_screw_M4x0_70_x_6",
+  "axis": [
+   -0.2751,
+   0.8202,
+   -0.5015
+  ],
+  "head_point": [
+   8.594,
+   -79.779,
+   -30.365
+  ],
+  "tip_point": [
+   6.944,
+   -74.857,
+   -33.374
+  ],
+  "segments": [
+   {
+    "from_head": -4.25,
+    "to": 0.0,
+    "d": 7.05
+   },
+   {
+    "from_head": 0.0,
+    "to": 5.5,
+    "d": 4.39
+   }
+  ],
+  "parts": [
+   {
+    "part": "CheekBone__01",
+    "from_head": -5.75,
+    "to": 1.75,
+    "desc": "hole d 6.1-6.7 (screw d 5.7)"
+   },
+   {
+    "part": "TopBase__01",
+    "from_head": 1.75,
+    "to": 7.25,
+    "desc": "hole d 4.8-5.4 (screw d 4.4)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M4x0_70_x_6__02",
+  "type": "Hex_socket_head_cap_screw_M4x0_70_x_6",
+  "axis": [
+   0.2687,
+   0.8261,
+   -0.4954
+  ],
+  "head_point": [
+   -8.589,
+   -79.787,
+   -30.43
+  ],
+  "tip_point": [
+   -7.044,
+   -75.037,
+   -33.278
+  ],
+  "segments": [
+   {
+    "from_head": -4.25,
+    "to": 0.0,
+    "d": 7.04
+   },
+   {
+    "from_head": 0.0,
+    "to": 5.5,
+    "d": 4.37
+   }
+  ],
+  "parts": [
+   {
+    "part": "CheekBone__01",
+    "from_head": -4.0,
+    "to": 1.5,
+    "desc": "hole d 7.4-8.0 (screw d 7.0)"
+   },
+   {
+    "part": "TopBase__01",
+    "from_head": 1.5,
+    "to": 7.0,
+    "desc": "hole d 5.4-6.4 (screw d 4.4)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M4x0_70_x_8__01",
+  "type": "Hex_socket_head_cap_screw_M4x0_70_x_8",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -33.36,
+   -16.812,
+   -98.269
+  ],
+  "tip_point": [
+   -25.36,
+   -16.812,
+   -98.269
+  ],
+  "segments": [
+   {
+    "from_head": -4.0,
+    "to": 0.0,
+    "d": 7.0
+   },
+   {
+    "from_head": 0.25,
+    "to": 7.75,
+    "d": 4.38
+   }
+  ],
+  "parts": [
+   {
+    "part": "Part_33__01",
+    "from_head": -3.0,
+    "to": 9.0,
+    "desc": "hole d 8.0-9.0 (screw d 7.0)"
+   },
+   {
+    "part": "JawBase__01",
+    "from_head": 3.5,
+    "to": 9.0,
+    "desc": "hole d 4.8-5.4 (screw d 4.4)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M4x0_70_x_8__02",
+  "type": "Hex_socket_head_cap_screw_M4x0_70_x_8",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -33.36,
+   -5.813,
+   -98.454
+  ],
+  "tip_point": [
+   -25.36,
+   -5.813,
+   -98.454
+  ],
+  "segments": [
+   {
+    "from_head": -4.0,
+    "to": 0.0,
+    "d": 7.0
+   },
+   {
+    "from_head": 0.25,
+    "to": 7.75,
+    "d": 4.38
+   }
+  ],
+  "parts": [
+   {
+    "part": "Part_33__01",
+    "from_head": -4.0,
+    "to": 9.0,
+    "desc": "hole d 8.0-9.0 (screw d 7.0)"
+   },
+   {
+    "part": "JawBase__01",
+    "from_head": 3.5,
+    "to": 9.0,
+    "desc": "hole d 4.8-5.4 (screw d 4.4)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M4x0_70_x_8__03",
+  "type": "Hex_socket_head_cap_screw_M4x0_70_x_8",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   32.87,
+   -5.813,
+   -98.447
+  ],
+  "tip_point": [
+   25.12,
+   -5.813,
+   -98.447
+  ],
+  "segments": [
+   {
+    "from_head": -4.25,
+    "to": 0.0,
+    "d": 7.0
+   },
+   {
+    "from_head": 0.0,
+    "to": 7.5,
+    "d": 4.38
+   }
+  ],
+  "parts": [
+   {
+    "part": "JawLink__01",
+    "from_head": -4.25,
+    "to": 8.75,
+    "desc": "hole d 8.0-9.0 (screw d 7.0)"
+   },
+   {
+    "part": "JawBase__01",
+    "from_head": 3.25,
+    "to": 8.75,
+    "desc": "hole d 4.8-5.4 (screw d 4.4)"
+   }
+  ]
+ },
+ {
+  "connector": "Hex_socket_head_cap_screw_M4x0_70_x_8__04",
+  "type": "Hex_socket_head_cap_screw_M4x0_70_x_8",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   32.87,
+   -16.811,
+   -98.263
+  ],
+  "tip_point": [
+   25.12,
+   -16.811,
+   -98.263
+  ],
+  "segments": [
+   {
+    "from_head": -4.25,
+    "to": 0.0,
+    "d": 7.0
+   },
+   {
+    "from_head": 0.0,
+    "to": 7.5,
+    "d": 4.38
+   }
+  ],
+  "parts": [
+   {
+    "part": "JawLink__01",
+    "from_head": -3.25,
+    "to": 8.75,
+    "desc": "hole d 8.0-9.0 (screw d 7.0)"
+   },
+   {
+    "part": "JawBase__01",
+    "from_head": 3.25,
+    "to": 8.75,
+    "desc": "hole d 4.8-5.4 (screw d 4.4)"
+   }
+  ]
+ },
+ {
+  "connector": "M3_Shoulder__01",
+  "type": "M3_Shoulder",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   36.846,
+   -65.994,
+   -37.734
+  ],
+  "tip_point": [
+   28.596,
+   -65.994,
+   -37.734
+  ],
+  "segments": [
+   {
+    "from_head": -3.0,
+    "to": 0.0,
+    "d": 6.01
+   },
+   {
+    "from_head": 0.25,
+    "to": 4.0,
+    "d": 4.01
+   },
+   {
+    "from_head": 4.0,
+    "to": 7.25,
+    "d": 3.41
+   },
+   {
+    "from_head": 7.25,
+    "to": 7.75,
+    "d": 2.84
+   },
+   {
+    "from_head": 7.75,
+    "to": 8.25,
+    "d": 2.25
+   }
+  ],
+  "parts": [
+   {
+    "part": "ULLLinkA__01",
+    "from_head": 0.5,
+    "to": 2.5,
+    "desc": "hole d 4.1-4.4 (screw d 4.0)"
+   },
+   {
+    "part": "Chamfered_plain_washer_normal_M4__01",
+    "from_head": 3.0,
+    "to": 3.0,
+    "desc": "hole d 4.1-4.4 (screw d 4.0)"
+   },
+   {
+    "part": "UpperLeftLip__01",
+    "from_head": 4.0,
+    "to": 7.5,
+    "desc": "hole d 5.4-7.4 (screw d 3.4)"
+   }
+  ]
+ },
+ {
+  "connector": "M3_Shoulder__02",
+  "type": "M3_Shoulder",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   34.846,
+   -56.555,
+   -81.681
+  ],
+  "tip_point": [
+   26.596,
+   -56.555,
+   -81.681
+  ],
+  "segments": [
+   {
+    "from_head": -3.0,
+    "to": 0.0,
+    "d": 6.01
+   },
+   {
+    "from_head": 0.25,
+    "to": 4.0,
+    "d": 4.01
+   },
+   {
+    "from_head": 4.0,
+    "to": 7.25,
+    "d": 3.41
+   },
+   {
+    "from_head": 7.25,
+    "to": 7.75,
+    "d": 2.84
+   },
+   {
+    "from_head": 7.75,
+    "to": 8.25,
+    "d": 2.25
+   }
+  ],
+  "parts": [
+   {
+    "part": "Part_28__01",
+    "from_head": 0.5,
+    "to": 4.5,
+    "desc": "hole d 4.1-4.4 (screw d 4.0)"
+   },
+   {
+    "part": "LowerLeftLip__01",
+    "from_head": 4.0,
+    "to": 7.5,
+    "desc": "hole d 5.4-7.4 (screw d 3.4)"
+   }
+  ]
+ },
+ {
+  "connector": "M3_Shoulder__03",
+  "type": "M3_Shoulder",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   36.846,
+   -66.004,
+   -49.734
+  ],
+  "tip_point": [
+   28.596,
+   -66.004,
+   -49.734
+  ],
+  "segments": [
+   {
+    "from_head": -3.0,
+    "to": 0.0,
+    "d": 6.01
+   },
+   {
+    "from_head": 0.25,
+    "to": 4.0,
+    "d": 4.01
+   },
+   {
+    "from_head": 4.0,
+    "to": 7.25,
+    "d": 3.41
+   },
+   {
+    "from_head": 7.25,
+    "to": 7.75,
+    "d": 2.84
+   },
+   {
+    "from_head": 7.75,
+    "to": 8.25,
+    "d": 2.25
+   }
+  ],
+  "parts": [
+   {
+    "part": "ULLLinkB__01",
+    "from_head": 0.5,
+    "to": 6.5,
+    "desc": "hole d 4.1-4.4 (screw d 4.0)"
+   },
+   {
+    "part": "UpperLeftLip__01",
+    "from_head": 4.0,
+    "to": 7.5,
+    "desc": "hole d 5.4-7.4 (screw d 3.4)"
+   }
+  ]
+ },
+ {
+  "connector": "M3_Shoulder__04",
+  "type": "M3_Shoulder",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   41.9,
+   -54.612,
+   -66.27
+  ],
+  "tip_point": [
+   33.9,
+   -54.612,
+   -66.27
+  ],
+  "segments": [
+   {
+    "from_head": -3.0,
+    "to": 0.0,
+    "d": 6.01
+   },
+   {
+    "from_head": 0.25,
+    "to": 4.0,
+    "d": 4.01
+   },
+   {
+    "from_head": 4.0,
+    "to": 7.25,
+    "d": 3.41
+   },
+   {
+    "from_head": 7.25,
+    "to": 7.75,
+    "d": 2.84
+   }
+  ],
+  "parts": [
+   {
+    "part": "Part_29__01",
+    "from_head": 0.5,
+    "to": 2.5,
+    "desc": "hole d 4.1-4.4 (screw d 4.0)"
+   },
+   {
+    "part": "Part_30__01",
+    "from_head": 4.5,
+    "to": 7.5,
+    "desc": "hole d 5.4-7.4 (screw d 3.4)"
+   }
+  ]
+ },
+ {
+  "connector": "M3_Shoulder__05",
+  "type": "M3_Shoulder",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -35.846,
+   -56.12,
+   -82.061
+  ],
+  "tip_point": [
+   -27.846,
+   -56.12,
+   -82.061
+  ],
+  "segments": [
+   {
+    "from_head": -3.0,
+    "to": 0.0,
+    "d": 6.01
+   },
+   {
+    "from_head": 0.0,
+    "to": 4.0,
+    "d": 4.01
+   },
+   {
+    "from_head": 4.0,
+    "to": 7.5,
+    "d": 3.01
+   },
+   {
+    "from_head": 7.5,
+    "to": 8.0,
+    "d": 2.55
+   }
+  ],
+  "parts": [
+   {
+    "part": "Part_39__01",
+    "from_head": 0.25,
+    "to": 4.25,
+    "desc": "hole d 4.1-4.4 (screw d 4.0)"
+   },
+   {
+    "part": "Part_37__01",
+    "from_head": 4.75,
+    "to": 8.25,
+    "desc": "hole d 4.6-6.6 (screw d 3.0)"
+   }
+  ]
+ },
+ {
+  "connector": "M3_Shoulder__06",
+  "type": "M3_Shoulder",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -37.846,
+   -66.007,
+   -49.749
+  ],
+  "tip_point": [
+   -29.846,
+   -66.007,
+   -49.749
+  ],
+  "segments": [
+   {
+    "from_head": -3.0,
+    "to": 0.0,
+    "d": 6.01
+   },
+   {
+    "from_head": 0.0,
+    "to": 4.0,
+    "d": 4.01
+   },
+   {
+    "from_head": 4.0,
+    "to": 7.5,
+    "d": 3.01
+   },
+   {
+    "from_head": 7.5,
+    "to": 8.0,
+    "d": 2.55
+   }
+  ],
+  "parts": [
+   {
+    "part": "Part_36__01",
+    "from_head": 0.25,
+    "to": 6.25,
+    "desc": "hole d 4.1-4.4 (screw d 4.0)"
+   },
+   {
+    "part": "Part_34__01",
+    "from_head": 4.75,
+    "to": 8.25,
+    "desc": "hole d 4.6-6.6 (screw d 3.0)"
+   }
+  ]
+ },
+ {
+  "connector": "M3_Shoulder__07",
+  "type": "M3_Shoulder",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   44.8,
+   -37.173,
+   -74.103
+  ],
+  "tip_point": [
+   36.8,
+   -37.173,
+   -74.103
+  ],
+  "segments": [
+   {
+    "from_head": -3.0,
+    "to": 0.0,
+    "d": 6.01
+   },
+   {
+    "from_head": 0.25,
+    "to": 4.0,
+    "d": 4.01
+   },
+   {
+    "from_head": 4.0,
+    "to": 7.0,
+    "d": 3.41
+   },
+   {
+    "from_head": 7.0,
+    "to": 7.5,
+    "d": 3.01
+   },
+   {
+    "from_head": 7.5,
+    "to": 8.0,
+    "d": 2.55
+   }
+  ],
+  "parts": [
+   {
+    "part": "Part_32__01",
+    "from_head": 0.5,
+    "to": 2.5,
+    "desc": "hole d 4.1-4.4 (screw d 4.0)"
+   },
+   {
+    "part": "Part_29__01",
+    "from_head": 3.0,
+    "to": 5.5,
+    "desc": "hole d 5.2-6.7 (screw d 3.7)"
+   }
+  ]
+ },
+ {
+  "connector": "M3_Shoulder__08",
+  "type": "M3_Shoulder",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -47.4,
+   -30.944,
+   -34.57
+  ],
+  "tip_point": [
+   -39.4,
+   -30.944,
+   -34.57
+  ],
+  "segments": [
+   {
+    "from_head": -3.0,
+    "to": 0.0,
+    "d": 6.01
+   },
+   {
+    "from_head": 0.0,
+    "to": 4.0,
+    "d": 4.01
+   },
+   {
+    "from_head": 4.0,
+    "to": 7.5,
+    "d": 3.01
+   },
+   {
+    "from_head": 7.5,
+    "to": 8.0,
+    "d": 2.55
+   }
+  ],
+  "parts": [
+   {
+    "part": "Part_42__01",
+    "from_head": 0.5,
+    "to": 3.0,
+    "desc": "hole d 4.1-4.4 (screw d 4.0)"
+   },
+   {
+    "part": "Part_41__01",
+    "from_head": 5.5,
+    "to": 9.0,
+    "desc": "hole d 4.6-6.6 (screw d 3.0)"
+   }
+  ]
+ },
+ {
+  "connector": "M3_Shoulder__09",
+  "type": "M3_Shoulder",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -37.846,
+   -65.997,
+   -37.749
+  ],
+  "tip_point": [
+   -29.846,
+   -65.997,
+   -37.749
+  ],
+  "segments": [
+   {
+    "from_head": -3.0,
+    "to": 0.0,
+    "d": 6.01
+   },
+   {
+    "from_head": 0.0,
+    "to": 4.0,
+    "d": 4.01
+   },
+   {
+    "from_head": 4.0,
+    "to": 7.5,
+    "d": 3.01
+   },
+   {
+    "from_head": 7.5,
+    "to": 8.0,
+    "d": 2.55
+   }
+  ],
+  "parts": [
+   {
+    "part": "Part_35__01",
+    "from_head": 0.25,
+    "to": 2.75,
+    "desc": "hole d 4.1-4.4 (screw d 4.0)"
+   },
+   {
+    "part": "Part_34__01",
+    "from_head": 4.75,
+    "to": 8.75,
+    "desc": "hole d 4.6-6.6 (screw d 3.0)"
+   }
+  ]
+ },
+ {
+  "connector": "M3_Shoulder__10",
+  "type": "M3_Shoulder",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   47.4,
+   -30.946,
+   -34.559
+  ],
+  "tip_point": [
+   39.4,
+   -30.946,
+   -34.559
+  ],
+  "segments": [
+   {
+    "from_head": -3.0,
+    "to": 0.0,
+    "d": 6.01
+   },
+   {
+    "from_head": 0.25,
+    "to": 4.0,
+    "d": 4.01
+   },
+   {
+    "from_head": 4.0,
+    "to": 7.25,
+    "d": 3.41
+   },
+   {
+    "from_head": 7.25,
+    "to": 7.75,
+    "d": 2.84
+   }
+  ],
+  "parts": [
+   {
+    "part": "Part_31__01",
+    "from_head": 0.5,
+    "to": 3.0,
+    "desc": "hole d 4.1-4.4 (screw d 4.0)"
+   },
+   {
+    "part": "Part_30__01",
+    "from_head": 3.0,
+    "to": 6.5,
+    "desc": "hole d 5.4-7.4 (screw d 3.4)"
+   }
+  ]
+ },
+ {
+  "connector": "M3_Shoulder__11",
+  "type": "M3_Shoulder",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -39.7,
+   -54.776,
+   -66.13
+  ],
+  "tip_point": [
+   -31.7,
+   -54.776,
+   -66.13
+  ],
+  "segments": [
+   {
+    "from_head": -3.0,
+    "to": 0.0,
+    "d": 6.01
+   },
+   {
+    "from_head": 0.0,
+    "to": 4.0,
+    "d": 4.01
+   },
+   {
+    "from_head": 4.0,
+    "to": 7.5,
+    "d": 3.01
+   },
+   {
+    "from_head": 7.5,
+    "to": 8.0,
+    "d": 2.55
+   }
+  ],
+  "parts": [
+   {
+    "part": "Part_40__01",
+    "from_head": 0.5,
+    "to": 2.5,
+    "desc": "hole d 4.1-4.4 (screw d 4.0)"
+   },
+   {
+    "part": "Part_41__01",
+    "from_head": 4.5,
+    "to": 7.5,
+    "desc": "hole d 5.0-7.0 (screw d 3.0)"
+   }
+  ]
+ },
+ {
+  "connector": "M3_Shoulder__12",
+  "type": "M3_Shoulder",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -44.8,
+   -37.324,
+   -73.948
+  ],
+  "tip_point": [
+   -36.8,
+   -37.324,
+   -73.948
+  ],
+  "segments": [
+   {
+    "from_head": -3.0,
+    "to": 0.0,
+    "d": 6.01
+   },
+   {
+    "from_head": 0.0,
+    "to": 4.0,
+    "d": 4.01
+   },
+   {
+    "from_head": 4.0,
+    "to": 7.5,
+    "d": 3.01
+   },
+   {
+    "from_head": 7.5,
+    "to": 8.0,
+    "d": 2.55
+   }
+  ],
+  "parts": [
+   {
+    "part": "Part_43__01",
+    "from_head": 0.5,
+    "to": 2.5,
+    "desc": "hole d 4.1-4.4 (screw d 4.0)"
+   },
+   {
+    "part": "Part_40__01",
+    "from_head": 5.5,
+    "to": 7.5,
+    "desc": "hole d 5.0-7.0 (screw d 3.0)"
+   }
+  ]
+ },
+ {
+  "connector": "M3_Shoulder__13",
+  "type": "M3_Shoulder",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -35.846,
+   -56.001,
+   -94.036
+  ],
+  "tip_point": [
+   -27.846,
+   -56.001,
+   -94.036
+  ],
+  "segments": [
+   {
+    "from_head": -3.0,
+    "to": 0.0,
+    "d": 6.01
+   },
+   {
+    "from_head": 0.0,
+    "to": 4.0,
+    "d": 4.01
+   },
+   {
+    "from_head": 4.0,
+    "to": 7.5,
+    "d": 3.01
+   },
+   {
+    "from_head": 7.5,
+    "to": 8.0,
+    "d": 2.55
+   }
+  ],
+  "parts": [
+   {
+    "part": "Part_38__01",
+    "from_head": -0.75,
+    "to": 2.75,
+    "desc": "hole d 4.1-4.4 (screw d 4.0)"
+   },
+   {
+    "part": "Part_37__01",
+    "from_head": 4.75,
+    "to": 8.75,
+    "desc": "hole d 4.6-6.6 (screw d 3.0)"
+   }
+  ]
+ },
+ {
+  "connector": "M3_Shoulder__14",
+  "type": "M3_Shoulder",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   34.726,
+   -56.538,
+   -93.682
+  ],
+  "tip_point": [
+   26.726,
+   -56.538,
+   -93.682
+  ],
+  "segments": [
+   {
+    "from_head": -3.0,
+    "to": 0.0,
+    "d": 6.01
+   },
+   {
+    "from_head": 0.25,
+    "to": 4.0,
+    "d": 4.01
+   },
+   {
+    "from_head": 4.0,
+    "to": 7.5,
+    "d": 3.01
+   },
+   {
+    "from_head": 7.5,
+    "to": 8.0,
+    "d": 2.55
+   }
+  ],
+  "parts": [
+   {
+    "part": "Part_27__01",
+    "from_head": -1.0,
+    "to": 2.5,
+    "desc": "hole d 4.1-4.4 (screw d 4.0)"
+   },
+   {
+    "part": "LowerLeftLip__01",
+    "from_head": 3.5,
+    "to": 7.5,
+    "desc": "hole d 5.0-7.0 (screw d 3.0)"
+   }
+  ]
+ },
+ {
+  "connector": "M4Insert__01",
+  "type": "M4Insert",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   25.081,
+   -52.762,
+   -46.442
+  ],
+  "tip_point": [
+   16.831,
+   -52.762,
+   -46.442
+  ],
+  "segments": [
+   {
+    "from_head": -1.0,
+    "to": 0.0,
+    "d": 7.13
+   },
+   {
+    "from_head": 0.0,
+    "to": 7.75,
+    "d": 5.63
+   }
+  ],
+  "parts": [
+   {
+    "part": "M4_Shoulder_SSHE_M4_5_5_A2__03",
+    "from_head": -2.5,
+    "to": 5.5,
+    "desc": "SOLID (no hole modelled)"
+   },
+   {
+    "part": "ULLLinkB__01",
+    "from_head": -2.5,
+    "to": -2.0,
+    "desc": "hole d 5.6-5.7 (screw d 5.6)"
+   },
+   {
+    "part": "Chamfered_plain_washer_normal_M5__01",
+    "from_head": -1.5,
+    "to": -1.5,
+    "desc": "hole d 5.6-5.7 (screw d 5.6)"
+   },
+   {
+    "part": "TopBase__01",
+    "from_head": -1.0,
+    "to": 9.5,
+    "desc": "hole d 5.6-5.7 (screw d 5.6)"
+   }
+  ]
+ },
+ {
+  "connector": "M4Insert__02",
+  "type": "M4Insert",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   25.671,
+   -43.51,
+   -84.858
+  ],
+  "tip_point": [
+   17.421,
+   -43.51,
+   -84.858
+  ],
+  "segments": [
+   {
+    "from_head": -1.0,
+    "to": 0.0,
+    "d": 7.13
+   },
+   {
+    "from_head": 0.0,
+    "to": 7.75,
+    "d": 5.63
+   }
+  ],
+  "parts": [
+   {
+    "part": "M4_Shoulder_SSHE_M4_5_5_A2__01",
+    "from_head": -2.5,
+    "to": 5.0,
+    "desc": "SOLID (no hole modelled)"
+   },
+   {
+    "part": "Part_28__01",
+    "from_head": -2.5,
+    "to": -2.0,
+    "desc": "hole d 5.6-5.7 (screw d 5.6)"
+   },
+   {
+    "part": "JawBase__01",
+    "from_head": -1.5,
+    "to": 9.5,
+    "desc": "hole d 5.6-5.7 (screw d 5.6)"
+   }
+  ]
+ },
+ {
+  "connector": "M4_Shoulder_SSHE_M4_5_5_A2__01",
+  "type": "M4_Shoulder_SSHE_M4_5_5_A2",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   30.281,
+   -43.504,
+   -84.869
+  ],
+  "tip_point": [
+   20.281,
+   -43.504,
+   -84.869
+  ],
+  "segments": [
+   {
+    "from_head": -4.0,
+    "to": 0.0,
+    "d": 8.02
+   },
+   {
+    "from_head": 0.25,
+    "to": 5.0,
+    "d": 5.02
+   },
+   {
+    "from_head": 5.0,
+    "to": 9.0,
+    "d": 4.39
+   },
+   {
+    "from_head": 9.0,
+    "to": 9.5,
+    "d": 3.97
+   },
+   {
+    "from_head": 9.5,
+    "to": 10.0,
+    "d": 3.4
+   }
+  ],
+  "parts": [
+   {
+    "part": "Part_28__01",
+    "from_head": -3.5,
+    "to": 2.5,
+    "desc": "hole d 5.1-5.4 (screw d 5.0)"
+   },
+   {
+    "part": "JawBase__01",
+    "from_head": 3.5,
+    "to": 11.0,
+    "desc": "hole d 4.8-5.4 (screw d 4.4)"
+   },
+   {
+    "part": "M4Insert__02",
+    "from_head": 4.0,
+    "to": 11.0,
+    "desc": "hole d 4.4-4.5 (screw d 4.4)"
+   }
+  ]
+ },
+ {
+  "connector": "M4_Shoulder_SSHE_M4_5_5_A2__02",
+  "type": "M4_Shoulder_SSHE_M4_5_5_A2",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -30.571,
+   -52.756,
+   -46.447
+  ],
+  "tip_point": [
+   -20.571,
+   -52.756,
+   -46.447
+  ],
+  "segments": [
+   {
+    "from_head": -4.0,
+    "to": 0.0,
+    "d": 8.02
+   },
+   {
+    "from_head": 0.0,
+    "to": 5.0,
+    "d": 5.02
+   },
+   {
+    "from_head": 5.0,
+    "to": 9.5,
+    "d": 4.03
+   },
+   {
+    "from_head": 9.5,
+    "to": 10.0,
+    "d": 3.4
+   }
+  ],
+  "parts": [
+   {
+    "part": "Part_36__01",
+    "from_head": -5.5,
+    "to": 2.5,
+    "desc": "hole d 5.1-5.4 (screw d 5.0)"
+   },
+   {
+    "part": "TopBase__01",
+    "from_head": 4.5,
+    "to": 11.0,
+    "desc": "hole d 5.0-6.0 (screw d 4.0)"
+   }
+  ]
+ },
+ {
+  "connector": "M4_Shoulder_SSHE_M4_5_5_A2__03",
+  "type": "M4_Shoulder_SSHE_M4_5_5_A2",
+  "axis": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "head_point": [
+   29.571,
+   -52.755,
+   -46.447
+  ],
+  "tip_point": [
+   19.571,
+   -52.755,
+   -46.447
+  ],
+  "segments": [
+   {
+    "from_head": -4.0,
+    "to": 0.0,
+    "d": 8.02
+   },
+   {
+    "from_head": 0.0,
+    "to": 5.0,
+    "d": 5.02
+   },
+   {
+    "from_head": 5.0,
+    "to": 9.5,
+    "d": 4.02
+   },
+   {
+    "from_head": 9.5,
+    "to": 10.0,
+    "d": 3.4
+   }
+  ],
+  "parts": [
+   {
+    "part": "ULLLinkB__01",
+    "from_head": -5.5,
+    "to": 2.5,
+    "desc": "hole d 5.1-5.4 (screw d 5.0)"
+   },
+   {
+    "part": "Chamfered_plain_washer_normal_M5__01",
+    "from_head": 2.5,
+    "to": 3.0,
+    "desc": "hole d 5.1-5.4 (screw d 5.0)"
+   },
+   {
+    "part": "M4Insert__01",
+    "from_head": 3.5,
+    "to": 11.0,
+    "desc": "hole d 4.0-4.1 (screw d 4.0)"
+   },
+   {
+    "part": "TopBase__01",
+    "from_head": 3.5,
+    "to": 11.0,
+    "desc": "hole d 5.0-6.0 (screw d 4.0)"
+   }
+  ]
+ },
+ {
+  "connector": "M4_Shoulder_SSHE_M4_5_5_A2__04",
+  "type": "M4_Shoulder_SSHE_M4_5_5_A2",
+  "axis": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "head_point": [
+   -31.281,
+   -43.044,
+   -85.12
+  ],
+  "tip_point": [
+   -21.281,
+   -43.044,
+   -85.12
+  ],
+  "segments": [
+   {
+    "from_head": -4.0,
+    "to": 0.0,
+    "d": 8.02
+   },
+   {
+    "from_head": 0.0,
+    "to": 5.0,
+    "d": 5.02
+   },
+   {
+    "from_head": 5.0,
+    "to": 9.5,
+    "d": 4.03
+   },
+   {
+    "from_head": 9.5,
+    "to": 10.0,
+    "d": 3.4
+   }
+  ],
+  "parts": [
+   {
+    "part": "Part_39__01",
+    "from_head": -3.5,
+    "to": 2.5,
+    "desc": "hole d 5.1-5.4 (screw d 5.0)"
+   },
+   {
+    "part": "JawBase__01",
+    "from_head": 4.0,
+    "to": 11.0,
+    "desc": "hole d 5.0-6.0 (screw d 4.0)"
+   }
+  ]
+ }
+]

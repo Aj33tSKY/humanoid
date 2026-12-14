@@ -1,0 +1,20 @@
+category,item,qty,source,notes
+servo,SG90 micro servo,6,OBJ+eyes.py,eyes LR/UD + 4 lids; recommend MG90S drop-in (same envelope) instead
+servo,MG90S micro servo (metal gear),13,OBJ (11 seen) + brows mirror,brows 4 + mouth 9
+servo,MG996R standard servo,1,OBJ,jaw; confirm second jaw servo
+controller,Raspberry Pi Pico (stock) OR ESP32-S3 + 2x PCA9685 (proposed),3 / 1+2,code,see plan F7
+fastener,SHCS M2x6,22,OBJ,lower bound (assembly partial)
+fastener,SHCS M2x8,2,OBJ,
+fastener,SHCS M2.5x8,8,OBJ,
+fastener,SHCS M3x6,8,OBJ,
+fastener,SHCS M3x8,8,OBJ,
+fastener,SHCS M3x10,6,OBJ,
+fastener,SHCS M4x6,2,OBJ,
+fastener,SHCS M4x8,4,OBJ,
+fastener,SHCS M4x16,6,OBJ,
+fastener,M3 shoulder screw,14,OBJ,mouth linkages
+fastener,M4 shoulder screw SSHE-M4-5-5,4,OBJ,jaw pivots
+fastener,M4 heat-set insert,2,OBJ,
+fastener,washer M4 / M5,1/1,OBJ,
+power,5-6 V servo PSU >=10 A + fuse + E-stop,1,plan,20 servos stall peak
+other,fan (FanBracket/vents present),1,OBJ,size TBD from CAD

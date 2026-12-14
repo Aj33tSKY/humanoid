@@ -1,0 +1,855 @@
+"""Head v3 rig: every mechanism's geometry (as primitive ops), kinematics and poses. Pure python (also runs inside Fusion).
+
+Frame: origin between the eye centres, x = head's left, y = forward, z = up, mm. Left-side parts are defined; right-side
+parts are x-mirrors posed by the mirrored transform M T M (eyes pan the same way: handled explicitly).
+Primitive ops (consumed by fusion_head.py):
+  plate  : o,u,v frame, t=(t0,t1) along w=u x v, outline = segments in (a,b): ('L',p,q) ('A',p,m,q) ('C',c,r); cut=True cuts
+  holes  : o,u,v, t=(t0,t1), pts=[(a,b,d)]   (cut)
+  sphere : c, r   cavity : c, r (cut)   cyl : p, q, r   cone : c (apex), d (unit), h, half (deg) (cut)
+  band   : c, r0, r1, th0, th1  (spherical shell band about the x axis through c, th from +y toward +z, deg)
+"""
+import math, importlib.util, os
+
+_HERE = os.path.dirname(os.path.abspath(__file__)) if '__file__' in globals() else '/Users/ajeet/Desktop/humanoid/humanoid-head/headv3'
+_spec = importlib.util.spec_from_file_location('layout', os.path.join(_HERE, 'layout.py'))
+L = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(L)
+
+BUSH, TAP = L.BUSHING_D, L.HOLE_D
+EX = L.EYE_SPACING / 2                         # 37.455
+E = (EX, 0.0, 0.0)                             # left eye centre
+
+
+# ================================================================ vector / 2D helpers
+def add(a, b): return tuple(x + y for x, y in zip(a, b))
+def sub(a, b): return tuple(x - y for x, y in zip(a, b))
+def mul(a, s): return tuple(x * s for x in a)
+def dot(a, b): return sum(x * y for x, y in zip(a, b))
+def cross(a, b): return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+def norm(a): return math.sqrt(dot(a, a))
+def unit(a): n = norm(a); return tuple(x / n for x in a)
+def mir(p): return (-p[0], p[1], p[2])
+def rot2(p, a, c=(0.0, 0.0)):
+    cs, sn = math.cos(a), math.sin(a); dx, dy = p[0] - c[0], p[1] - c[1]
+    return (c[0] + cs * dx - sn * dy, c[1] + sn * dx + cs * dy)
+def pol(c, r, a_deg): return (c[0] + r * math.cos(math.radians(a_deg)), c[1] + r * math.sin(math.radians(a_deg)))
+def d2(a, b): return math.hypot(a[0] - b[0], a[1] - b[1])
+def ang2(p, c): return math.atan2(p[1] - c[1], p[0] - c[0])
+
+def circ_int(c1, r1, c2, r2, prefer):
+    d = d2(c1, c2)
+    if d > r1 + r2 or d < abs(r1 - r2) or d == 0: return None
+    a = (r1 * r1 - r2 * r2 + d * d) / (2 * d); h = math.sqrt(max(r1 * r1 - a * a, 0))
+    ux, uy = (c2[0] - c1[0]) / d, (c2[1] - c1[1]) / d
+    px, py = c1[0] + a * ux, c1[1] + a * uy
+    s1, s2 = (px - h * uy, py + h * ux), (px + h * uy, py - h * ux)
+    return s1 if d2(s1, prefer) <= d2(s2, prefer) else s2
+
+def bisect(f, lo, hi, n=60):
+    xs = [lo + (hi - lo) * k / 200 for k in range(201)]
+    for k in sorted(range(200), key=lambda k: abs(f(xs[k]))):
+        a, b = xs[k], xs[k + 1]
+        if f(a) * f(b) <= 0: break
+    else: return None
+    for _ in range(n):
+        m = (a + b) / 2
+        if f(a) * f(m) <= 0: b = m
+        else: a = m
+    return (a + b) / 2
+
+
+# ================================================================ 2D outlines
+def seg_stadium(c1, r1, c2, r2):
+    dx, dy = c2[0] - c1[0], c2[1] - c1[1]; Ln = math.hypot(dx, dy); u = (dx / Ln, dy / Ln); n = (-u[1], u[0])
+    k = (r1 - r2) / Ln; s = math.sqrt(1 - k * k)
+    m1 = (k * u[0] + s * n[0], k * u[1] + s * n[1]); m2 = (k * u[0] - s * n[0], k * u[1] - s * n[1])
+    T = lambda c, r, m: (c[0] + r * m[0], c[1] + r * m[1])
+    return [('L', T(c1, r1, m1), T(c2, r2, m1)), ('A', T(c2, r2, m1), (c2[0] + r2 * u[0], c2[1] + r2 * u[1]), T(c2, r2, m2)),
+            ('L', T(c2, r2, m2), T(c1, r1, m2)), ('A', T(c1, r1, m2), (c1[0] - r1 * u[0], c1[1] - r1 * u[1]), T(c1, r1, m1))]
+
+def seg_poly(pts): return [('L', pts[i], pts[(i + 1) % len(pts)]) for i in range(len(pts))]
+def seg_rect(a0, a1, b0, b1): return seg_poly([(a0, b0), (a1, b0), (a1, b1), (a0, b1)])
+def seg_circle(c, r): return [('C', c, r)]
+def seg_hex(c, r, a0=30.0): return seg_poly([pol(c, r, a0 + 60 * k) for k in range(6)])
+
+def seg_hull(pts, r):
+    P = sorted(set(pts))
+    def cr(o, a, b): return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lo, hi = [], []
+    for p in P:
+        while len(lo) >= 2 and cr(lo[-2], lo[-1], p) <= 0: lo.pop()
+        lo.append(p)
+    for p in reversed(P):
+        while len(hi) >= 2 and cr(hi[-2], hi[-1], p) <= 0: hi.pop()
+        hi.append(p)
+    H = lo[:-1] + hi[:-1]; n = len(H); out = []
+    def nr(a, b):
+        dx, dy = b[0] - a[0], b[1] - a[1]; l = math.hypot(dx, dy); return (dy / l, -dx / l)
+    for i in range(n):
+        a, b, c = H[i], H[(i + 1) % n], H[(i + 2) % n]; m = nr(a, b); m2 = nr(b, c)
+        bx, by = m[0] + m2[0], m[1] + m2[1]; bl = math.hypot(bx, by); bis = (bx / bl, by / bl)
+        out.append(('L', (a[0] + r * m[0], a[1] + r * m[1]), (b[0] + r * m[0], b[1] + r * m[1])))
+        out.append(('A', (b[0] + r * m[0], b[1] + r * m[1]), (b[0] + r * bis[0], b[1] + r * bis[1]), (b[0] + r * m2[0], b[1] + r * m2[1])))
+    return out
+
+
+# ================================================================ ops
+YZ = dict(o=(0.0, 0.0, 0.0), u=(0.0, 1.0, 0.0), v=(0.0, 0.0, 1.0))      # (a,b) = (y,z), t = x
+XY = dict(o=(0.0, 0.0, 0.0), u=(1.0, 0.0, 0.0), v=(0.0, 1.0, 0.0))      # (a,b) = (x,y), t = z
+XZ = dict(o=(0.0, 0.0, 0.0), u=(0.0, 0.0, 1.0), v=(1.0, 0.0, 0.0))      # (a,b) = (z,x), t = y
+
+def plate(frame, t, outline, cut=False): return dict(op='plate', t=tuple(sorted(t)), outline=outline, cut=cut, **frame)
+def holes(frame, t, pts): return dict(op='holes', t=tuple(sorted(t)), pts=pts, **frame)
+def cyl(p, q, r): return dict(op='cyl', p=p, q=q, r=r)
+
+def mirror_op(op):
+    o = dict(op)
+    if op['op'] in ('plate', 'holes'):
+        o['o'] = mir(op['o']); o['u'] = mir(op['u']); o['v'] = mul(mir(op['v']), -1)
+        fb = lambda p: (p[0], -p[1])
+        if op['op'] == 'plate':
+            o['outline'] = [('C', fb(s[1]), s[2]) if s[0] == 'C' else (s[0],) + tuple(fb(p) for p in s[1:]) for s in op['outline']]
+        else:
+            o['pts'] = [(a, -b, d) for a, b, d in op['pts']]
+    elif op['op'] in ('sphere', 'cavity', 'band'): o['c'] = mir(op['c'])
+    elif op['op'] == 'cyl': o['p'] = mir(op['p']); o['q'] = mir(op['q'])
+    elif op['op'] == 'cone': o['c'] = mir(op['c']); o['d'] = mir(op['d'])
+    return o
+
+
+# ================================================================ servos
+MICRO = dict(L=22.8, W=12.2, H=22.7, tip=28.4, shaft_off=6.1, ear_span=32.2, ear_w=(-12.8, -10.3))
+HORN_T, ARM_T, HORN_R = 2.5, 2.5, 6.0
+# ground modules: Core (spine box + servo holders + eye frames), NeckBlock, JawMount (bridge), Forehead, Cortex (cage)
+SPINE = dict(x=(26.0, 30.0), y=(-116.0, -74.0), z=(-44.0, 78.0), front=(-78.0, -74.0), back=(-116.0, -112.0))
+BRIDGE_TOP = -44.0
+STRUT_AF = 7.0
+
+# forehead: rods lean back FH_TILT with the forehead; (s, b) = (along rod, forward normal) from the rail top point FH_B (y, z)
+FH_TILT = 22.0
+FH_D = (-math.sin(math.radians(FH_TILT)), math.cos(math.radians(FH_TILT)))
+FH_N = (FH_D[1], -FH_D[0])
+FH_B = (20.0, 29.5)
+def sb(s, b): return (FH_B[0] + s * FH_D[0] + b * FH_N[0], FH_B[1] + s * FH_D[1] + b * FH_N[1])
+SL_S0, SL_PIN_B, SL_LINK, SL_ARM = 32.0, -10.0, 24.0, 18.0      # slider rest s, pin offset behind, link, servo arm
+FH_WING_X, FH_WING_ANG = 14.0, 12.0        # brow line: straight across the glabella, swept back toward the temples
+FH_TEMPLE_X, FH_TEMPLE_ANG = 46.0, 40.0    # past the brow rods the frame sweeps hard back toward the temples
+def bo(x):
+    a = abs(x)
+    return -(min(max(a - FH_WING_X, 0.0), FH_TEMPLE_X - FH_WING_X) * math.tan(math.radians(FH_WING_ANG))
+             + max(a - FH_TEMPLE_X, 0.0) * math.tan(math.radians(FH_TEMPLE_ANG)))
+SL_PIN_BS = {'brow': -14.0, 'brow_c': SL_PIN_B, 'nose': SL_PIN_B}
+SL_S0S = {'brow': SL_S0, 'brow_c': SL_S0, 'nose': -20.0}          # nose bridge rides the short rods below the brow rail
+SL_LINKS = {'brow': SL_LINK, 'brow_c': SL_LINK, 'nose': 34.0}
+def slg(name):
+    """(servo yz, arm tip yz, link pin yz) at rest: arm square to the rods, so the tip runs along them"""
+    pin = sb(SL_S0S[name], SL_PIN_BS[name]); L = SL_LINKS[name]; tip = (pin[0] + L * FH_D[0], pin[1] + L * FH_D[1])
+    return (tip[0] - SL_ARM * FH_N[0], tip[1] - SL_ARM * FH_N[1]), tip, pin
+SL_SRV = slg('brow_c')[0]
+SL_A0 = math.atan2(FH_N[1], FH_N[0])
+ROOF_Z = (SL_SRV[1] + 8.2, SL_SRV[1] + 12.2)                     # bracket edge (W/2 + 2.5) overlaps the roof 0.4
+SPINE['z'] = (SPINE['z'][0], ROOF_Z[0])
+
+# name: (S horn seat, w shaft dir, u body dir, parent, struts [(target, pad normal or None)], extra bracket rects (a0,a1,b0,b1))
+SERVOS = {
+    'eye_pan':   ((0.0, 0.0, 3.0), (0, 0, 1), (0, -1, 0), 'core', [((0.0, -76.0, 10.0), None)], []),
+    'eye_tilt':  ((14.0, -45.0, -26.0), (1, 0, 0), (0, -1, 0), 'core', [], [(26.0, 33.0, -8.6, 8.6)]),
+    # lid servos sit behind each eye, inboard; pushrods run forward beside the eye to levers on the lids' inner ears
+    'lid_up':    ((EX - 12.5, -50.0, 34.0), (-1, 0, 0), (0, -1, 0), 'core', [((34.0, -40.0, 1.0), None), ((28.0, -78.0, 36.0), None)], []),
+    'lid_low':   ((EX - 10.0, -62.0, -34.0), (-1, 0, 0), (0, -1, 0), 'core',            # low: its rod passes under the tilt crossbar
+                  [((50.0, -40.0, -1.0), None), ((28.0, -82.0, -34.0), None)], []),
+    'cheek':     ((71.5, -14.0, -31.5), (1, 0, 0), (0, -1, 0), 'core',
+                  [((64.0, -40.0, 0.0), None)], []),
+    'lip_up':    ((9.0, 26.5, -34.5), (0, 1, 0), (0, 0, -1), 'bridge', [((9.0, -26.0, -46.0), None)], []),   # faces forward, arm in the frontal plane
+    'corner_up': ((34.0, -21.0, -47.0), (-1, 0, 0), (0, -1, 0), 'bridge', [((36.0, -40.0, -46.0), None)], []),
+    'corner_lo': ((34.0, -21.0, -82.5), (-1, 0, 0), (0, -1, 0), 'bridge', [((36.0, -40.0, -46.0), None)], []),
+    'lip_low':   ((12.0, 15.0, -100.0), (0, 1, 0), (0, 0, 1), 'jaw', [((12.0, 4.0, -116.0), None)], []),
+    'brow':      ((40.75,) + slg('brow')[0], (-1, 0, 0), (0, -1, 0), 'forehead', [], [(-19.8, 30.4, 8.6, ROOF_Z[0] + 0.4 - slg('brow')[0][1])]),
+    'brow_c':    ((6.0,) + SL_SRV, (-1, 0, 0), (0, -1, 0), 'forehead', [], []),
+    'nose':      ((1.5,) + slg('nose')[0], (1, 0, 0), (0, -1, 0), 'core', [((-7.0, 10.0, -6.0), None)], []),   # deep, between the eyes
+}
+CENTRAL = ('eye_pan', 'eye_tilt', 'brow_c', 'nose')
+BRACKET_OPT = {'cheek': dict(tab=(7.0, 7.0), start='horn'), 'lip_up': dict(tab=(1.0, 9.0)), 'lip_low': dict(tab=(9.0, 1.0))}
+
+def perp_frame(p, d):
+    d = unit(d); ref = (0.0, 0.0, 1.0) if abs(d[2]) < 0.9 else (1.0, 0.0, 0.0)
+    u = unit(cross(ref, d)); return dict(o=p, u=u, v=cross(d, u))
+
+def hexbar(p, q, af=STRUT_AF):
+    """hex-section strut p -> q (flats af)"""
+    return plate(perp_frame(p, sub(q, p)), (0.0, norm(sub(q, p))), seg_hex((0, 0), af / math.sqrt(3), 0.0))
+
+def pad(T, n, size=12.0, t=5.0):
+    """landing pad on another module's face at T (n = that face's outward normal); returns (ops, strut end point)"""
+    k = max(range(3), key=lambda i: abs(n[i])); fr = {0: YZ, 1: XZ, 2: XY}[k]
+    ab = {0: (T[1], T[2]), 1: (T[2], T[0]), 2: (T[0], T[1])}[k]
+    c = T[k]; e = c + n[k] * t; h = size / 2
+    end = tuple(T[i] + n[i] * (t - 0.4) for i in range(3))            # strut ends inside the pad: a slanted end cap can't dip through
+    return [plate(fr, (min(c, e), max(c, e)), seg_rect(ab[0] - h, ab[0] + h, ab[1] - h, ab[1] + h)),
+            holes(fr, (min(c, e) - 0.1, max(c, e) + 0.1), [(ab[0], ab[1], 3.4)])], end
+
+def servo_frame(name):
+    S, w, u = SERVOS[name][:3]; w, u = unit(w), unit(u); return S, w, u, cross(w, u)
+
+def servo_ops(name):
+    S, w, u, v = servo_frame(name); k = MICRO
+    a0, a1 = -k['shaft_off'], k['L'] - k['shaft_off']; e = (k['ear_span'] - k['L']) / 2
+    return [plate(dict(o=add(S, mul(w, -k['tip'])), u=u, v=v), (0.0, k['H']), seg_rect(a0, a1, -k['W'] / 2, k['W'] / 2)),
+            plate(dict(o=S, u=u, v=v), k['ear_w'], seg_rect(a0 - e, a1 + e, -k['W'] / 2, k['W'] / 2)),
+            cyl(add(S, mul(w, -(k['tip'] - k['H']))), S, 2.5),
+            cyl(S, add(S, mul(w, HORN_T)), HORN_R)]
+
+def bracket_ops(name):
+    """frame plate on the ears' top side (window for the body, 2 ear screws) + strut(s) to the targets"""
+    S, w, u, v = servo_frame(name); k = MICRO
+    a0, a1 = -k['shaft_off'], k['L'] - k['shaft_off']; e = (k['ear_span'] - k['L']) / 2
+    t = (k['ear_w'][1], k['ear_w'][1] + 2.5); fr = dict(o=S, u=u, v=v)
+    opt = BRACKET_OPT.get(name, {}); TA, TB = opt.get('tab', (9.0, 9.0))    # end tabs carry the struts clear of the ears
+    ops = [plate(fr, t, seg_rect(a0 - e - TA, a1 + e + TB, -k['W'] / 2 - 2.5, k['W'] / 2 + 2.5))]
+    ops += [plate(fr, t, seg_rect(*r)) for r in SERVOS[name][5]]
+    ops += [
+           plate(fr, t, seg_rect(a0 - 0.3, a1 + 0.3, -k['W'] / 2 - 0.3, k['W'] / 2 + 0.3), cut=True),
+           holes(fr, t, [(a0 - e / 2, 0.0, TAP), (a1 + e / 2, 0.0, TAP)])]
+    tm = t[1] + 1.5 if opt.get('start') == 'horn' else sum(t) / 2
+    ends = [add(add(S, mul(w, tm)), mul(u, a)) for a, tb in ((a0 - e - TA + 3.0, TA), (a1 + e + TB - 3.0, TB)) if tb >= 7.0]
+    for T, n in SERVOS[name][4]:
+        A = min(ends, key=lambda p: norm(sub(p, T)))
+        if n is not None:
+            pops, T = pad(T, n); ops = pops + ops
+        ops.insert(0, hexbar(A, T))                            # struts first: the window cut also clears them
+    return ops
+
+def arm_frame(name):
+    """frame + t range of the arm plane on a servo's horn"""
+    S, w, u, v = servo_frame(name)
+    k = max(range(3), key=lambda i: abs(w[i])); s = 1 if w[k] > 0 else -1
+    fr = {0: YZ, 1: XZ, 2: XY}[k]
+    t0 = S[k] + s * HORN_T; t1 = t0 + s * ARM_T
+    ab = {0: (S[1], S[2]), 1: (S[2], S[0]), 2: (S[0], S[1])}[k]
+    return fr, (min(t0, t1), max(t0, t1)), ab
+
+def horn_holes(c, toward):
+    """centre screw + 2 horn-arm screws along the arm"""
+    a = ang2(toward, c)
+    return [(c[0], c[1], 2.6)] + [(*pol(c, r, math.degrees(a)), 1.5) for r in (6.0, 8.5)]
+
+
+# ================================================================ eyes (gimbal: pan yoke on a fixed tongue, eye tilts in the yoke)
+EYE_R, CAV_R, CONE_HALF = L.EYE_R, 16.0, 48.0
+YOKE_HALF = 11.0
+PAN_LEVER = 26.0                              # tie bar stays clear of the eye at full pan
+PAN_S = SERVOS['eye_pan'][0]
+PAN_ARM_Z = (PAN_S[2] + HORN_T, PAN_S[2] + HORN_T + ARM_T)          # 5.5 .. 8
+TIE_Z = (PAN_ARM_Z[1] + 0.5, PAN_ARM_Z[1] + 3.0)                       # 8.5 .. 11
+TILT_TH = -130.0; TILT_LUG_R = 24.0
+TILT_LUG = (EX,) + pol((0, 0), TILT_LUG_R, TILT_TH)
+TILT_S = SERVOS['eye_tilt'][0]; TILT_CRANK = 16.0
+TILT_C = (TILT_S[1], TILT_S[2]); TILT_T0 = (TILT_C[0], TILT_C[1] + TILT_CRANK)
+TILT_ROD_L = d2(TILT_T0, TILT_LUG[1:])
+CROSSBAR_R = 2.5
+
+# lids + ground frame
+SIDE_BAR = (25.8, 28.8)                       # |dx| from the eye centre
+UL_R, LL_R = (21.5, 23.0), (23.3, 24.8)
+UL_OPEN, LL_OPEN = (50.0, 115.0), (-95.0, -45.0)
+UL_CLOSE, LL_CLOSE = -55.0, 40.0
+LID_LEVER = {'UL': 18.0, 'LL': 22.0}          # lever is part of the lid's INNER ear (between the eyes)
+UL_LEVER0, LL_LEVER0 = 130.0, -105.0          # UL lever points back, LL lever points down
+X_UL_EAR, X_LL_EAR = (20.0, 22.3), (23.3, 25.3)
+X_UL_ROD, X_LL_ROD = (17.5, 20.0), (15.0, 17.5)   # |dx| inboard of the eye centre; servo arms sit just inside these
+LID_ARM = {'UL': 16.0, 'LL': 16.0}
+LID_ARM_DIR = {'UL': 240.0, 'LL': 120.0}
+
+def lid_geom(which):
+    S = SERVOS['lid_up' if which == 'UL' else 'lid_low'][0]
+    O2 = (S[1], S[2]); T0 = pol(O2, LID_ARM[which], LID_ARM_DIR[which])
+    P0 = pol((0, 0), LID_LEVER[which], UL_LEVER0 if which == 'UL' else LL_LEVER0)
+    return O2, T0, P0, d2(T0, P0)
+
+# direct arms (anchor in the arm frame's (a,b))
+ANCHORS = {'cheek': (18.0, -30.0), 'lip_up': (-58.0, 12.0), 'lip_low': (-98.0, 26.0)}
+DIRECT = ('cheek', 'lip_up', 'lip_low')
+
+# mouth corner five-bar (yz)
+MC_S1 = SERVOS['corner_up'][0][1:]; MC_S2 = SERVOS['corner_lo'][0][1:]
+MC_R = 15.0; MC_A1, MC_A2 = 30.0, -45.0
+MC_C = (20.0, -70.0)
+MC_T1, MC_T2 = pol(MC_S1, MC_R, MC_A1), pol(MC_S2, MC_R, MC_A2)
+MC_L1, MC_L2 = d2(MC_C, MC_T1), d2(MC_C, MC_T2)
+X_MC_ARM = (29.0, 31.5); X_MC_L1 = (26.5, 29.0); X_MC_L2 = (24.0, 26.5); X_MC_NODE = (19.0, 24.0)
+
+# jaw four-bar (from layout)
+J_S, J_A0, J_B0, J_R = L.JAW_SERVO_SHAFT, L.JAW_CRANK_PIN, L.JAW_LINK_JAW_PIN, L.JAW_LINK_SKULL_PIN
+
+
+# ================================================================ kinematics
+def solve_lid(which, close_frac):
+    O2, T0, P0, Lr = lid_geom(which)
+    rot = math.radians((UL_CLOSE if which == 'UL' else LL_CLOSE) * close_frac)
+    P = rot2(P0, rot); T = circ_int(O2, LID_ARM[which], P, Lr, T0)
+    return rot, ang2(T, O2) - ang2(T0, O2), P, T
+
+def solve_mouth(a1_deg, a2_deg):
+    T1 = pol(MC_S1, MC_R, MC_A1 + a1_deg); T2 = pol(MC_S2, MC_R, MC_A2 + a2_deg)
+    return T1, T2, circ_int(T1, MC_L1, T2, MC_L2, MC_C)
+
+def eye_R(pan, tilt):
+    cp, sp, ct, st = math.cos(pan), math.sin(pan), math.cos(tilt), math.sin(tilt)
+    Rz = [[cp, -sp, 0], [sp, cp, 0], [0, 0, 1]]; Rx = [[1, 0, 0], [0, ct, -st], [0, st, ct]]
+    return [[sum(Rz[i][k] * Rx[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+
+def mat_apply(R, v): return tuple(sum(R[i][j] * v[j] for j in range(3)) for i in range(3))
+
+def solve_eyes(pan, tilt):
+    """pan servo angle = pan (parallelogram); tilt crank angle psi from the left ball-jointed rod (3D)"""
+    lug = add(E, mat_apply(eye_R(pan, tilt), sub(TILT_LUG, E)))
+    Q = lambda ps: (EX, TILT_C[0] - TILT_CRANK * math.sin(ps), TILT_C[1] + TILT_CRANK * math.cos(ps))
+    psi = bisect(lambda ps: norm(sub(Q(ps), lug)) - TILT_ROD_L, -1.4, 1.4)
+    return pan, psi, lug, (None if psi is None else Q(psi))
+
+def solve_jaw(deg):
+    th = math.radians(deg); A = rot2(J_A0, th, J_S); Lr = d2(J_B0, J_R)
+    Bof = lambda ph: add(rot2(J_B0, ph, J_A0), sub(A, J_A0))
+    ph = bisect(lambda ph: d2(Bof(ph), J_R) - Lr, -1.2, 0.3)
+    return th, ph, A, Bof(ph)
+
+
+# ================================================================ 4x4 transforms (row-major, p' = R p + t)
+def m_id(): return [[1.0, 0, 0, 0], [0, 1.0, 0, 0], [0, 0, 1.0, 0], [0, 0, 0, 1.0]]
+def m_mul(A, B): return [[sum(A[i][k] * B[k][j] for k in range(4)) for j in range(4)] for i in range(4)]
+def m_rot(axis, a, c):
+    x, y, z = unit(axis); cs, sn = math.cos(a), math.sin(a); C = 1 - cs
+    R = [[cs + x * x * C, x * y * C - z * sn, x * z * C + y * sn], [y * x * C + z * sn, cs + y * y * C, y * z * C - x * sn],
+         [z * x * C - y * sn, z * y * C + x * sn, cs + z * z * C]]
+    t = sub(c, mat_apply(R, c))
+    return [R[0] + [t[0]], R[1] + [t[1]], R[2] + [t[2]], [0, 0, 0, 1.0]]
+def m_tr(t): M = m_id(); M[0][3], M[1][3], M[2][3] = t; return M
+def m_mirror(T):
+    M = m_id(); M[0][0] = -1.0; return m_mul(M, m_mul(T, M))
+def m_align(p0, q0, p1, q1):
+    """rigid transform taking segment p0->q0 onto p1->q1 (rod with ball ends)"""
+    a, b = unit(sub(q0, p0)), unit(sub(q1, p1)); ax = cross(a, b); s = norm(ax)
+    Rm = m_id() if s < 1e-9 else m_rot(ax, math.atan2(s, dot(a, b)), (0, 0, 0))
+    Rp = mat_apply([r[:3] for r in Rm[:3]], p0)
+    return m_mul(m_tr(sub(p1, Rp)), Rm)
+def X(a, yz): return m_rot((1, 0, 0), a, (0.0, yz[0], yz[1]))
+def planar(P0, Q0, P, Q):
+    """link in a yz plane: moved from P0-Q0 to P-Q"""
+    return m_mul(m_tr((0.0, P[0] - P0[0], P[1] - P0[1])), X(ang2(Q, P) - ang2(Q0, P0), P0))
+
+
+# ================================================================ parts
+def P(name, ops, side='L', group='moving', color=None):
+    return dict(name=name, ops=ops, side=side, group=group, color=color)
+
+def eye_frame_ops():
+    o = [plate(XY, (-2, 2), seg_stadium((EX, 0), 3.75, (EX, -40), 3.75)),
+         plate(XY, (-2, 2), seg_stadium((EX - SIDE_BAR[0] - 1.5, -40), 4.0, (EX + SIDE_BAR[0] + 1.5, -40), 4.0))]
+    for xs in ((EX + SIDE_BAR[0], EX + SIDE_BAR[1]), (EX - SIDE_BAR[1], EX - SIDE_BAR[0])):
+        o.append(plate(YZ, xs, seg_stadium((0, 0), 5.5, (-40, 0), 4.0)))
+    o += [hexbar((EX, -40, 0), (24.0, -76.0, 4.0)), hexbar((EX + SIDE_BAR[0] + 1.5, -40, 0), (28.0, -92.0, 8.0)),
+          holes(XY, (-3, 3), [(EX, 0, TAP)]),
+          holes(YZ, (EX + SIDE_BAR[0] - 0.5, EX + SIDE_BAR[1] + 0.5), [(0, 0, TAP)]),
+          holes(YZ, (EX - SIDE_BAR[1] - 0.5, EX - SIDE_BAR[0] + 0.5), [(0, 0, TAP)])]
+    return o
+
+def spine_ops():
+    X0, X1 = SPINE['x']; y0, y1 = SPINE['y']; z0, z1 = SPINE['z']
+    o = [plate(YZ, (X0, X1), seg_rect(y0, y1, z0, z1)), plate(YZ, (-X1, -X0), seg_rect(y0, y1, z0, z1)),
+         plate(XZ, SPINE['back'], seg_rect(z0, z1, -X1, X1)), plate(XZ, SPINE['front'], seg_rect(z0, z1, -X1, X1))]
+    for xs in ((6.0, 22.0), (-22.0, -6.0)):                                     # front windows, centre post stays
+        o.append(plate(XZ, SPINE['front'], seg_rect(-20.0, 60.0, xs[0], xs[1]), cut=True))
+    for xs in ((X0, X1), (-X1, -X0)):                                            # side wall windows
+        o.append(plate(YZ, xs, seg_rect(-106.0, -84.0, -10.0, 60.0), cut=True))
+    # electronics deck: sloped plate off the back wall, 8 standoffs (M2.5)
+    v = unit((0.0, -0.5, -0.866)); fr = dict(o=(0.0, y0, 72.0), u=(1.0, 0.0, 0.0), v=v)
+    o += [plate(fr, (0.0, 4.0), seg_rect(-40.0, 40.0, 0.0, 32.0))]
+    st = [(a, b) for a in (-30.0, -10.0, 10.0, 30.0) for b in (7.0, 26.0)]
+    w = cross(fr['u'], v)
+    for a, b in st:
+        P0 = add(fr['o'], add(mul(fr['u'], a), mul(v, b)))
+        o.append(cyl(P0, sub(P0, mul(w, 7.0)), 3.2))
+    o.append(holes(fr, (-7.1, 4.1), [(a, b, 2.2) for a, b in st]))
+    # cortex bolt points on the back wall (M3)
+    o.append(holes(XZ, SPINE['back'], [(z, x, 3.4) for z in (0.0, 40.0) for x in (-20.0, 20.0)]))
+    return o
+
+def pan_nose_ops():
+    """pan bracket front extension + tilted lower bracket = bottom anchor of the nose guide rods"""
+    return [plate(XY, (-7.3, -4.8), seg_rect(-5.5, 5.5, 10.0, 37.0)),
+            plate(FH_TF, NOSE_BKT, seg_rect(-5.5, 5.5, -10.0, 4.0)),
+            plate(FH_TF, (NT_H1_S - 8.0, NOSE_BKT[0]), seg_rect(1.6, 5.5, -10.0, -2.0)),      # clevis fingers down to the tip-link pivot
+            plate(FH_TF, (NT_H1_S - 8.0, NOSE_BKT[0]), seg_rect(-5.5, -1.6, -10.0, -2.0)),
+            holes(YZ, (-5.6, 5.6), [NT_G + (TAP,)]),
+            holes(FH_TF, (NOSE_BKT[0] - 6.0, NOSE_BKT[1] + 3.0), [(x, 0.0, ROD_D) for x in NOSE_RODS])]      # also through the pan tab
+
+def core_ops():
+    ops = spine_ops() + pan_nose_ops()[:5]
+    left = eye_frame_ops()
+    for n in SERVOS:
+        if SERVOS[n][3] == 'core':
+            b = bracket_ops(n)
+            if n in CENTRAL: ops += b
+            else: left += b
+    return ops + left + [mirror_op(o) for o in left] + pan_nose_ops()[5:]
+
+def neck_block_ops():
+    x1, y0, y1, z0, z1 = 28.0, -116.0, -84.0, -90.0, BRIDGE_TOP - 4.0          # front clears the MG996R ears/tabs
+    o = [plate(YZ, (x1 - 4, x1), seg_rect(y0, y1, z0, z1)), plate(YZ, (-x1, -x1 + 4), seg_rect(y0, y1, z0, z1)),
+         plate(XZ, (y1 - 4, y1), seg_rect(z0, z1, -x1, x1)), plate(XZ, (y0, y0 + 4), seg_rect(z0, z1, -x1, x1)),
+         plate(XY, (z0, z0 + 4), seg_rect(-x1, x1, y0, y1)),
+         holes(XY, (z0 - 0.1, z0 + 4.1), [(0.0, -100.0, 22.0)] + [(x, y, 3.4) for x in (-14.0, 14.0) for y in (-90.0, -110.0)]),
+         holes(YZ, (x1 - 4.1, x1 + 0.1), [(y, -62.0, 3.4) for y in (-90.0, -100.0, -110.0)]),       # cortex bolt rows
+         holes(YZ, (-x1 - 0.1, -x1 + 4.1), [(y, -62.0, 3.4) for y in (-90.0, -100.0, -110.0)]),
+         holes(XZ, (y0 - 0.1, y0 + 4.1), [(-66.0, x, 3.4) for x in (-12.0, 12.0)])]                  # cortex back legs
+    return o
+
+# ---------------- forehead module: tilted rod box; L / R brow sliders + centre forehead-nose bar, servos high inside
+FH_TF = dict(o=(0.0, FH_B[0], FH_B[1]), u=(1.0, 0.0, 0.0), v=(0.0, FH_N[0], FH_N[1]))      # (a, b) = (x, b), t = s
+FH_NF = dict(o=(0.0, FH_B[0], FH_B[1]), u=(1.0, 0.0, 0.0), v=(0.0, -FH_D[0], -FH_D[1]))    # (a, b) = (x, -s), t = b
+ROD_D, SLIDE_D = 3.0, 3.2
+BROW_RODS = (30.0, 44.0)                  # left pair (right mirrored)
+BROWC_RODS = (-9.0, 9.0)
+NOSE_RODS = (-4.0, 4.0)
+RAIL_S, TOPBAR_S, NOSE_BKT = (-4.0, 0.0), (56.0, 60.0), (-42.0, -38.0)
+RAIL_B = (-6.0, 4.0)
+NOSE_DS = -52.0                           # nose block below the forehead block (same bar)
+NOSE_BAR = (-80.0, 4.0)                   # bar s range relative to the slider centre
+X_LINK = {'brow': (33.25, 35.75), 'brow_c': (-1.5, 1.0), 'nose': (1.5, 4.0)}
+X_LUG = {'brow': (30.75, 33.25), 'brow_c': (-4.0, -1.5), 'nose': (-1.0, 1.5)}
+SLIDER_X = {'brow': (25.0, 49.0), 'brow_c': (-13.0, 13.0), 'nose': (-7.0, 7.0)}
+SLIDE_RODS = {'brow': BROW_RODS, 'brow_c': BROWC_RODS, 'nose': NOSE_RODS}
+FH_W = 56.0
+
+FH_RAIL_X, FH_TOP_X = 60.0, 52.0           # front outline tapers: wide brow rail, narrower top bar
+
+def chevron(xw, b0, b1, b0_end=None):
+    """(x, b) outline of a brow-line band between b0 and b1, following the swept brow line bo(x)"""
+    xs = (-xw, -FH_TEMPLE_X, -FH_WING_X, FH_WING_X, FH_TEMPLE_X, xw)
+    be = b0 if b0_end is None else b0_end
+    return seg_poly([(x, (be if abs(x) == xw else b0) + bo(x)) for x in xs] + [(x, b1 + bo(x)) for x in reversed(xs)])
+
+def side_frame_ops():
+    """slanted side frame from the brow-rail end up and in to the top-bar end (left side)"""
+    Pr = (FH_RAIL_X,) + sb(RAIL_S[0] / 2, 1.0 + bo(FH_RAIL_X))
+    Pt = (FH_TOP_X,) + sb(sum(TOPBAR_S) / 2, 1.0 + bo(FH_TOP_X))
+    u = unit(sub(Pt, Pr)); g = math.radians(FH_TEMPLE_ANG)
+    m3 = (math.sin(g), math.cos(g) * FH_N[0], math.cos(g) * FH_N[1]); v = unit(sub(m3, mul(u, dot(m3, u))))
+    L = norm(sub(Pt, Pr))
+    return [plate(dict(o=Pr, u=u, v=v), (-2.0, 2.0), seg_rect(-2.0, L + 2.0, -4.0, 4.0))]
+
+def brow_rods():
+    return [(x, bo(x)) for x in BROW_RODS]
+
+def forehead_ops():
+    W = FH_W; rods_xb = brow_rods() + [(-x, b) for x, b in brow_rods()] + [(x, 0.0) for x in BROWC_RODS]
+    ry = [(x, bo(x) * FH_N[0]) for x in (W, FH_TEMPLE_X, FH_WING_X)]
+    o = [plate(XY, ROOF_Z, seg_poly([(-W, -30.0), (W, -30.0)] + ry + [(-x, y) for x, y in reversed(ry)])),  # roof (front follows the brow line)
+         plate(XY, ROOF_Z, seg_rect(-30.0, 30.0, SPINE['y'][0], -30.0)),                     # narrow over the spine (cage clears it)
+         plate(FH_TF, TOPBAR_S, chevron(FH_TOP_X, -4.0, 6.0)),                           # rod top bar
+         plate(FH_TF, RAIL_S, chevron(FH_RAIL_X, RAIL_B[0], RAIL_B[1], -2.0)),                         # brow rail
+         *side_frame_ops(), *[mirror_op(q) for q in side_frame_ops()],
+         plate(XY, ROOF_Z, seg_rect(-16.0, 16.0, -104.0, -44.0), cut=True),                  # roof window (wiring / access)
+         plate(XY, ROOF_Z, seg_rect(32.5, 39.0, -38.0, -6.0), cut=True),                     # arm / link slots
+         plate(XY, ROOF_Z, seg_rect(-39.0, -32.5, -38.0, -6.0), cut=True),
+         plate(XY, ROOF_Z, seg_rect(-2.3, 4.3, -33.0, -6.0), cut=True),
+         holes(FH_TF, (TOPBAR_S[0] - 6.0, TOPBAR_S[1] + 8.0), [(x, b, ROD_D) for x, b in rods_xb]),                # also through the roof
+         holes(FH_TF, (RAIL_S[0] - 0.1, RAIL_S[1] + 0.1), [(x, b, ROD_D) for x, b in rods_xb + [(x, 0.0) for x in NOSE_RODS]]),
+         holes(XY, (ROOF_Z[0] - 0.1, ROOF_Z[1] + 0.1), [(x, y, 3.4) for x in (-48.0, 48.0) for y in (-20.0,)] + [(x, -36.0, 3.4) for x in (-50.0, 50.0)] + [(x, -100.0, 3.4) for x in (-22.0, 22.0)])]
+    for n in SERVOS:
+        if SERVOS[n][3] == 'forehead':
+            b = bracket_ops(n); o += b if n in CENTRAL else b + [mirror_op(q) for q in b]
+    return o
+
+def _rod(x, s0, s1, b=0.0):
+    p, q = sb(s0, b), sb(s1, b); return cyl((x,) + p, (x,) + q, ROD_D / 2)
+
+def guide_rod_ops():
+    o = [_rod(x, RAIL_S[0], TOPBAR_S[1], b) for x, b in brow_rods() + [(-x, b) for x, b in brow_rods()]]
+    o += [_rod(x, RAIL_S[0], TOPBAR_S[1]) for x in BROWC_RODS]
+    return o + [_rod(x, NOSE_BKT[0], RAIL_S[1] - 2.0) for x in NOSE_RODS]
+
+def slider_link_geom(name):
+    return slg(name) + (SL_LINKS[name],)
+
+def solve_slider(name, deg):
+    """servo deg -> (tip, pin, slide s): pin moves along the rod, link length fixed"""
+    srv, _, pin0 = slg(name)
+    a = SL_A0 + math.radians(deg); tip = (srv[0] + SL_ARM * math.cos(a), srv[1] + SL_ARM * math.sin(a))
+    r = (pin0[0] - tip[0], pin0[1] - tip[1]); rd = r[0] * FH_D[0] + r[1] * FH_D[1]
+    ds = -rd - math.sqrt(rd * rd - (r[0] ** 2 + r[1] ** 2) + SL_LINKS[name] ** 2)
+    return tip, (pin0[0] + ds * FH_D[0], pin0[1] + ds * FH_D[1]), ds
+
+def slider_ops(name):
+    c = SL_S0S[name]; xl = X_LUG[name]; pb = SL_PIN_BS[name]; pin = slg(name)[2]
+    if name == 'brow':                                                   # block square to the swept brow line, node facing out
+        g = math.radians(FH_WING_ANG); t, m = (math.cos(g), -math.sin(g)), (math.sin(g), math.cos(g))
+        (xa, ba), (xb, bb) = brow_rods()
+        def P2(p, ft, fm): return (p[0] + ft * t[0] + fm * m[0], p[1] + ft * t[1] + fm * m[1])
+        blk = seg_poly([P2((xa, ba), -5, -5), P2((xb, bb), 4, -5), P2((xb, bb), 4, 5), P2((xa, ba), -5, 5)])
+        xc = 37.0; pc = (xc, bo(xc))
+        fp = seg_poly([P2(pc, -4, 4.9), P2(pc, 4, 4.9), P2(pc, 4, 8.0), P2(pc, -4, 8.0)])
+        m3 = (m[0], m[1] * FH_N[0], m[1] * FH_N[1])
+        nb = c - 14.0; n0 = (xc + 7.9 * m[0],) + sb(nb, bo(xc) + 7.9 * m[1]); nf = perp_frame(n0, m3)
+        bl = bo(sum(xl) / 2) - 5.0 / math.cos(g) + 1.0                 # lug runs from inside the block back to the pin
+        o = [plate(FH_TF, (c - 4, c + 4), blk), plate(FH_TF, (c - 14.0, c + 4.0), fp),
+             plate(nf, (0.0, 5.1), seg_hex((0.0, 0.0), 5.5)), holes(nf, (-0.1, 5.2), [(0.0, 0.0, 3.0)])]
+        rods = brow_rods()
+    else:
+        x0, x1 = SLIDER_X[name]; bl = -4.0
+        o = [plate(FH_TF, (c - 4, c + 4), seg_rect(x0, x1, -5.0, 5.0))]
+        rods = [(x, 0.0) for x in SLIDE_RODS[name]]
+    o += [plate(YZ, xl, seg_poly([sb(c - 4, pb - 3.5), sb(c + 4, pb - 3.5), sb(c + 4, bl), sb(c - 4, bl)])),
+          holes(FH_TF, (c - 4.1, c + 4.1), [(x, b, SLIDE_D) for x, b in rods]),
+          holes(YZ, (xl[0] - 0.1, xl[1] + 0.1), [pin + (BUSH,)])]
+    if name == 'brow':
+        return o
+    elif name == 'brow_c':                                               # forehead bar down to the glabella
+        o += [plate(FH_TF, (c - 16.0, c + 4.0), seg_rect(-4.0, 4.0, 4.9, 8.0))]
+        for sn in (c, c - 12.0):
+            o += [plate(FH_NF, (7.9, 13.0), seg_hex((0.0, -sn), 5.5)), holes(FH_NF, (7.8, 13.1), [(0.0, -sn, 3.0)])]
+    else:                                                                # nose bridge: front plate down to the tip hinge
+        h = NT_H1_S - c
+        prof = [(2.5, c + 4.0), (3.5, c - 14.0), (7.0, c - 29.0), (7.0, c - 37.0), (3.0, c - 40.0)]   # thin bridge widening to the alae
+        pl = [(x, -sv) for x, sv in prof] + [(-x, -sv) for x, sv in reversed(prof)]
+        o += [plate(FH_NF, (4.9, 8.0), seg_poly(pl)),
+              plate(YZ, (-3.0, 3.0), seg_stadium(sb(c - 36.0, 8.0), 3.0, NT_H1, 3.5)),
+              holes(YZ, (-3.1, 3.1), [NT_H1 + (BUSH,)]),
+              plate(FH_NF, (7.9, 12.0), seg_hex((0.0, -(c + 2.0)), 5.0)), holes(FH_NF, (7.8, 12.1), [(0.0, -(c + 2.0), 3.0)])]
+        w = nose_wing_ops()                                              # alar wings carrying the smile-bar pins
+        o += w + [mirror_op(q) for q in w]
+    return o
+
+# smile lines (per side): 2 flat parallel bars lying on the cheek surface, nose -> mouth corner.
+# Outer ends pivot on the CheekFrame hubs (K); inner ends are slotted over pins on the nose wing (N), so the nose drives them.
+SM_PHI = 25.0                                            # cheek wrap: bar plane turned back from the frontal plane
+SM_O = (12.0,) + sb(SL_S0S['nose'] - 36.0, 2.0)           # upper nose pin, just behind the alar tab
+SM_E1 = (0.0,) + FH_D                                    # nose slide direction (in the bar plane)
+SM_E2 = (math.cos(math.radians(SM_PHI)), -math.sin(math.radians(SM_PHI)) * FH_N[0], -math.sin(math.radians(SM_PHI)) * FH_N[1])
+SM_NRM = cross(SM_E1, SM_E2)                             # outward face normal; bars at t 0.3..2.8 along it
+SM_F = dict(o=SM_O, u=SM_E1, v=SM_E2)
+SM_T = {'SmileUp': (-2.8, -0.3), 'SmileLow': (-5.9, -3.4)}   # both bars tuck behind the nose's alar tabs
+SM_BARS = {'SmileUp': ((0.0, 0.0), (-12.3, 33.8)), 'SmileLow': ((-13.0, 0.0), (-25.3, 33.8))}   # (N, K) in (a, c)
+SM_C0 = (48.0, 4.0, -32.0)                               # cheek frame elbow, under the orbit
+def sm3(a, c): return add(SM_O, add(mul(SM_E1, a), mul(SM_E2, c)))
+
+def smile_pose(name, ds):
+    """bar hinged on the nose pin N (moves ds along e1), slotted over the cheek pin K"""
+    (na, nc), (ka, kc) = SM_BARS[name]
+    da = math.atan2(kc - nc, ka - na - ds) - math.atan2(kc - nc, ka - na)
+    return m_mul(m_tr(mul(SM_E1, ds)), m_rot(SM_NRM, da, sm3(na, nc)))
+
+def smile_ops(name):
+    (na, nc), K = SM_BARS[name]
+    N = (na, nc)
+    ls = [d2(K, (na + solve_slider('nose', a)[2], nc)) for a in RANGE['nose']]
+    L0 = d2(K, N); u = ((K[0] - na) / L0, (K[1] - nc) / L0)
+    q = lambda k: (na + k * u[0], nc + k * u[1])
+    lo, hi = min(ls) - 0.5, max(ls) + 0.5
+    t = SM_T[name]
+    return [plate(SM_F, t, seg_stadium(N, 4.0, q(hi + 1.0), 4.5)),          # eye on the nose pin, slot over the cheek pin
+            plate(SM_F, t, seg_hex(N, 4.6)),
+            plate(SM_F, t, seg_stadium(q(lo), 1.6, q(hi), 1.6), cut=True),
+            holes(SM_F, (t[0] - 0.1, t[1] + 0.1), [N + (BUSH,)])]
+
+def nose_wing_ops():
+    """alar tabs on the nose plate (left side) + pin bosses along the bar hinge axis; the bars hang behind them"""
+    c = SL_S0S['nose']; o = []
+    pts = [(7.0, -(c - 30.0)), (7.0, -(c - 36.0))]
+    for N, _ in SM_BARS.values():
+        P3 = sm3(*N); pts.append((P3[0], -fh_s(P3)))
+        o += [cyl(add(P3, mul(SM_NRM, -0.2)), add(P3, mul(SM_NRM, 5.8)), 3.0)]
+    o.insert(0, plate(FH_NF, (4.9, 8.0), seg_hull(pts, 3.0)))
+    return o + [holes(SM_F, (-0.3, 8.0), [N + (TAP,) for N, _ in SM_BARS.values()])]
+
+def fh_s(P3):
+    """s coordinate (along the forehead rods) of a 3D point"""
+    return (P3[1] - FH_B[0]) * FH_D[0] + (P3[2] - FH_B[1]) * FH_D[1]
+
+def cheek_frame_ops():
+    """ground, per side: hex hubs behind the smile-bar pivots, strutted to an elbow and onto the eye frame's outer side bar"""
+    o = []; hubs = []
+    for k, (_, K) in SM_BARS.items():
+        t1 = SM_T[k][0] - 0.3
+        o += [plate(SM_F, (-14.0, t1), seg_hex(K, 5.5)), holes(SM_F, (-14.1, t1 + 0.1), [K + (TAP,)])]
+        hubs.append(add(sm3(*K), mul(SM_NRM, -11.0)))
+    pops, T = pad((EX + SIDE_BAR[0] + 1.5, -12.0, -5.5), (0.0, 0.0, -1.0))
+    return pops + o + [hexbar(hubs[0], hubs[1]), hexbar(hubs[0], SM_C0), hexbar(SM_C0, T), plate(perp_frame(SM_C0, (0, 0, 1)), (-4.6, 4.6), seg_hex((0, 0), 5.5))]
+
+# nose tip: hinged to the bridge (H1); a short link from the tip (H2) to the nose bracket (G) pitches it as the bridge slides
+NT_H1_S = SL_S0S['nose'] - 46.0
+NT_H1 = sb(NT_H1_S, 8.0)
+NT_H2 = (NT_H1[0] - 8.66 * FH_D[0] - 5.0 * FH_N[0], NT_H1[1] - 8.66 * FH_D[1] - 5.0 * FH_N[1])   # 10 mm lever, down + back
+NT_T = (NT_H1[0] - 13.0 * FH_D[0], NT_H1[1] - 13.0 * FH_D[1])
+NT_G = sb(NT_H1_S - 2.0, -4.0)
+NT_LG = d2(NT_H2, NT_G)
+X_NT_LINK = (-1.25, 1.25)                # centre link, between the tip cheeks and the clevis fingers
+
+def solve_nose_tip(ds):
+    H1 = (NT_H1[0] + ds * FH_D[0], NT_H1[1] + ds * FH_D[1])
+    return H1, circ_int(H1, 10.0, NT_G, NT_LG, NT_H2)
+
+def nose_tip_ops():
+    o = []
+    for xs in ((3.5, 6.0), (-6.0, -3.5)):                                # side cheeks straddle the bridge plate
+        o += [plate(YZ, xs, seg_stadium(NT_H1, 3.5, NT_T, 4.0)), plate(YZ, xs, seg_stadium(NT_H1, 3.5, NT_H2, 3.0))]
+    n3 = (0.0, FH_N[0], FH_N[1]); T3 = (0.0,) + NT_T
+    nf = perp_frame(add(T3, mul(n3, 1.0)), n3)
+    o += [plate(nf, (0.0, 5.0), seg_hex((0.0, 0.0), 6.5, 0.0)), holes(nf, (-0.1, 5.1), [(0.0, 0.0, 3.0)]),
+          plate(YZ, (-6.0, 6.0), seg_circle(NT_T, 3.5)),
+          holes(YZ, (-6.1, 6.1), [NT_H1 + (TAP,), NT_H2 + (TAP,)])]
+    return o
+
+def nose_tip_link_ops():
+    return [plate(YZ, X_NT_LINK, seg_stadium(NT_G, 3.5, NT_H2, 2.6)), holes(YZ, X_NT_LINK, [NT_G + (BUSH,), NT_H2 + (BUSH,)])]
+
+def slider_arm_ops(name):
+    fr, t, S2 = arm_frame(name)
+    tip = slg(name)[1]
+    return [plate(fr, t, seg_stadium(S2, HORN_R, tip, 3.5)), holes(fr, t, horn_holes(S2, tip) + [tip + (TAP,)])]
+
+def slider_link_ops(name):
+    xs = X_LINK[name]
+    _, tip, pin = slg(name)
+    return [plate(YZ, xs, seg_stadium(tip, 3.5, pin, 3.5)), holes(YZ, xs, [tip + (BUSH,), pin + (TAP,)])]
+
+# ---------------- cortex: removable skull-shaped frame of hex tubes + hex hubs, open back for the electronics deck
+CAGE_AF, HUB_AF, HUB_T = 8.0, 16.0, 10.0
+CAGE_CTR = (0.0, -60.0, 10.0)
+# human head outline: flat-ish crown, temples pulled in, near-vertical sides just outside the face mechanisms, narrowing to the jaw
+# snug: ~10 mm off the parts it frames; ties into the forehead roof, the eye frame (cheekbone), spine and neck block
+CAGE_N = dict(A1=(54.0, -10.0, 96.0), A2=(42.0, -114.0, 88.0), T0=(0.0, -58.0, 100.0), S1=(76.0, -36.0, 86.0),
+              S2=(74.0, -90.0, 40.0), S3=(50.0, -138.0, 56.0), O1=(36.0, -148.0, 12.0), Z1=(76.0, -34.0, 6.0),
+              S5=(72.0, -92.0, -14.0), L1=(44.0, -126.0, -40.0))
+CAGE_E = [('A1', 'T0'), ('A2', 'T0'), ('A1', 'A2'), ('A1', 'S1'), ('A2', 'S3'), ('A2', 'S2'), ('S1', 'S2'), ('S1', 'Z1'),
+          ('Z1', 'S2'), ('Z1', 'S5'), ('S2', 'S3'), ('S2', 'S5'), ('S5', 'L1'), ('S3', 'O1'), ('O1', 'L1'), ('S2', 'O1'),
+          ('A1', "A1'"), ('L1', "L1'")]
+def cage_tabs():
+    """(face frame, t range, outline, holes (a, b), legs [(node, leg end)])"""
+    W, yb = FH_W, SPINE['y'][0]
+    return [('L', XY, (ROOF_Z[1], ROOF_Z[1] + 4.0), seg_rect(42.0, 54.0, -26.0, -14.0), [(48.0, -20.0)], [('A1', (48.0, -20.0, ROOF_Z[1] + 3.5))]),
+            ('L', XY, (ROOF_Z[1], ROOF_Z[1] + 4.0), seg_rect(44.0, 56.0, -42.0, -30.0), [(50.0, -36.0)], [('S1', (50.0, -36.0, ROOF_Z[1] + 3.5))]),
+            ('L', YZ, (EX + SIDE_BAR[1], EX + SIDE_BAR[1] + 4.0), seg_rect(-36.0, -24.0, -5.0, 5.0), [(-30.0, 0.0)],      # cheekbone: eye frame
+             [('Z1', (EX + SIDE_BAR[1] + 8.0, -30.0, 0.0))]),
+            ('C', XZ, (yb - 4.0, yb), seg_rect(-6.0, 46.0, -26.0, 26.0), [(z, x) for z in (0.0, 40.0) for x in (-20.0, 20.0)],
+             [('O1', (20.0, yb - 8.0, 10.0))]),
+            ('C', XZ, (yb - 4.0, yb), seg_rect(-74.0, -58.0, -18.0, 18.0), [(-66.0, x) for x in (-12.0, 12.0)],
+             [('L1', (12.0, yb - 8.0, -64.0))])]
+
+def cage_ops():
+    N = dict(CAGE_N); N.update({k + "'": mir(v) for k, v in CAGE_N.items()})
+    left, centre = [], []
+    def put(lst_l, op):
+        lst_l.append(op)
+    for a, b in CAGE_E:
+        (centre if b.endswith("'") else left).append(hexbar(N[a], N[b], CAGE_AF))
+    inc = {k: [] for k in N}
+    for a, b in CAGE_E:
+        inc[a].append(unit(sub(N[b], N[a]))); inc[b].append(unit(sub(N[a], N[b])))
+    for k, p in CAGE_N.items():
+        out = unit(sub(p, CAGE_CTR)); n = (0.0, 0.0, 0.0)
+        for i in range(len(inc[k])):                                   # hub axis = normal of the plane its bars lie in
+            for j in range(i + 1, len(inc[k])):
+                c = cross(inc[k][i], inc[k][j])
+                if norm(c) > 0.2: n = add(n, mul(c, 1.0 if dot(c, out) > 0 else -1.0))
+        n = unit(n) if norm(n) > 1e-6 else out
+        fr = perp_frame(sub(p, mul(n, HUB_T / 2)), n)
+        (centre if abs(p[0]) < 1e-6 else left).extend(
+            [plate(fr, (0.0, HUB_T), seg_hex((0, 0), HUB_AF / math.sqrt(3), 0.0)), holes(fr, (-0.1, HUB_T + 0.1), [(0.0, 0.0, 3.0)])])
+    for side, fr, t, outline, hs, legs in cage_tabs():
+        lst = left if side == 'L' else centre
+        lst += [plate(fr, t, outline), holes(fr, (t[0] - 0.1, t[1] + 0.1), [(a, b, 3.4) for a, b in hs])]
+        k = {id(YZ): 0, id(XZ): 1, id(XY): 2}[id(fr)]
+        for nd, end in legs:                                           # leg lands in a hex boss on the tab's outer face
+            left.append(hexbar(N[nd], end, CAGE_AF))
+            if k == 2: continue                                        # roof tab: the leg comes straight down
+            tb = (t[1], t[1] + 8.0) if k == 0 else (t[0] - 8.0, t[0])
+            ab = (end[1], end[2]) if k == 0 else (end[2], end[0])
+            left += [plate(fr, tb, seg_hex(ab, HUB_AF / math.sqrt(3), 0.0))]
+    return centre + left + [mirror_op(o) for o in left]
+
+def yoke_ops():
+    y0 = (EX, 0)
+    return [plate(XY, (2.5, 4.5), seg_stadium((EX - YOKE_HALF, 0), 3.5, (EX + YOKE_HALF, 0), 3.5)),
+            plate(XY, (2.5, 4.5), seg_stadium((EX, 0), 4.5, (EX, -PAN_LEVER), 3.5)),          # pan lever (narrow: exits the eye's rear cone)
+            plate(XY, (-4.5, -2.5), seg_stadium((EX - YOKE_HALF, 0), 3.5, (EX + YOKE_HALF, 0), 3.5)),
+            plate(YZ, (EX + 9.0, EX + 11.5), seg_rect(-3.5, 3.5, -4.5, 4.5)),
+            plate(YZ, (EX - 11.5, EX - 9.0), seg_rect(-3.5, 3.5, -4.5, 4.5)),
+            holes(XY, (-5, 5), [(EX, 0, BUSH)]),
+            holes(XY, (2, 5), [(EX, -PAN_LEVER, BUSH)]),
+            holes(YZ, (EX - 12, EX + 12), [(0, 0, TAP)])]
+
+def eye_ops():
+    lug = TILT_LUG[1:]; root = pol((0, 0), CAV_R + 1.0, TILT_TH)
+    return [dict(op='sphere', c=E, r=EYE_R), dict(op='cavity', c=E, r=CAV_R),
+            dict(op='cone', c=E, d=(0.0, -1.0, 0.0), h=EYE_R + 4, half=CONE_HALF),
+            plate(YZ, (EX - 1.5, EX + 1.5), seg_stadium(root, 4.0, lug, 3.0)),
+            holes(YZ, (EX - 2, EX + 2), [(lug[0], lug[1], BUSH)]),
+            holes(YZ, (EX - EYE_R - 1, EX + EYE_R + 1), [(0, 0, BUSH)]),
+            plate(XZ, (EYE_R - 1.2, EYE_R + 1.0), seg_circle((0.0, EX), L.IRIS_R / 2), cut=True)]      # pupil recess
+
+def lid_ops(which):
+    UL = which == 'UL'
+    r0, r1 = UL_R if UL else LL_R; th0, th1 = UL_OPEN if UL else LL_OPEN
+    xe = X_UL_EAR if UL else X_LL_EAR
+    o = [dict(op='band', c=E, r0=r0, r1=r1, th0=th0, th1=th1)]
+    re = 5.0 if UL else 6.5
+    for xs in ((EX + xe[0], EX + xe[1]), (EX - xe[1], EX - xe[0])):
+        o.append(plate(YZ, xs, seg_circle((0, 0), re)))                      # ear disc: merges with the band near its pole
+    P0 = lid_geom(which)[2]; xi = (EX - xe[1], EX - xe[0])
+    o += [plate(YZ, xi, seg_stadium((0, 0), re, P0, 3.5)),                  # drive lever on the inner ear
+          holes(YZ, (xi[0] - 0.1, xi[1] + 0.1), [(P0[0], P0[1], TAP)]),
+          holes(YZ, (EX - xe[1] - 0.5, EX - xe[0] + 0.5), [(0, 0, BUSH)]),
+          holes(YZ, (EX + xe[0] - 0.5, EX + xe[1] + 0.5), [(0, 0, BUSH)])]
+    return o
+
+def lid_rod_ops(which):
+    O2, T0, P0, Lr = lid_geom(which); xr = X_UL_ROD if which == 'UL' else X_LL_ROD
+    xs = (EX - xr[1], EX - xr[0])
+    return [plate(YZ, xs, seg_stadium(P0, 3.5, T0, 3.5)),
+            holes(YZ, (xs[0] - 0.1, xs[1] + 0.1), [(P0[0], P0[1], BUSH), (T0[0], T0[1], BUSH)])]
+
+def lid_arm_ops(which):
+    name = 'lid_up' if which == 'UL' else 'lid_low'
+    fr, t, S2 = arm_frame(name); T0 = lid_geom(which)[1]
+    return [plate(fr, t, seg_stadium(S2, HORN_R, T0, 3.5)), holes(fr, t, horn_holes(S2, T0) + [(T0[0], T0[1], TAP)])]
+
+def direct_arm_ops(name):
+    fr, t, S2 = arm_frame(name); A = ANCHORS[name]
+    k = max(range(3), key=lambda i: abs(SERVOS[name][1][i])); s = 1 if SERVOS[name][1][k] > 0 else -1
+    post = (t[0] - 4.0, t[1]) if (s > 0) == (name != 'cheek') else (t[0], t[1] + 4.0)
+    if name == 'cheek': post = (t[0] - 6.0, t[1])
+    if name in ('lip_low', 'lip_up'): post = (t[0], t[1] + 6.0)
+    return [plate(fr, t, seg_stadium(S2, HORN_R, A, 4.0)), plate(fr, post, seg_hex(A, 4.0)),
+            holes(fr, (min(t[0], post[0]) - 0.1, max(t[1], post[1]) + 0.1), horn_holes(S2, A) + [(A[0], A[1], TAP)])]
+
+def pan_arm_ops():
+    return [plate(XY, PAN_ARM_Z, seg_stadium(PAN_S[:2], HORN_R, (0.0, -PAN_LEVER), 3.5)),
+            holes(XY, PAN_ARM_Z, horn_holes(PAN_S[:2], (0.0, -PAN_LEVER)) + [(0.0, -PAN_LEVER, BUSH)])]
+
+def tie_bar_ops():
+    return [plate(XY, TIE_Z, seg_stadium((-EX, -PAN_LEVER), 3.5, (EX, -PAN_LEVER), 3.5)),
+            holes(XY, TIE_Z, [(-EX, -PAN_LEVER, TAP), (0.0, -PAN_LEVER, TAP), (EX, -PAN_LEVER, TAP)])]
+
+def tilt_crank_ops():
+    fr, t, S2 = arm_frame('eye_tilt')
+    return [plate(fr, t, seg_stadium(S2, HORN_R, TILT_T0, 4.0)),
+            cyl((-(EX + 3.0), TILT_T0[0], TILT_T0[1]), (EX + 3.0, TILT_T0[0], TILT_T0[1]), CROSSBAR_R),
+            holes(fr, t, horn_holes(S2, TILT_T0))]
+
+def tilt_rod_ops():
+    a = (EX,) + TILT_T0; b = TILT_LUG; d = unit(sub(b, a))
+    return [cyl(add(a, mul(d, CROSSBAR_R + 1.0)), sub(b, mul(d, 4.0)), 1.5)]
+
+def mc_ops(which):
+    if which == 'arm1': S2, T, xs = MC_S1, MC_T1, X_MC_ARM
+    elif which == 'arm2': S2, T, xs = MC_S2, MC_T2, X_MC_ARM
+    if which in ('arm1', 'arm2'):
+        return [plate(YZ, xs, seg_stadium(S2, HORN_R, T, 3.5)), holes(YZ, xs, horn_holes(S2, T) + [(T[0], T[1], TAP)])]
+    if which == 'link1':
+        return [plate(YZ, X_MC_L1, seg_stadium(MC_T1, 3.5, MC_C, 3.5)),
+                holes(YZ, X_MC_L1, [(MC_T1[0], MC_T1[1], BUSH), (MC_C[0], MC_C[1], BUSH)])]
+    return [plate(YZ, X_MC_L2, seg_stadium(MC_T2, 3.5, MC_C, 4.5)), plate(YZ, X_MC_NODE, seg_hex(MC_C, 4.5)),
+            holes(YZ, (X_MC_NODE[0] - 0.1, X_MC_L2[1] + 0.1), [(MC_T2[0], MC_T2[1], BUSH), (MC_C[0], MC_C[1], TAP)])]
+
+
+def parts():
+    out = [P('Core', core_ops(), 'C', 'ground', (200, 200, 200)), P('NeckBlock', neck_block_ops(), 'C', 'ground', (170, 170, 175)),
+           P('Forehead', forehead_ops(), 'C', 'ground', (185, 185, 190)), P('Cortex', cage_ops(), 'C', 'cortex', (150, 150, 155)), P('GuideRods', guide_rod_ops(), 'C', 'ground', (200, 160, 60))]
+    for n in SERVOS:
+        out.append(P(f'Servo_{n}', servo_ops(n), 'C' if n in CENTRAL else 'L', 'jaw' if SERVOS[n][3] == 'jaw' else 'ground', (40, 60, 210)))
+    out += [P('Yoke', yoke_ops()), P('Eye', eye_ops(), color=(245, 245, 240)),
+            P('PanArm', pan_arm_ops(), 'C'), P('TieBar', tie_bar_ops(), 'C'),
+            P('TiltCrank', tilt_crank_ops(), 'C'), P('TiltRod', tilt_rod_ops(), color=(90, 90, 90)),
+            P('LidUp', lid_ops('UL'), color=(230, 200, 170)), P('LidLow', lid_ops('LL'), color=(230, 200, 170)),
+            P('LidUpRod', lid_rod_ops('UL')), P('LidLowRod', lid_rod_ops('LL')),
+            P('LidUpArm', lid_arm_ops('UL')), P('LidLowArm', lid_arm_ops('LL'))]
+    for n in DIRECT:
+        out.append(P({'cheek': 'Cheek', 'lip_up': 'LipUp', 'lip_low': 'LipLow'}[n], direct_arm_ops(n)))
+    out += [P('NoseTip', nose_tip_ops(), 'C', color=(235, 235, 230)), P('NoseTipLink', nose_tip_link_ops(), 'C'), P('SmileUp', smile_ops('SmileUp')), P('SmileLow', smile_ops('SmileLow')),
+            P('CheekFrame', cheek_frame_ops(), 'L', 'ground', (185, 185, 190))]
+    for n, nm in (('brow', 'Brow'), ('brow_c', 'BrowC'), ('nose', 'Nose')):
+        sd = 'C' if n in CENTRAL else 'L'
+        out += [P(nm + 'Arm', slider_arm_ops(n), sd), P(nm + 'Link', slider_link_ops(n), sd),
+                P(nm + 'Slider', slider_ops(n), sd, color=(235, 235, 230))]
+    out += [P('MouthArmUp', mc_ops('arm1')), P('MouthArmLow', mc_ops('arm2')),
+            P('MouthLinkUp', mc_ops('link1')), P('MouthLinkLow', mc_ops('link2'))]
+    return out
+
+JAW_EXTRA_OPS = bracket_ops('lip_low')      # joined into the jaw (with its mirror)
+BRIDGE_MOUNTED = tuple(n for n in SERVOS if SERVOS[n][3] == 'bridge')      # brackets strut down to the jaw bridge plate
+BRIDGE_EXTRA_OPS = [o for n in BRIDGE_MOUNTED for o in bracket_ops(n)]
+
+
+# ================================================================ poses
+REST = dict(jaw=0.0, pan=0.0, tilt=0.0, blink=0.0, brow=0.0, brow_c=0.0, nose=0.0, cheek=0.0, lip_up=0.0, lip_low=0.0, mc1=0.0, mc2=0.0)
+RANGE = dict(jaw=(0, 65), pan=(-25, 25), tilt=(-20, 20), blink=(0, 1), brow=(-35, 35), brow_c=(-35, 35), nose=(-25, 25), cheek=(-20, 20),
+             lip_up=(-20, 16), lip_low=(-30, 30), mc1=(-20, 20), mc2=(-20, 20))
+
+def poses(st):
+    """state -> {component name: 4x4 (mm)} for every moving component (left names end _L, right _R, central bare)"""
+    s = dict(REST); s.update(st); T = {}
+    def both(name, M): T[name + '_L'] = M; T[name + '_R'] = m_mirror(M)
+    # jaw
+    th, ph, A, B = solve_jaw(s['jaw'])
+    Mj = m_mul(m_tr((0.0, A[0] - J_A0[0], A[1] - J_A0[1])), X(ph, J_A0))
+    T['Jaw'] = Mj; T['CrankL'] = T['CrankR'] = X(th, J_S)
+    T['LinkL'] = T['LinkR'] = X(ang2(B, J_R) - ang2(J_B0, J_R), J_R)
+    T['Servo_lip_low_L'] = Mj; T['Servo_lip_low_R'] = m_mirror(Mj)
+    # eyes
+    pan, tilt = math.radians(s['pan']), math.radians(s['tilt'])
+    _, psi, lug, Q = solve_eyes(pan, tilt)
+    for sd, Ec in (('L', E), ('R', mir(E))):
+        Rz = m_rot((0, 0, 1), pan, Ec)
+        T['Yoke_' + sd] = Rz
+        T['Eye_' + sd] = m_mul(Rz, m_rot((1, 0, 0), tilt, Ec))
+    T['PanArm'] = m_rot((0, 0, 1), pan, PAN_S)
+    T['TieBar'] = m_tr((PAN_LEVER * math.sin(pan), PAN_LEVER * (1 - math.cos(pan)), 0.0))
+    T['TiltCrank'] = X(psi, TILT_C)
+    a0 = (EX,) + TILT_T0
+    MrL = m_align(a0, TILT_LUG, Q, lug); T['TiltRod_L'] = MrL
+    lugR = add(mir(E), mat_apply(eye_R(pan, tilt), sub(mir(TILT_LUG), mir(E))))
+    QR = (-EX, Q[1], Q[2]); T['TiltRod_R'] = m_align(mir(a0), mir(TILT_LUG), QR, lugR)
+    # lids
+    for w, nm in (('UL', 'Up'), ('LL', 'Low')):
+        rot, a, Pp, Tt = solve_lid(w, s['blink'])
+        O2, T0, P0, _ = lid_geom(w)
+        both('Lid' + nm, X(rot, (0.0, 0.0)))
+        both(f'Lid{nm}Arm', X(a, O2))
+        both(f'Lid{nm}Rod', planar(P0, T0, Pp, Tt))
+    # direct arms
+    H1, H2 = solve_nose_tip(solve_slider('nose', s['nose'])[2])
+    T['NoseTip'] = planar(NT_H1, NT_H2, H1, H2); T['NoseTipLink'] = planar(NT_G, NT_H2, NT_G, H2)
+    for n, nm in (('brow', 'Brow'), ('brow_c', 'BrowC'), ('nose', 'Nose')):
+        O, tip0, pin0, _ = slider_link_geom(n); tip, pin, ds = solve_slider(n, s[n])
+        Ms = {nm + 'Arm': X(math.radians(s[n]), O), nm + 'Link': planar(tip0, pin0, tip, pin),
+              nm + 'Slider': m_tr((0.0, ds * FH_D[0], ds * FH_D[1]))}
+        for k, M in Ms.items():
+            if n in CENTRAL: T[k] = M
+            else: both(k, M)
+    S = SERVOS['cheek'][0]; both('Cheek', X(math.radians(s['cheek']), S[1:]))
+    S = SERVOS['lip_up'][0]; both('LipUp', m_rot((0, 1, 0), math.radians(s['lip_up']), S))
+    S = SERVOS['lip_low'][0]
+    both('LipLow', m_mul(Mj, m_rot((0, 1, 0), math.radians(s['lip_low']), S)))
+    # mouth corners
+    T1, T2, C = solve_mouth(s['mc1'], s['mc2'])
+    both('MouthArmUp', X(math.radians(s['mc1']), MC_S1)); both('MouthArmLow', X(math.radians(s['mc2']), MC_S2))
+    both('MouthLinkUp', planar(MC_T1, MC_C, T1, C)); both('MouthLinkLow', planar(MC_T2, MC_C, T2, C))
+    dn = solve_slider('nose', s['nose'])[2]
+    for k in SM_BARS: both(k, smile_pose(k, dn))
+    T['Servo_lip_low_L'] = Mj
+    return T
+
+
+if __name__ == '__main__':
+    print('tilt rod', round(TILT_ROD_L, 2), 'mouth links', round(MC_L1, 2), round(MC_L2, 2))
+    for w in ('UL', 'LL'):
+        print(w, 'rod', round(lid_geom(w)[3], 2), 'servo deg at close 0/.5/1:',
+              [round(math.degrees(solve_lid(w, f)[1]), 1) for f in (0, 0.5, 1.0)])
+    for pan in (-25, 0, 25):
+        print('pan', pan, 'tilt crank deg', [round(math.degrees(solve_eyes(math.radians(pan), math.radians(t))[1]), 1) for t in (-20, 0, 20)])
+    print('jaw', [(d, round(math.degrees(solve_jaw(d)[1]), 1)) for d in (0, 30, 65)])
+    print('parts', len(parts()), 'ops', sum(len(p['ops']) for p in parts()))
+    for n in ('brow',):
+        print(n, 'link', round(slider_link_geom(n)[3], 1), 'slide mm at -/+:', [round(solve_slider(n, RANGE[n][i])[2], 1) for i in (0, 1)])
+    for k in ('jaw', 'pan', 'tilt', 'blink', 'mc1', 'brow', 'brow_c'):
+        st = {k: RANGE[k][1]}; print(k, 'ok', len(poses(st)))

@@ -1,0 +1,2980 @@
+{
+ "Part_35__01": [
+  {
+   "connector": "Hex_socket_head_cap_screw_M2_5x0_45_x_8__01",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -37.6,
+    -52.74,
+    -34.5
+   ],
+   "end": [
+    -32.6,
+    -52.74,
+    -34.5
+   ],
+   "desc": "hole d 3.2-3.5 (screw d 2.5)",
+   "role": "clearance"
+  },
+  {
+   "connector": "M3_Shoulder__09",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -37.6,
+    -66.0,
+    -37.75
+   ],
+   "end": [
+    -35.1,
+    -66.0,
+    -37.75
+   ],
+   "desc": "hole d 4.1-4.4 (screw d 4.0)",
+   "role": "fit / tapped"
+  }
+ ],
+ "MG90s_servo_FIX_v1_Mirror__04": [
+  {
+   "connector": "Hex_socket_head_cap_screw_M2_5x0_45_x_8__01",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -34.1,
+    -52.74,
+    -34.5
+   ],
+   "end": [
+    -28.6,
+    -52.74,
+    -34.5
+   ],
+   "desc": "SOLID (no hole modelled)",
+   "role": "threads into solid (no hole modelled)"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__03",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -26.75,
+    -61.49,
+    -34.5
+   ],
+   "end": [
+    -16.25,
+    -61.49,
+    -34.5
+   ],
+   "desc": "hole d 2.0-2.1 (screw d 2.0)",
+   "role": "fit / tapped"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__10",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -24.25,
+    -33.49,
+    -34.5
+   ],
+   "end": [
+    -16.25,
+    -33.49,
+    -34.5
+   ],
+   "desc": "hole d 2.0-2.1 (screw d 2.0)",
+   "role": "fit / tapped"
+  }
+ ],
+ "ULLLinkA__01": [
+  {
+   "connector": "Hex_socket_head_cap_screw_M2_5x0_45_x_8__02",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    36.35,
+    -52.74,
+    -34.5
+   ],
+   "end": [
+    31.35,
+    -52.74,
+    -34.5
+   ],
+   "desc": "hole d 3.8-4.8 (screw d 2.8)",
+   "role": "clearance"
+  },
+  {
+   "connector": "M3_Shoulder__01",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    36.35,
+    -65.99,
+    -37.73
+   ],
+   "end": [
+    34.35,
+    -65.99,
+    -37.73
+   ],
+   "desc": "hole d 4.1-4.4 (screw d 4.0)",
+   "role": "fit / tapped"
+  }
+ ],
+ "MG90s_servo_FIX_v1_Mirror__10": [
+  {
+   "connector": "Hex_socket_head_cap_screw_M2_5x0_45_x_8__02",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    33.35,
+    -52.74,
+    -34.5
+   ],
+   "end": [
+    27.35,
+    -52.74,
+    -34.5
+   ],
+   "desc": "SOLID (no hole modelled)",
+   "role": "threads into solid (no hole modelled)"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__08",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    23.75,
+    -33.49,
+    -34.5
+   ],
+   "end": [
+    15.75,
+    -33.49,
+    -34.5
+   ],
+   "desc": "hole d 2.3-2.4 (screw d 2.3)",
+   "role": "fit / tapped"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__11",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    26.25,
+    -61.49,
+    -34.5
+   ],
+   "end": [
+    15.75,
+    -61.49,
+    -34.5
+   ],
+   "desc": "hole d 2.3-2.4 (screw d 2.3)",
+   "role": "fit / tapped"
+  }
+ ],
+ "Part_42__01": [
+  {
+   "connector": "Hex_socket_head_cap_screw_M2_5x0_45_x_8__03",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -46.9,
+    -20.26,
+    -44.36
+   ],
+   "end": [
+    -41.4,
+    -20.26,
+    -44.36
+   ],
+   "desc": "hole d 3.5-4.5 (screw d 2.5)",
+   "role": "clearance"
+  },
+  {
+   "connector": "M3_Shoulder__08",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -46.9,
+    -30.94,
+    -34.57
+   ],
+   "end": [
+    -44.4,
+    -30.94,
+    -34.57
+   ],
+   "desc": "hole d 4.1-4.4 (screw d 4.0)",
+   "role": "fit / tapped"
+  }
+ ],
+ "MG90s_servo_FIX_v1_Mirror__09": [
+  {
+   "connector": "Hex_socket_head_cap_screw_M2_5x0_45_x_8__03",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -43.4,
+    -20.26,
+    -44.36
+   ],
+   "end": [
+    -37.9,
+    -20.26,
+    -44.36
+   ],
+   "desc": "SOLID (no hole modelled)",
+   "role": "threads into solid (no hole modelled)"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__19",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -33.8,
+    -16.91,
+    -25.4
+   ],
+   "end": [
+    -25.8,
+    -16.91,
+    -25.4
+   ],
+   "desc": "hole d 2.0-2.1 (screw d 2.0)",
+   "role": "fit / tapped"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_8__02",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -36.1,
+    -21.77,
+    -52.98
+   ],
+   "end": [
+    -23.6,
+    -21.77,
+    -52.98
+   ],
+   "desc": "hole d 2.3-2.4 (screw d 2.3)",
+   "role": "fit / tapped"
+  }
+ ],
+ "Part_38__01": [
+  {
+   "connector": "Hex_socket_head_cap_screw_M2_5x0_45_x_8__04",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -37.6,
+    -42.92,
+    -97.04
+   ],
+   "end": [
+    -33.1,
+    -42.92,
+    -97.04
+   ],
+   "desc": "hole d 3.5-4.5 (screw d 2.5)",
+   "role": "clearance"
+  },
+  {
+   "connector": "M3_Shoulder__13",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -36.6,
+    -56.0,
+    -94.04
+   ],
+   "end": [
+    -33.1,
+    -56.0,
+    -94.04
+   ],
+   "desc": "hole d 4.1-4.4 (screw d 4.0)",
+   "role": "fit / tapped"
+  }
+ ],
+ "MG90s_servo_FIX_v1_Mirror__08": [
+  {
+   "connector": "Hex_socket_head_cap_screw_M2_5x0_45_x_8__04",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -33.6,
+    -42.92,
+    -97.04
+   ],
+   "end": [
+    -28.6,
+    -42.92,
+    -97.04
+   ],
+   "desc": "SOLID (no hole modelled)",
+   "role": "threads into solid (no hole modelled)"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__17",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -26.47,
+    -52.44,
+    -96.67
+   ],
+   "end": [
+    -15.97,
+    -52.44,
+    -96.67
+   ],
+   "desc": "hole d 2.0-2.1 (screw d 2.0)",
+   "role": "fit / tapped"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__18",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -23.97,
+    -24.44,
+    -97.14
+   ],
+   "end": [
+    -15.97,
+    -24.44,
+    -97.14
+   ],
+   "desc": "hole d 2.0-2.1 (screw d 2.0)",
+   "role": "fit / tapped"
+  }
+ ],
+ "Part_27__01": [
+  {
+   "connector": "Hex_socket_head_cap_screw_M2_5x0_45_x_8__05",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    36.23,
+    -43.48,
+    -96.82
+   ],
+   "end": [
+    32.23,
+    -43.48,
+    -96.82
+   ],
+   "desc": "hole d 3.8-4.8 (screw d 2.8)",
+   "role": "clearance"
+  },
+  {
+   "connector": "M3_Shoulder__14",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    35.73,
+    -56.54,
+    -93.68
+   ],
+   "end": [
+    32.23,
+    -56.54,
+    -93.68
+   ],
+   "desc": "hole d 4.1-4.4 (screw d 4.0)",
+   "role": "fit / tapped"
+  }
+ ],
+ "MG90s_servo_FIX_v1_Mirror__03": [
+  {
+   "connector": "Hex_socket_head_cap_screw_M2_5x0_45_x_8__05",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    33.73,
+    -43.48,
+    -96.82
+   ],
+   "end": [
+    27.73,
+    -43.48,
+    -96.82
+   ],
+   "desc": "SOLID (no hole modelled)",
+   "role": "threads into solid (no hole modelled)"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__16",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    24.13,
+    -24.44,
+    -97.13
+   ],
+   "end": [
+    16.13,
+    -24.44,
+    -97.13
+   ],
+   "desc": "hole d 2.3-2.4 (screw d 2.3)",
+   "role": "fit / tapped"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__22",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    26.63,
+    -52.44,
+    -96.66
+   ],
+   "end": [
+    16.13,
+    -52.44,
+    -96.66
+   ],
+   "desc": "hole d 2.3-2.4 (screw d 2.3)",
+   "role": "fit / tapped"
+  }
+ ],
+ "Part_32__01": [
+  {
+   "connector": "Hex_socket_head_cap_screw_M2_5x0_45_x_8__06",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    44.3,
+    -23.29,
+    -61.59
+   ],
+   "end": [
+    38.8,
+    -23.29,
+    -61.59
+   ],
+   "desc": "hole d 3.8-4.7 (screw d 2.8)",
+   "role": "clearance"
+  },
+  {
+   "connector": "M3_Shoulder__07",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    44.3,
+    -37.17,
+    -74.1
+   ],
+   "end": [
+    42.3,
+    -37.17,
+    -74.1
+   ],
+   "desc": "hole d 4.1-4.4 (screw d 4.0)",
+   "role": "fit / tapped"
+  }
+ ],
+ "MG90s_servo_FIX_v1_Mirror__06": [
+  {
+   "connector": "Hex_socket_head_cap_screw_M2_5x0_45_x_8__06",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    38.3,
+    -23.29,
+    -61.59
+   ],
+   "end": [
+    35.3,
+    -23.29,
+    -61.59
+   ],
+   "desc": "SOLID (no hole modelled)",
+   "role": "threads into solid (no hole modelled)"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__05",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    31.2,
+    -26.63,
+    -80.55
+   ],
+   "end": [
+    23.2,
+    -26.63,
+    -80.55
+   ],
+   "desc": "hole d 2.3-2.4 (screw d 2.3)",
+   "role": "fit / tapped"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_8__01",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    36.3,
+    -21.78,
+    -52.97
+   ],
+   "end": [
+    23.8,
+    -21.78,
+    -52.97
+   ],
+   "desc": "hole d 2.3-2.4 (screw d 2.3)",
+   "role": "fit / tapped"
+  }
+ ],
+ "Part_31__01": [
+  {
+   "connector": "Hex_socket_head_cap_screw_M2_5x0_45_x_8__07",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    46.9,
+    -20.26,
+    -44.36
+   ],
+   "end": [
+    41.4,
+    -20.26,
+    -44.36
+   ],
+   "desc": "hole d 3.8-4.7 (screw d 2.8)",
+   "role": "clearance"
+  },
+  {
+   "connector": "M3_Shoulder__10",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    46.9,
+    -30.95,
+    -34.56
+   ],
+   "end": [
+    44.4,
+    -30.95,
+    -34.56
+   ],
+   "desc": "hole d 4.1-4.4 (screw d 4.0)",
+   "role": "fit / tapped"
+  }
+ ],
+ "MG90s_servo_FIX_v1_Mirror__05": [
+  {
+   "connector": "Hex_socket_head_cap_screw_M2_5x0_45_x_8__07",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    40.9,
+    -20.26,
+    -44.36
+   ],
+   "end": [
+    37.9,
+    -20.26,
+    -44.36
+   ],
+   "desc": "SOLID (no hole modelled)",
+   "role": "threads into solid (no hole modelled)"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__12",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    33.8,
+    -16.91,
+    -25.4
+   ],
+   "end": [
+    25.8,
+    -16.91,
+    -25.4
+   ],
+   "desc": "hole d 2.3-2.4 (screw d 2.3)",
+   "role": "fit / tapped"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_8__01",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    36.3,
+    -21.78,
+    -52.97
+   ],
+   "end": [
+    23.8,
+    -21.78,
+    -52.97
+   ],
+   "desc": "hole d 2.3-2.4 (screw d 2.3)",
+   "role": "fit / tapped"
+  }
+ ],
+ "Part_43__01": [
+  {
+   "connector": "Hex_socket_head_cap_screw_M2_5x0_45_x_8__08",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -44.3,
+    -23.3,
+    -61.59
+   ],
+   "end": [
+    -38.8,
+    -23.3,
+    -61.59
+   ],
+   "desc": "hole d 3.5-4.5 (screw d 2.5)",
+   "role": "clearance"
+  },
+  {
+   "connector": "M3_Shoulder__12",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -44.3,
+    -37.32,
+    -73.95
+   ],
+   "end": [
+    -42.3,
+    -37.32,
+    -73.95
+   ],
+   "desc": "hole d 4.1-4.4 (screw d 4.0)",
+   "role": "fit / tapped"
+  }
+ ],
+ "MG90s_servo_FIX_v1_Mirror__07": [
+  {
+   "connector": "Hex_socket_head_cap_screw_M2_5x0_45_x_8__08",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -41.3,
+    -23.3,
+    -61.59
+   ],
+   "end": [
+    -35.3,
+    -23.3,
+    -61.59
+   ],
+   "desc": "SOLID (no hole modelled)",
+   "role": "threads into solid (no hole modelled)"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__21",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -31.5,
+    -26.64,
+    -80.55
+   ],
+   "end": [
+    -23.5,
+    -26.64,
+    -80.55
+   ],
+   "desc": "hole d 2.0-2.1 (screw d 2.0)",
+   "role": "fit / tapped"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_8__02",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -36.1,
+    -21.77,
+    -52.98
+   ],
+   "end": [
+    -23.6,
+    -21.77,
+    -52.98
+   ],
+   "desc": "hole d 2.3-2.4 (screw d 2.3)",
+   "role": "fit / tapped"
+  }
+ ],
+ "Part_33__01": [
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__01",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -55.74,
+    -9.47,
+    -39.28
+   ],
+   "end": [
+    -50.74,
+    -9.47,
+    -39.28
+   ],
+   "desc": "hole d 2.7-3.0 (screw d 2.7)",
+   "role": "fit / tapped"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__04",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -55.74,
+    4.76,
+    -42.04
+   ],
+   "end": [
+    -50.74,
+    4.76,
+    -42.04
+   ],
+   "desc": "hole d 2.6-3.0 (screw d 2.6)",
+   "role": "fit / tapped"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__15",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -55.74,
+    -0.98,
+    -33.54
+   ],
+   "end": [
+    -50.74,
+    -0.98,
+    -33.54
+   ],
+   "desc": "hole d 2.7-3.0 (screw d 2.7)",
+   "role": "fit / tapped"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__20",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -56.24,
+    -3.73,
+    -47.78
+   ],
+   "end": [
+    -50.74,
+    -3.73,
+    -47.78
+   ],
+   "desc": "hole d 2.7-3.0 (screw d 2.7)",
+   "role": "fit / tapped"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M4x0_70_x_8__01",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -36.36,
+    -16.81,
+    -98.27
+   ],
+   "end": [
+    -24.36,
+    -16.81,
+    -98.27
+   ],
+   "desc": "hole d 8.0-9.0 (screw d 7.0)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M4x0_70_x_8__02",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -37.36,
+    -5.81,
+    -98.45
+   ],
+   "end": [
+    -24.36,
+    -5.81,
+    -98.45
+   ],
+   "desc": "hole d 8.0-9.0 (screw d 7.0)",
+   "role": "clearance"
+  }
+ ],
+ "Part_21__01": [
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__02",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -6.97,
+    -9.13,
+    -74.31
+   ],
+   "end": [
+    -5.47,
+    -9.13,
+    -74.31
+   ],
+   "desc": "SOLID (no hole modelled)",
+   "role": "threads into solid (no hole modelled)"
+  }
+ ],
+ "MG90s_servo_FIX_v1_Mirror__11": [
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__02",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -4.47,
+    -9.13,
+    -74.31
+   ],
+   "end": [
+    3.53,
+    -9.13,
+    -74.31
+   ],
+   "desc": "hole d 2.0-2.1 (screw d 2.0)",
+   "role": "fit / tapped"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__09",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -6.97,
+    -14.46,
+    -101.8
+   ],
+   "end": [
+    3.53,
+    -14.46,
+    -101.8
+   ],
+   "desc": "hole d 2.3-2.4 (screw d 2.3)",
+   "role": "fit / tapped"
+  }
+ ],
+ "JawBase__01": [
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__02",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -0.47,
+    -9.13,
+    -74.31
+   ],
+   "end": [
+    3.53,
+    -9.13,
+    -74.31
+   ],
+   "desc": "hole d 3.0-4.0 (screw d 2.0)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__09",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -0.47,
+    -14.46,
+    -101.8
+   ],
+   "end": [
+    3.53,
+    -14.46,
+    -101.8
+   ],
+   "desc": "hole d 2.7-3.3 (screw d 2.3)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__16",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    26.63,
+    -24.44,
+    -97.13
+   ],
+   "end": [
+    16.13,
+    -24.44,
+    -97.13
+   ],
+   "desc": "hole d 2.7-3.3 (screw d 2.3)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__17",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -20.47,
+    -52.44,
+    -96.67
+   ],
+   "end": [
+    -15.97,
+    -52.44,
+    -96.67
+   ],
+   "desc": "hole d 3.0-4.0 (screw d 2.0)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__18",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -26.47,
+    -24.44,
+    -97.14
+   ],
+   "end": [
+    -15.97,
+    -24.44,
+    -97.14
+   ],
+   "desc": "hole d 3.0-4.0 (screw d 2.0)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__22",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    20.13,
+    -52.44,
+    -96.66
+   ],
+   "end": [
+    16.13,
+    -52.44,
+    -96.66
+   ],
+   "desc": "hole d 2.7-3.3 (screw d 2.3)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M4x0_70_x_8__01",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -29.86,
+    -16.81,
+    -98.27
+   ],
+   "end": [
+    -24.36,
+    -16.81,
+    -98.27
+   ],
+   "desc": "hole d 4.8-5.4 (screw d 4.4)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M4x0_70_x_8__02",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -29.86,
+    -5.81,
+    -98.45
+   ],
+   "end": [
+    -24.36,
+    -5.81,
+    -98.45
+   ],
+   "desc": "hole d 4.8-5.4 (screw d 4.4)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M4x0_70_x_8__03",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    29.62,
+    -5.81,
+    -98.45
+   ],
+   "end": [
+    24.12,
+    -5.81,
+    -98.45
+   ],
+   "desc": "hole d 4.8-5.4 (screw d 4.4)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M4x0_70_x_8__04",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    29.62,
+    -16.81,
+    -98.26
+   ],
+   "end": [
+    24.12,
+    -16.81,
+    -98.26
+   ],
+   "desc": "hole d 4.8-5.4 (screw d 4.4)",
+   "role": "clearance"
+  },
+  {
+   "connector": "M4Insert__02",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    27.17,
+    -43.51,
+    -84.86
+   ],
+   "end": [
+    16.17,
+    -43.51,
+    -84.86
+   ],
+   "desc": "hole d 5.6-5.7 (screw d 5.6)",
+   "role": "fit / tapped"
+  },
+  {
+   "connector": "M4_Shoulder_SSHE_M4_5_5_A2__01",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    26.78,
+    -43.5,
+    -84.87
+   ],
+   "end": [
+    19.28,
+    -43.5,
+    -84.87
+   ],
+   "desc": "hole d 4.8-5.4 (screw d 4.4)",
+   "role": "clearance"
+  },
+  {
+   "connector": "M4_Shoulder_SSHE_M4_5_5_A2__04",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -27.28,
+    -43.04,
+    -85.12
+   ],
+   "end": [
+    -20.28,
+    -43.04,
+    -85.12
+   ],
+   "desc": "hole d 5.0-6.0 (screw d 4.0)",
+   "role": "clearance"
+  }
+ ],
+ "TopBase__01": [
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__03",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -20.25,
+    -61.49,
+    -34.5
+   ],
+   "end": [
+    -16.25,
+    -61.49,
+    -34.5
+   ],
+   "desc": "hole d 3.0-4.0 (screw d 2.0)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__05",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    27.2,
+    -26.63,
+    -80.55
+   ],
+   "end": [
+    23.2,
+    -26.63,
+    -80.55
+   ],
+   "desc": "hole d 2.7-3.3 (screw d 2.3)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__08",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    26.25,
+    -33.49,
+    -34.5
+   ],
+   "end": [
+    16.75,
+    -33.49,
+    -34.5
+   ],
+   "desc": "hole d 2.7-3.3 (screw d 2.3)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__10",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -26.75,
+    -33.49,
+    -34.5
+   ],
+   "end": [
+    -16.75,
+    -33.49,
+    -34.5
+   ],
+   "desc": "hole d 3.0-4.0 (screw d 2.0)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__11",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    20.25,
+    -61.49,
+    -34.5
+   ],
+   "end": [
+    15.75,
+    -61.49,
+    -34.5
+   ],
+   "desc": "hole d 2.7-3.3 (screw d 2.3)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__12",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    30.3,
+    -16.91,
+    -25.4
+   ],
+   "end": [
+    25.8,
+    -16.91,
+    -25.4
+   ],
+   "desc": "hole d 2.7-3.3 (screw d 2.3)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__19",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -30.3,
+    -16.91,
+    -25.4
+   ],
+   "end": [
+    -25.8,
+    -16.91,
+    -25.4
+   ],
+   "desc": "hole d 3.0-4.0 (screw d 2.0)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__21",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -27.0,
+    -26.64,
+    -80.55
+   ],
+   "end": [
+    -23.5,
+    -26.64,
+    -80.55
+   ],
+   "desc": "hole d 3.0-4.0 (screw d 2.0)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_8__01",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    27.3,
+    -21.78,
+    -52.97
+   ],
+   "end": [
+    23.8,
+    -21.78,
+    -52.97
+   ],
+   "desc": "hole d 2.7-3.3 (screw d 2.3)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_8__02",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -27.1,
+    -21.77,
+    -52.98
+   ],
+   "end": [
+    -23.6,
+    -21.77,
+    -52.98
+   ],
+   "desc": "hole d 2.7-3.3 (screw d 2.3)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M3x0_50_x_6__01",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -30.0,
+    5.49,
+    -27.82
+   ],
+   "end": [
+    -26.0,
+    5.49,
+    -27.82
+   ],
+   "desc": "hole d 4.0-5.0 (screw d 3.0)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M3x0_50_x_6__02",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -30.0,
+    -2.84,
+    -75.09
+   ],
+   "end": [
+    -26.0,
+    -2.84,
+    -75.09
+   ],
+   "desc": "hole d 4.0-5.0 (screw d 3.0)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M3x0_50_x_6__03",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -30.0,
+    -13.68,
+    -73.18
+   ],
+   "end": [
+    -26.0,
+    -13.68,
+    -73.18
+   ],
+   "desc": "hole d 4.0-5.0 (screw d 3.0)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M3x0_50_x_6__04",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    30.0,
+    5.49,
+    -27.82
+   ],
+   "end": [
+    26.0,
+    5.49,
+    -27.82
+   ],
+   "desc": "hole d 4.3-5.3 (screw d 3.3)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M3x0_50_x_6__05",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    30.0,
+    -5.34,
+    -25.91
+   ],
+   "end": [
+    26.0,
+    -5.34,
+    -25.91
+   ],
+   "desc": "hole d 4.3-5.3 (screw d 3.3)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M3x0_50_x_6__06",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    30.0,
+    -2.84,
+    -75.09
+   ],
+   "end": [
+    26.0,
+    -2.84,
+    -75.09
+   ],
+   "desc": "hole d 4.3-5.3 (screw d 3.3)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M3x0_50_x_6__07",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -30.0,
+    -5.34,
+    -25.91
+   ],
+   "end": [
+    -26.0,
+    -5.34,
+    -25.91
+   ],
+   "desc": "hole d 4.0-5.0 (screw d 3.0)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M3x0_50_x_6__08",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    30.0,
+    -13.68,
+    -73.18
+   ],
+   "end": [
+    26.0,
+    -13.68,
+    -73.18
+   ],
+   "desc": "hole d 4.3-5.3 (screw d 3.3)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M4x0_70_x_16__01",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    30.0,
+    14.33,
+    -57.73
+   ],
+   "end": [
+    21.0,
+    14.33,
+    -57.73
+   ],
+   "desc": "hole d 4.8-5.4 (screw d 4.4)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M4x0_70_x_16__02",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    30.0,
+    11.67,
+    -72.82
+   ],
+   "end": [
+    21.0,
+    11.67,
+    -72.82
+   ],
+   "desc": "hole d 4.8-5.4 (screw d 4.4)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M4x0_70_x_16__03",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -30.0,
+    17.0,
+    -42.66
+   ],
+   "end": [
+    -21.0,
+    17.0,
+    -42.66
+   ],
+   "desc": "hole d 4.8-5.4 (screw d 4.4)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M4x0_70_x_16__04",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -30.0,
+    14.33,
+    -57.76
+   ],
+   "end": [
+    -21.0,
+    14.33,
+    -57.76
+   ],
+   "desc": "hole d 4.8-5.4 (screw d 4.4)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M4x0_70_x_16__05",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    30.0,
+    17.0,
+    -42.63
+   ],
+   "end": [
+    21.0,
+    17.0,
+    -42.63
+   ],
+   "desc": "hole d 4.8-5.4 (screw d 4.4)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M4x0_70_x_16__06",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -30.0,
+    11.67,
+    -72.85
+   ],
+   "end": [
+    -21.0,
+    11.67,
+    -72.85
+   ],
+   "desc": "hole d 4.8-5.4 (screw d 4.4)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M4x0_70_x_6__01",
+   "axis": [
+    -0.2751,
+    0.8202,
+    -0.5015
+   ],
+   "start": [
+    8.11,
+    -78.34,
+    -31.24
+   ],
+   "end": [
+    6.6,
+    -73.83,
+    -34.0
+   ],
+   "desc": "hole d 4.8-5.4 (screw d 4.4)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M4x0_70_x_6__02",
+   "axis": [
+    0.2687,
+    0.8261,
+    -0.4954
+   ],
+   "start": [
+    -8.19,
+    -78.55,
+    -31.17
+   ],
+   "end": [
+    -6.71,
+    -74.0,
+    -33.9
+   ],
+   "desc": "hole d 5.4-6.4 (screw d 4.4)",
+   "role": "clearance"
+  },
+  {
+   "connector": "M4Insert__01",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    26.08,
+    -52.76,
+    -46.44
+   ],
+   "end": [
+    15.58,
+    -52.76,
+    -46.44
+   ],
+   "desc": "hole d 5.6-5.7 (screw d 5.6)",
+   "role": "fit / tapped"
+  },
+  {
+   "connector": "M4_Shoulder_SSHE_M4_5_5_A2__02",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -26.07,
+    -52.76,
+    -46.45
+   ],
+   "end": [
+    -19.57,
+    -52.76,
+    -46.45
+   ],
+   "desc": "hole d 5.0-6.0 (screw d 4.0)",
+   "role": "clearance"
+  },
+  {
+   "connector": "M4_Shoulder_SSHE_M4_5_5_A2__03",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    26.07,
+    -52.76,
+    -46.45
+   ],
+   "end": [
+    18.57,
+    -52.76,
+    -46.45
+   ],
+   "desc": "hole d 5.0-6.0 (screw d 4.0)",
+   "role": "clearance"
+  }
+ ],
+ "JawLink__01": [
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__06",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    56.0,
+    -3.73,
+    -47.77
+   ],
+   "end": [
+    50.5,
+    -3.73,
+    -47.77
+   ],
+   "desc": "hole d 2.4-2.7 (screw d 2.3)",
+   "role": "fit / tapped"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__07",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    55.5,
+    -9.47,
+    -39.28
+   ],
+   "end": [
+    50.5,
+    -9.47,
+    -39.28
+   ],
+   "desc": "hole d 2.4-2.7 (screw d 2.3)",
+   "role": "fit / tapped"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__13",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    55.5,
+    4.76,
+    -42.03
+   ],
+   "end": [
+    50.5,
+    4.76,
+    -42.03
+   ],
+   "desc": "hole d 2.4-2.7 (screw d 2.3)",
+   "role": "fit / tapped"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__14",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    55.5,
+    -0.98,
+    -33.54
+   ],
+   "end": [
+    50.5,
+    -0.98,
+    -33.54
+   ],
+   "desc": "hole d 2.4-2.7 (screw d 2.3)",
+   "role": "fit / tapped"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M4x0_70_x_8__03",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    37.12,
+    -5.81,
+    -98.45
+   ],
+   "end": [
+    24.12,
+    -5.81,
+    -98.45
+   ],
+   "desc": "hole d 8.0-9.0 (screw d 7.0)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M4x0_70_x_8__04",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    36.12,
+    -16.81,
+    -98.26
+   ],
+   "end": [
+    24.12,
+    -16.81,
+    -98.26
+   ],
+   "desc": "hole d 8.0-9.0 (screw d 7.0)",
+   "role": "clearance"
+  }
+ ],
+ "Component1__01": [
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__06",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    49.5,
+    -3.73,
+    -47.77
+   ],
+   "end": [
+    48.5,
+    -3.73,
+    -47.77
+   ],
+   "desc": "hole d 2.3-2.4 (screw d 2.3)",
+   "role": "fit / tapped"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__07",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    49.5,
+    -9.47,
+    -39.28
+   ],
+   "end": [
+    48.5,
+    -9.47,
+    -39.28
+   ],
+   "desc": "hole d 2.3-2.4 (screw d 2.3)",
+   "role": "fit / tapped"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__13",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    49.5,
+    4.76,
+    -42.03
+   ],
+   "end": [
+    48.5,
+    4.76,
+    -42.03
+   ],
+   "desc": "hole d 2.3-2.4 (screw d 2.3)",
+   "role": "fit / tapped"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M2x0_40_x_6__14",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    49.5,
+    -0.98,
+    -33.54
+   ],
+   "end": [
+    48.5,
+    -0.98,
+    -33.54
+   ],
+   "desc": "hole d 2.3-2.4 (screw d 2.3)",
+   "role": "fit / tapped"
+  }
+ ],
+ "Component2__01": [
+  {
+   "connector": "Hex_socket_head_cap_screw_M3x0_50_x_6__01",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -37.5,
+    5.49,
+    -27.82
+   ],
+   "end": [
+    -26.0,
+    5.49,
+    -27.82
+   ],
+   "desc": "hole d 5.0-7.0 (screw d 3.0)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M3x0_50_x_6__02",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -37.5,
+    -2.84,
+    -75.09
+   ],
+   "end": [
+    -26.0,
+    -2.84,
+    -75.09
+   ],
+   "desc": "hole d 5.0-7.0 (screw d 3.0)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M3x0_50_x_6__03",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -37.5,
+    -13.68,
+    -73.18
+   ],
+   "end": [
+    -26.0,
+    -13.68,
+    -73.18
+   ],
+   "desc": "hole d 5.0-7.0 (screw d 3.0)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M3x0_50_x_6__07",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -37.5,
+    -5.34,
+    -25.91
+   ],
+   "end": [
+    -26.0,
+    -5.34,
+    -25.91
+   ],
+   "desc": "hole d 5.0-7.0 (screw d 3.0)",
+   "role": "clearance"
+  }
+ ],
+ "Component2__02": [
+  {
+   "connector": "Hex_socket_head_cap_screw_M3x0_50_x_6__04",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    37.5,
+    5.49,
+    -27.82
+   ],
+   "end": [
+    26.0,
+    5.49,
+    -27.82
+   ],
+   "desc": "hole d 5.3-7.3 (screw d 3.3)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M3x0_50_x_6__05",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    37.5,
+    -5.34,
+    -25.91
+   ],
+   "end": [
+    26.0,
+    -5.34,
+    -25.91
+   ],
+   "desc": "hole d 5.3-7.3 (screw d 3.3)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M3x0_50_x_6__06",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    37.5,
+    -2.84,
+    -75.09
+   ],
+   "end": [
+    26.0,
+    -2.84,
+    -75.09
+   ],
+   "desc": "hole d 5.3-7.3 (screw d 3.3)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M3x0_50_x_6__08",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    37.5,
+    -13.68,
+    -73.18
+   ],
+   "end": [
+    26.0,
+    -13.68,
+    -73.18
+   ],
+   "desc": "hole d 5.3-7.3 (screw d 3.3)",
+   "role": "clearance"
+  }
+ ],
+ "SnapEyemech_v20__02": [
+  {
+   "connector": "Hex_socket_head_cap_screw_M3x0_50_x_8__01",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -72.2,
+    -8.8,
+    -15.19
+   ],
+   "end": [
+    -67.7,
+    -8.8,
+    -15.19
+   ],
+   "desc": "hole d 4.0-5.0 (screw d 3.0)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M3x0_50_x_8__04",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    72.2,
+    -25.62,
+    -15.19
+   ],
+   "end": [
+    67.7,
+    -25.62,
+    -15.19
+   ],
+   "desc": "hole d 4.3-5.3 (screw d 3.3)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M3x0_50_x_8__06",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -72.2,
+    -25.62,
+    -15.19
+   ],
+   "end": [
+    -67.7,
+    -25.62,
+    -15.19
+   ],
+   "desc": "hole d 4.0-5.0 (screw d 3.0)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M3x0_50_x_8__07",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    72.2,
+    -8.8,
+    -15.19
+   ],
+   "end": [
+    67.7,
+    -8.8,
+    -15.19
+   ],
+   "desc": "hole d 4.3-5.3 (screw d 3.3)",
+   "role": "clearance"
+  }
+ ],
+ "CheekBone__01": [
+  {
+   "connector": "Hex_socket_head_cap_screw_M3x0_50_x_8__02",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    72.2,
+    -25.62,
+    -27.19
+   ],
+   "end": [
+    67.7,
+    -25.62,
+    -27.19
+   ],
+   "desc": "hole d 4.3-5.3 (screw d 3.3)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M3x0_50_x_8__03",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    72.2,
+    -8.8,
+    -27.19
+   ],
+   "end": [
+    67.7,
+    -8.8,
+    -27.19
+   ],
+   "desc": "hole d 4.3-5.3 (screw d 3.3)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M3x0_50_x_8__05",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -72.2,
+    -8.8,
+    -27.19
+   ],
+   "end": [
+    -67.7,
+    -8.8,
+    -27.19
+   ],
+   "desc": "hole d 4.0-5.0 (screw d 3.0)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M3x0_50_x_8__08",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -72.2,
+    -25.62,
+    -27.19
+   ],
+   "end": [
+    -67.7,
+    -25.62,
+    -27.19
+   ],
+   "desc": "hole d 4.0-5.0 (screw d 3.0)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M4x0_70_x_6__01",
+   "axis": [
+    -0.2751,
+    0.8202,
+    -0.5015
+   ],
+   "start": [
+    10.18,
+    -84.5,
+    -27.48
+   ],
+   "end": [
+    8.11,
+    -78.34,
+    -31.24
+   ],
+   "desc": "hole d 6.1-6.7 (screw d 5.7)",
+   "role": "clearance"
+  },
+  {
+   "connector": "Hex_socket_head_cap_screw_M4x0_70_x_6__02",
+   "axis": [
+    0.2687,
+    0.8261,
+    -0.4954
+   ],
+   "start": [
+    -9.66,
+    -83.09,
+    -28.45
+   ],
+   "end": [
+    -8.19,
+    -78.55,
+    -31.17
+   ],
+   "desc": "hole d 7.4-8.0 (screw d 7.0)",
+   "role": "clearance"
+  }
+ ],
+ "UpperLeftLip__01": [
+  {
+   "connector": "M3_Shoulder__01",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    32.85,
+    -65.99,
+    -37.73
+   ],
+   "end": [
+    29.35,
+    -65.99,
+    -37.73
+   ],
+   "desc": "hole d 5.4-7.4 (screw d 3.4)",
+   "role": "clearance"
+  },
+  {
+   "connector": "M3_Shoulder__03",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    32.85,
+    -66.0,
+    -49.73
+   ],
+   "end": [
+    29.35,
+    -66.0,
+    -49.73
+   ],
+   "desc": "hole d 5.4-7.4 (screw d 3.4)",
+   "role": "clearance"
+  }
+ ],
+ "Part_28__01": [
+  {
+   "connector": "M3_Shoulder__02",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    34.35,
+    -56.56,
+    -81.68
+   ],
+   "end": [
+    30.35,
+    -56.56,
+    -81.68
+   ],
+   "desc": "hole d 4.1-4.4 (screw d 4.0)",
+   "role": "fit / tapped"
+  },
+  {
+   "connector": "M4Insert__02",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    28.17,
+    -43.51,
+    -84.86
+   ],
+   "end": [
+    27.67,
+    -43.51,
+    -84.86
+   ],
+   "desc": "hole d 5.6-5.7 (screw d 5.6)",
+   "role": "head pocket"
+  },
+  {
+   "connector": "M4_Shoulder_SSHE_M4_5_5_A2__01",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    33.78,
+    -43.5,
+    -84.87
+   ],
+   "end": [
+    27.78,
+    -43.5,
+    -84.87
+   ],
+   "desc": "hole d 5.1-5.4 (screw d 5.0)",
+   "role": "fit / tapped"
+  }
+ ],
+ "LowerLeftLip__01": [
+  {
+   "connector": "M3_Shoulder__02",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    30.85,
+    -56.56,
+    -81.68
+   ],
+   "end": [
+    27.35,
+    -56.56,
+    -81.68
+   ],
+   "desc": "hole d 5.4-7.4 (screw d 3.4)",
+   "role": "clearance"
+  },
+  {
+   "connector": "M3_Shoulder__14",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    31.23,
+    -56.54,
+    -93.68
+   ],
+   "end": [
+    27.23,
+    -56.54,
+    -93.68
+   ],
+   "desc": "hole d 5.0-7.0 (screw d 3.0)",
+   "role": "clearance"
+  }
+ ],
+ "ULLLinkB__01": [
+  {
+   "connector": "M3_Shoulder__03",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    36.35,
+    -66.0,
+    -49.73
+   ],
+   "end": [
+    30.35,
+    -66.0,
+    -49.73
+   ],
+   "desc": "hole d 4.1-4.4 (screw d 4.0)",
+   "role": "fit / tapped"
+  },
+  {
+   "connector": "M4Insert__01",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    27.58,
+    -52.76,
+    -46.44
+   ],
+   "end": [
+    27.08,
+    -52.76,
+    -46.44
+   ],
+   "desc": "hole d 5.6-5.7 (screw d 5.6)",
+   "role": "head pocket"
+  },
+  {
+   "connector": "M4_Shoulder_SSHE_M4_5_5_A2__03",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    35.07,
+    -52.76,
+    -46.45
+   ],
+   "end": [
+    27.07,
+    -52.76,
+    -46.45
+   ],
+   "desc": "hole d 5.1-5.4 (screw d 5.0)",
+   "role": "fit / tapped"
+  }
+ ],
+ "Part_29__01": [
+  {
+   "connector": "M3_Shoulder__04",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    41.4,
+    -54.61,
+    -66.27
+   ],
+   "end": [
+    39.4,
+    -54.61,
+    -66.27
+   ],
+   "desc": "hole d 4.1-4.4 (screw d 4.0)",
+   "role": "fit / tapped"
+  },
+  {
+   "connector": "M3_Shoulder__07",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    41.8,
+    -37.17,
+    -74.1
+   ],
+   "end": [
+    39.3,
+    -37.17,
+    -74.1
+   ],
+   "desc": "hole d 5.2-6.7 (screw d 3.7)",
+   "role": "clearance"
+  }
+ ],
+ "Part_30__01": [
+  {
+   "connector": "M3_Shoulder__04",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    37.4,
+    -54.61,
+    -66.27
+   ],
+   "end": [
+    34.4,
+    -54.61,
+    -66.27
+   ],
+   "desc": "hole d 5.4-7.4 (screw d 3.4)",
+   "role": "clearance"
+  },
+  {
+   "connector": "M3_Shoulder__10",
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "start": [
+    44.4,
+    -30.95,
+    -34.56
+   ],
+   "end": [
+    40.9,
+    -30.95,
+    -34.56
+   ],
+   "desc": "hole d 5.4-7.4 (screw d 3.4)",
+   "role": "clearance"
+  }
+ ],
+ "Part_39__01": [
+  {
+   "connector": "M3_Shoulder__05",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -35.6,
+    -56.12,
+    -82.06
+   ],
+   "end": [
+    -31.6,
+    -56.12,
+    -82.06
+   ],
+   "desc": "hole d 4.1-4.4 (screw d 4.0)",
+   "role": "fit / tapped"
+  },
+  {
+   "connector": "M4_Shoulder_SSHE_M4_5_5_A2__04",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -34.78,
+    -43.04,
+    -85.12
+   ],
+   "end": [
+    -28.78,
+    -43.04,
+    -85.12
+   ],
+   "desc": "hole d 5.1-5.4 (screw d 5.0)",
+   "role": "fit / tapped"
+  }
+ ],
+ "Part_37__01": [
+  {
+   "connector": "M3_Shoulder__05",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -31.1,
+    -56.12,
+    -82.06
+   ],
+   "end": [
+    -27.6,
+    -56.12,
+    -82.06
+   ],
+   "desc": "hole d 4.6-6.6 (screw d 3.0)",
+   "role": "clearance"
+  },
+  {
+   "connector": "M3_Shoulder__13",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -31.1,
+    -56.0,
+    -94.04
+   ],
+   "end": [
+    -27.1,
+    -56.0,
+    -94.04
+   ],
+   "desc": "hole d 4.6-6.6 (screw d 3.0)",
+   "role": "clearance"
+  }
+ ],
+ "Part_36__01": [
+  {
+   "connector": "M3_Shoulder__06",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -37.6,
+    -66.01,
+    -49.75
+   ],
+   "end": [
+    -31.6,
+    -66.01,
+    -49.75
+   ],
+   "desc": "hole d 4.1-4.4 (screw d 4.0)",
+   "role": "fit / tapped"
+  },
+  {
+   "connector": "M4_Shoulder_SSHE_M4_5_5_A2__02",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -36.07,
+    -52.76,
+    -46.45
+   ],
+   "end": [
+    -28.07,
+    -52.76,
+    -46.45
+   ],
+   "desc": "hole d 5.1-5.4 (screw d 5.0)",
+   "role": "fit / tapped"
+  }
+ ],
+ "Part_34__01": [
+  {
+   "connector": "M3_Shoulder__06",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -33.1,
+    -66.01,
+    -49.75
+   ],
+   "end": [
+    -29.6,
+    -66.01,
+    -49.75
+   ],
+   "desc": "hole d 4.6-6.6 (screw d 3.0)",
+   "role": "clearance"
+  },
+  {
+   "connector": "M3_Shoulder__09",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -33.1,
+    -66.0,
+    -37.75
+   ],
+   "end": [
+    -29.1,
+    -66.0,
+    -37.75
+   ],
+   "desc": "hole d 4.6-6.6 (screw d 3.0)",
+   "role": "clearance"
+  }
+ ],
+ "Part_41__01": [
+  {
+   "connector": "M3_Shoulder__08",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -41.9,
+    -30.94,
+    -34.57
+   ],
+   "end": [
+    -38.4,
+    -30.94,
+    -34.57
+   ],
+   "desc": "hole d 4.6-6.6 (screw d 3.0)",
+   "role": "clearance"
+  },
+  {
+   "connector": "M3_Shoulder__11",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -35.2,
+    -54.78,
+    -66.13
+   ],
+   "end": [
+    -32.2,
+    -54.78,
+    -66.13
+   ],
+   "desc": "hole d 5.0-7.0 (screw d 3.0)",
+   "role": "clearance"
+  }
+ ],
+ "Part_40__01": [
+  {
+   "connector": "M3_Shoulder__11",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -39.2,
+    -54.78,
+    -66.13
+   ],
+   "end": [
+    -37.2,
+    -54.78,
+    -66.13
+   ],
+   "desc": "hole d 4.1-4.4 (screw d 4.0)",
+   "role": "fit / tapped"
+  },
+  {
+   "connector": "M3_Shoulder__12",
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "start": [
+    -39.3,
+    -37.32,
+    -73.95
+   ],
+   "end": [
+    -37.3,
+    -37.32,
+    -73.95
+   ],
+   "desc": "hole d 5.0-7.0 (screw d 3.0)",
+   "role": "clearance"
+  }
+ ]
+}

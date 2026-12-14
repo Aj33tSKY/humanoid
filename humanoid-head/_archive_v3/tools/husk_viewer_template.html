@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Husk Mk.2 skeleton - reverse-engineered v2</title>
+<style>html,body{margin:0;height:100%;background:#d9dce1;color:#1d1f23;font:13px -apple-system,Segoe UI,sans-serif;overflow:hidden}
+#ui{position:absolute;left:12px;top:12px;background:#fffffff0;padding:12px 14px;border-radius:10px;width:290px;box-shadow:0 2px 10px #0002}
+h3{margin:0 0 4px;font-size:14px}.sub{color:#555;margin-bottom:8px;line-height:1.35}
+button{margin:3px 3px 0 0;padding:4px 8px;background:#eef0f3;color:#1d1f23;border:1px solid #c5c9d0;border-radius:6px;cursor:pointer}
+button.on{background:#1d1f23;color:#fff}input[type=range]{width:100%}label{display:inline-block;margin:6px 10px 0 0}
+#dof{margin-top:8px;font:11px ui-monospace,Menlo,monospace;color:#333;white-space:pre-wrap;min-height:40px}
+#tip{position:absolute;right:12px;bottom:12px;color:#555;text-align:right}</style></head><body>
+<div id="ui"><h3>Husk Mk.2 skeleton &mdash; reverse-engineered v2</h3>
+<div class="sub">Nodes digitised from the HUSK MK.2 drawing (3.94 px/mm). Mechanisms: eye/lid rack, brass-rod brows, forehead, cheek levers, jaw-driven five-bar mouth corners.</div>
+<div id="clips"></div>
+<div style="margin-top:6px"><button id="play">&#10073;&#10073; Pause</button><button id="front">Front</button><button id="side">Side</button><button id="q">3/4</button></div>
+<input id="scrub" type="range" min="0" max="1" step="0.001" value="0">
+<div><label><input type="checkbox" id="g_frame" checked>frame</label><label><input type="checkbox" id="g_servos" checked>servos</label>
+<label><input type="checkbox" id="g_links" checked>links/rods</label><label><input type="checkbox" id="g_eyes" checked>eyes/lids</label></div>
+<div id="dof"></div></div>
+<div id="tip">drag = orbit &middot; right-drag = pan &middot; scroll = zoom<br>blue = micro servos, black = jaw servo, gold = brass rods, light grey = thin strip + springs</div>
+<script>__THREE__</script><script>__ORBIT__</script><script>
+const PARTS=__PARTS__,CLIPS=__CLIPS__,FPS=__FPS__;
+const r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(devicePixelRatio);r.setSize(innerWidth,innerHeight);document.body.appendChild(r.domElement);
+const sc=new THREE.Scene();sc.background=new THREE.Color(0xd9dce1);
+const cam=new THREE.PerspectiveCamera(32,innerWidth/innerHeight,1,5000);cam.up.set(0,0,1);
+const ctl=new THREE.OrbitControls(cam,r.domElement);const TGT=[0,125,110];
+function view(p){cam.position.set(...p);ctl.target.set(...TGT);ctl.update()}
+sc.add(new THREE.HemisphereLight(0xffffff,0x667080,0.85));
+const d1=new THREE.DirectionalLight(0xffffff,0.75);d1.position.set(250,500,400);sc.add(d1);
+const d2=new THREE.DirectionalLight(0xffffff,0.35);d2.position.set(-300,-100,200);sc.add(d2);
+const M={};
+for(const[n,p]of Object.entries(PARTS)){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p.v,3));g.setIndex(p.f);g.computeVertexNormals();
+ const eye=p.c=='#e8f4ff';
+ const mat=new THREE.MeshStandardMaterial({color:p.c,roughness:eye?0.15:0.65,metalness:p.c=='#c9a227'?0.6:0.05,side:THREE.DoubleSide,transparent:eye,opacity:eye?0.55:1,emissive:p.c=='#25c4ff'?0x1199cc:0x000000});
+ const m=new THREE.Mesh(g,mat);m.matrixAutoUpdate=false;m.userData=p;sc.add(m);M[n]=m;}
+const names=Object.keys(CLIPS);let cur=names[0],f=0,playing=true,last=0;
+const cd=document.getElementById('clips');
+names.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{cur=n;f=0;mark()};cd.appendChild(b)});
+function mark(){[...cd.children].forEach(b=>b.classList.toggle('on',b.textContent==cur))}mark();
+function apply(i){const fr=CLIPS[cur].frames[i];for(const[n,m]of Object.entries(M)){const e=fr[n];if(e){m.matrix.set(e[0],e[3],e[6],e[9],e[1],e[4],e[7],e[10],e[2],e[5],e[8],e[11],0,0,0,1);}}
+ const d=CLIPS[cur].dof[i];document.getElementById('dof').textContent=Object.entries(d).map(([k,v])=>k+'='+v).join('  ');
+ document.getElementById('scrub').value=i/(CLIPS[cur].frames.length-1);}
+document.getElementById('play').onclick=e=>{playing=!playing;e.target.innerHTML=playing?'&#10073;&#10073; Pause':'&#9654; Play'};
+document.getElementById('scrub').oninput=e=>{playing=false;document.getElementById('play').innerHTML='&#9654; Play';f=Math.round(+e.target.value*(CLIPS[cur].frames.length-1));apply(f)};
+['frame','servos','links','eyes'].forEach(g=>document.getElementById('g_'+g).onchange=()=>{for(const m of Object.values(M))m.visible=document.getElementById('g_'+m.userData.g).checked});
+document.getElementById('front').onclick=()=>view([0,560,120]);document.getElementById('side').onclick=()=>view([520,110,115]);document.getElementById('q').onclick=()=>view([330,430,230]);
+view([330,430,230]);apply(0);
+function loop(ts){if(playing&&ts-last>1000/FPS){last=ts;f=(f+1)%CLIPS[cur].frames.length;apply(f)}ctl.update();r.render(sc,cam);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+addEventListener('resize',()=>{r.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()});
+</script></body></html>

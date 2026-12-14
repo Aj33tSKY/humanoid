@@ -1,0 +1,106 @@
+{
+ "2xBottomLidLever": [
+  "2xBottomLidLever",
+  2,
+  0.0008280671121326306,
+  1,
+  0.999,
+  "upper"
+ ],
+ "2xBottomLidLever_02": [
+  "2xBottomLidLever_02",
+  2,
+  0.0008280663395127088,
+  1,
+  0.998,
+  "upper"
+ ],
+ "2xBottomLidLever_03": [
+  "2xBottomLidLever_03",
+  2,
+  0.0008280814904438958,
+  1,
+  0.998,
+  "upper"
+ ],
+ "2xTopLidLever": [
+  "2xTopLidLever",
+  2,
+  0.00133227538379084,
+  1,
+  0.998,
+  "upper"
+ ],
+ "2xTopLidLever_02": [
+  "2xTopLidLever_02",
+  2,
+  0.0013322053814139965,
+  1,
+  0.999,
+  "upper"
+ ],
+ "Base": [
+  "Base",
+  1,
+  1.0443161013637805e-15,
+  1,
+  1.0,
+  "upper"
+ ],
+ "Base_02": [
+  "Base_02",
+  0,
+  0.001604630102885513,
+  3,
+  0.975,
+  "upper"
+ ],
+ "Base_03": [
+  "Base_03",
+  0,
+  0.0016046039484577065,
+  3,
+  0.979,
+  "upper"
+ ],
+ "Base_04": [
+  "Base_04",
+  1,
+  2.610790253409451e-16,
+  1,
+  1.0,
+  "upper"
+ ],
+ "CentralServoHorn": [
+  "CentralServoHorn",
+  7,
+  0.002184040995489512,
+  7,
+  0.979,
+  "upper"
+ ],
+ "EyeAdaptor": [
+  "EyeAdaptor",
+  1,
+  8.942123334242728e-16,
+  1,
+  1.0,
+  "upper"
+ ],
+ "EyeAdaptor_02": [
+  "EyeAdaptor_02",
+  2,
+  0.0006323516813448892,
+  4,
+  0.971,
+  "upper"
+ ],
+ "VerticalLever": [
+  "VerticalLever",
+  2,
+  0.002011235817647067,
+  1,
+  0.998,
+  "upper"
+ ]
+}

@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+manufacturing/smoke/
+logs/*
+!logs/.gitkeep
+.DS_Store

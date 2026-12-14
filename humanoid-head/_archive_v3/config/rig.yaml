@@ -1,0 +1,43 @@
+# Logical channel map. AI/expression layers speak ONLY these names; drivers/IDs live here.
+# Limits are SEEDS until validated by sim + rig (gate G3-G5). driver: pwm | sts | dxl
+# tier: A (first working head), B, C. soft limits must sit inside hard stops, hard stops outside operating range.
+
+channels:
+  # --- eyes ---
+  eye_L_pan:   {tier: A, driver: pwm, ch: 0,  range_deg: [-30, 30], neutral: 0}
+  eye_L_tilt:  {tier: A, driver: pwm, ch: 1,  range_deg: [-25, 20], neutral: 0}
+  eye_R_pan:   {tier: A, driver: pwm, ch: 2,  range_deg: [-30, 30], neutral: 0}
+  eye_R_tilt:  {tier: A, driver: pwm, ch: 3,  range_deg: [-25, 20], neutral: 0}
+  # --- lids ---
+  lid_up_L:    {tier: A, driver: pwm, ch: 4,  range_deg: [0, 85], neutral: 10}
+  lid_up_R:    {tier: A, driver: pwm, ch: 5,  range_deg: [0, 85], neutral: 10}
+  lid_lo_L:    {tier: A, driver: pwm, ch: 6,  range_deg: [0, 35], neutral: 5}
+  lid_lo_R:    {tier: A, driver: pwm, ch: 7,  range_deg: [0, 35], neutral: 5}
+  # --- brows ---
+  brow_in_L:   {tier: A, driver: pwm, ch: 8,  range_mm: [-8, 8], neutral: 0}
+  brow_in_R:   {tier: A, driver: pwm, ch: 9,  range_mm: [-8, 8], neutral: 0}
+  brow_out_L:  {tier: A, driver: pwm, ch: 10, range_mm: [-8, 8], neutral: 0}
+  brow_out_R:  {tier: A, driver: pwm, ch: 11, range_mm: [-8, 8], neutral: 0}
+  # --- mouth (composite opening: lower-lip/jaw drop + upper-lip lift) ---
+  jaw:         {tier: A, driver: sts, id: 1, range_deg: [0, 28], neutral: 0}
+  lip_up_C:    {tier: A, driver: pwm, ch: 12, range_mm: [0, 10], neutral: 0}
+  lip_up_L:    {tier: A, driver: pwm, ch: 13, range_mm: [0, 10], neutral: 0}
+  lip_up_R:    {tier: A, driver: pwm, ch: 14, range_mm: [0, 10], neutral: 0}
+  # --- neck (sized after weigh-in) ---
+  neck_yaw:    {tier: A, driver: sts, id: 11, range_deg: [-70, 70], neutral: 0}
+  neck_pitch:  {tier: A, driver: sts, id: 12, range_deg: [-20, 20], neutral: 0}
+  neck_roll:   {tier: A, driver: sts, id: 13, range_deg: [-15, 15], neutral: 0}
+  # --- tier B ---
+  cheek_L:     {tier: B, driver: pwm, ch: 16, range_mm: [0, 8], neutral: 0}
+  cheek_R:     {tier: B, driver: pwm, ch: 17, range_mm: [0, 8], neutral: 0}
+  mouth_corner_up_L: {tier: B, driver: pwm, ch: 18, range_mm: [-6, 6], neutral: 0}
+  mouth_corner_up_R: {tier: B, driver: pwm, ch: 19, range_mm: [-6, 6], neutral: 0}
+  # --- tier C ---
+  nose_lift:   {tier: C, driver: pwm, ch: 20, range_deg: [0, 20], neutral: 0}
+  nose_sneer_L: {tier: C, driver: pwm, ch: 21, range_mm: [0, 5], neutral: 0}
+  nose_sneer_R: {tier: C, driver: pwm, ch: 22, range_mm: [0, 5], neutral: 0}
+  mouth_corner_dn_L: {tier: C, driver: pwm, ch: 23, range_mm: [0, 6], neutral: 0}
+  mouth_corner_dn_R: {tier: C, driver: pwm, ch: 24, range_mm: [0, 6], neutral: 0}
+  chin_lip:    {tier: C, driver: pwm, ch: 25, range_deg: [0, 15], neutral: 0}
+
+# Tier counts: A=19, B=4, C=6 (nose split into lift + L/R sneer; plan table to be reconciled in next plan revision).

@@ -1,0 +1,111 @@
+{
+ "0": {
+  "state": {},
+  "hits": []
+ },
+ "1": {
+  "state": {
+   "jaw": 0,
+   "pan": -25,
+   "tilt": -20,
+   "blink": 0,
+   "brow": -35,
+   "brow_c": -35,
+   "nose": -12,
+   "smile": -8,
+   "lip_up": -18,
+   "lip_c": -10,
+   "gum": -25
+  },
+  "hits": []
+ },
+ "2": {
+  "state": {
+   "jaw": 79,
+   "pan": 25,
+   "tilt": 20,
+   "blink": 1,
+   "brow": 35,
+   "brow_c": 35,
+   "nose": 8,
+   "smile": 30,
+   "lip_up": 20,
+   "lip_c": 15,
+   "gum": 25
+  },
+  "hits": []
+ },
+ "3": {
+  "state": {
+   "jaw": 79,
+   "pan": -25,
+   "tilt": 20,
+   "blink": 0,
+   "brow": 35,
+   "brow_c": -35,
+   "nose": 8,
+   "smile": -8,
+   "lip_up": 20,
+   "lip_c": -10,
+   "gum": 25
+  },
+  "hits": []
+ },
+ "4": {
+  "state": {
+   "jaw": 0,
+   "pan": 25,
+   "tilt": -20,
+   "blink": 1,
+   "brow": -35,
+   "brow_c": 35,
+   "nose": -12,
+   "smile": 30,
+   "lip_up": -18,
+   "lip_c": 15,
+   "gum": -25
+  },
+  "hits": []
+ },
+ "5": {
+  "state": {
+   "pan": 25,
+   "tilt": 20,
+   "blink": 1,
+   "smile": 30
+  },
+  "hits": []
+ },
+ "6": {
+  "state": {
+   "pan": -25,
+   "tilt": -20,
+   "smile": -8
+  },
+  "hits": []
+ },
+ "7": {
+  "state": {
+   "pan": 25,
+   "tilt": -20
+  },
+  "hits": []
+ },
+ "8": {
+  "state": {
+   "pan": -25,
+   "tilt": 20,
+   "blink": 1
+  },
+  "hits": []
+ },
+ "9": {
+  "state": {
+   "jaw": 79,
+   "gum": 25,
+   "lip_c": 15,
+   "smile": 30
+  },
+  "hits": []
+ }
+}

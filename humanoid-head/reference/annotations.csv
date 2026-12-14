@@ -1,0 +1,4 @@
+clip,t_start_s,t_end_s,state,visible_dofs,observation,confidence,evidence_frames
+husk_bare_94s,,,,,,,
+valentine_plated_72s,,,,,,,
+early_valentine_66s,37,41,mouth open/close cycle,"lip_up_*, jaw",upper-lip block lifts + lower-lip row drops; chin cup near-static; dark palate plate visible; closed->open within one 6fps frame (<=170ms),medium,

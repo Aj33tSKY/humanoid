@@ -1,0 +1,1822 @@
+{
+ "bodies": {
+  "Servo_eye_pan": 1,
+  "Servo_eye_tilt": 1,
+  "Servo_lid_up_L": 1,
+  "Servo_lid_up_R": 1,
+  "Servo_lid_low_L": 1,
+  "Servo_lid_low_R": 1,
+  "Servo_gum_L": 1,
+  "Servo_gum_R": 1,
+  "Servo_brow_L": 1,
+  "Servo_brow_R": 1,
+  "Servo_brow_c": 1,
+  "Servo_smile_L": 1,
+  "Servo_smile_R": 1,
+  "Yoke_L": 1,
+  "Yoke_R": 1,
+  "Eye_L": 1,
+  "Eye_R": 1,
+  "EyeCap_L": 1,
+  "EyeCap_R": 1,
+  "PanArm": 1,
+  "TieBar": 1,
+  "TiltCrank": 1,
+  "TiltRod_L": 1,
+  "TiltRod_R": 1,
+  "LidUp_L": 1,
+  "LidUp_R": 1,
+  "LidLow_L": 1,
+  "LidLow_R": 1,
+  "LidUpRod_L": 1,
+  "LidUpRod_R": 1,
+  "LidLowRod_L": 1,
+  "LidLowRod_R": 1,
+  "LidUpArm_L": 1,
+  "LidUpArm_R": 1,
+  "LidLowArm_L": 1,
+  "LidLowArm_R": 1,
+  "GumArm_L": 1,
+  "GumArm_R": 1,
+  "BrowArm_L": 1,
+  "BrowArm_R": 1,
+  "BrowLink_L": 1,
+  "BrowLink_R": 1,
+  "BrowCArm": 1,
+  "BrowCLink": 1,
+  "Cortex": 1,
+  "Servo_jaw": 1,
+  "Servo_jaw_b": 1,
+  "JawCrank": 1,
+  "JawLink": 1,
+  "JawCrank2": 1,
+  "JawLink2": 1,
+  "SmileArm_L": 1,
+  "SmileArm_R": 1,
+  "Cheek_L": 1,
+  "Cheek_R": 1,
+  "GuideRods": 8,
+  "Servo_lip_c": 1,
+  "LipCArm": 1,
+  "LipCRod": 1,
+  "LipCLever": 1,
+  "SmileUp_L": 1,
+  "SmileUp_R": 1,
+  "SmileLow_L": 1,
+  "SmileLow_R": 1,
+  "SmileDrive_L": 1,
+  "SmileDrive_R": 1,
+  "SmileLink_L": 1,
+  "SmileLink_R": 1,
+  "Eyebrow_L": 1,
+  "Eyebrow_R": 1,
+  "EyebrowArm_L": 1,
+  "EyebrowArm_R": 1,
+  "BrowSlider_L": 1,
+  "BrowSlider_R": 1,
+  "BrowCSlider": 1,
+  "Jaw": 1,
+  "Forehead": 1,
+  "Servo_nose": 1,
+  "NoseArm": 1,
+  "NoseLink": 1,
+  "Core": 1,
+  "Servo_lip_up": 1,
+  "LipUpArm": 1,
+  "LipUpRod": 1,
+  "LipUpLever": 1,
+  "HW_Pins_Jaw": 5,
+  "HW_Pins_EyeFrame_L": 3,
+  "HW_Pins_EyeFrame_R": 3,
+  "HW_Pins_TieBar": 3,
+  "HW_Pins_Eye_L": 4,
+  "HW_Pins_Eye_R": 4,
+  "HW_Pins_LidUp_L": 1,
+  "HW_Pins_LidUp_R": 1,
+  "HW_Pins_LidLow_L": 1,
+  "HW_Pins_LidLow_R": 1,
+  "HW_Pins_LidUpArm_L": 1,
+  "HW_Pins_LidUpArm_R": 1,
+  "HW_Pins_LidLowArm_L": 1,
+  "HW_Pins_LidLowArm_R": 1,
+  "HW_Pins_LipUpArm": 1,
+  "HW_Pins_LipUpLever": 1,
+  "HW_Pins_LipCArm": 1,
+  "HW_Pins_LipCLever": 1,
+  "HW_Pins_JawCrank": 1,
+  "HW_Pins_JawCrank2": 1,
+  "HW_Pins_SmileUp_L": 1,
+  "HW_Pins_SmileUp_R": 1,
+  "HW_Pins_SmileLow_L": 1,
+  "HW_Pins_SmileLow_R": 1,
+  "HW_Pins_GumArm_L": 1,
+  "HW_Pins_GumArm_R": 1,
+  "HW_Pins_SmileArm_L": 1,
+  "HW_Pins_SmileArm_R": 1,
+  "HW_Pins_BrowArm_L": 1,
+  "HW_Pins_BrowArm_R": 1,
+  "HW_Pins_BrowLink_L": 1,
+  "HW_Pins_BrowLink_R": 1,
+  "HW_Pins_BrowSlider_L": 1,
+  "HW_Pins_BrowSlider_R": 1,
+  "HW_Pins_BrowCArm": 1,
+  "HW_Pins_BrowCLink": 1,
+  "HW_Pins_BrowCSlider": 2,
+  "HW_Pins_NoseArm": 1,
+  "HW_Pins_NoseLink": 1,
+  "HW_Pins_Eyebrow_L": 1,
+  "HW_Pins_Eyebrow_R": 1,
+  "NoseTip": 1,
+  "NoseBridge": 1,
+  "Base": 1,
+  "HW_Pins_NoseTip": 1,
+  "HW_Pins_NoseSlider": 5,
+  "HW_Pins_Base": 2,
+  "NoseSlider": 1,
+  "Gum_L": 1,
+  "Gum_R": 1,
+  "GumUpper_L": 1,
+  "GumUpper_R": 1,
+  "HW_Pins_GumUpper_L": 1,
+  "HW_Pins_GumUpper_R": 1,
+  "EyeFrame_L": 1,
+  "EyeFrame_R": 1
+ },
+ "bbox": {
+  "Servo_eye_pan": [
+   12.2,
+   32.2,
+   30.9
+  ],
+  "Servo_eye_tilt": [
+   30.9,
+   32.2,
+   12.2
+  ],
+  "Servo_lid_up_L": [
+   30.9,
+   32.2,
+   12.2
+  ],
+  "Servo_lid_up_R": [
+   30.9,
+   32.2,
+   12.2
+  ],
+  "Servo_lid_low_L": [
+   30.9,
+   32.2,
+   12.2
+  ],
+  "Servo_lid_low_R": [
+   30.9,
+   32.2,
+   12.2
+  ],
+  "Servo_gum_L": [
+   30.9,
+   32.2,
+   12.2
+  ],
+  "Servo_gum_R": [
+   30.9,
+   32.2,
+   12.2
+  ],
+  "Servo_brow_L": [
+   30.9,
+   32.2,
+   12.2
+  ],
+  "Servo_brow_R": [
+   30.9,
+   32.2,
+   12.2
+  ],
+  "Servo_brow_c": [
+   30.9,
+   32.2,
+   12.2
+  ],
+  "Servo_smile_L": [
+   30.9,
+   12.2,
+   32.2
+  ],
+  "Servo_smile_R": [
+   30.9,
+   12.2,
+   32.2
+  ],
+  "Yoke_L": [
+   27.6,
+   40.8,
+   12.0
+  ],
+  "Yoke_R": [
+   27.6,
+   40.8,
+   12.0
+  ],
+  "Eye_L": [
+   48.0,
+   20.9,
+   48.0
+  ],
+  "Eye_R": [
+   48.0,
+   20.9,
+   48.0
+  ],
+  "EyeCap_L": [
+   47.1,
+   17.8,
+   47.1
+  ],
+  "EyeCap_R": [
+   47.1,
+   17.8,
+   47.1
+  ],
+  "PanArm": [
+   12.0,
+   41.4,
+   2.5
+  ],
+  "TieBar": [
+   98.3,
+   8.4,
+   5.6
+  ],
+  "TiltCrank": [
+   108.2,
+   12.0,
+   31.9
+  ],
+  "TiltRod_L": [
+   15.1,
+   65.1,
+   11.5
+  ],
+  "TiltRod_R": [
+   15.1,
+   65.1,
+   11.5
+  ],
+  "LidUp_L": [
+   54.5,
+   35.8,
+   33.6
+  ],
+  "LidUp_R": [
+   55.3,
+   35.8,
+   33.6
+  ],
+  "LidLow_L": [
+   60.7,
+   32.1,
+   37.6
+  ],
+  "LidLow_R": [
+   60.7,
+   32.1,
+   37.6
+  ],
+  "LidUpRod_L": [
+   3.0,
+   64.1,
+   16.0
+  ],
+  "LidUpRod_R": [
+   3.0,
+   64.1,
+   16.0
+  ],
+  "LidLowRod_L": [
+   3.0,
+   85.6,
+   9.7
+  ],
+  "LidLowRod_R": [
+   3.0,
+   85.6,
+   9.7
+  ],
+  "LidUpArm_L": [
+   2.5,
+   19.8,
+   26.8
+  ],
+  "LidUpArm_R": [
+   2.5,
+   19.8,
+   26.8
+  ],
+  "LidLowArm_L": [
+   2.5,
+   19.8,
+   26.8
+  ],
+  "LidLowArm_R": [
+   2.5,
+   19.8,
+   26.8
+  ],
+  "GumArm_L": [
+   2.5,
+   30.6,
+   30.6
+  ],
+  "GumArm_R": [
+   2.5,
+   30.6,
+   30.6
+  ],
+  "BrowArm_L": [
+   2.5,
+   30.2,
+   18.3
+  ],
+  "BrowArm_R": [
+   2.5,
+   30.2,
+   18.3
+  ],
+  "BrowLink_L": [
+   3.0,
+   14.3,
+   22.9
+  ],
+  "BrowLink_R": [
+   3.0,
+   14.3,
+   22.9
+  ],
+  "BrowCArm": [
+   2.5,
+   30.2,
+   18.3
+  ],
+  "BrowCLink": [
+   3.0,
+   19.2,
+   35.1
+  ],
+  "Cortex": [
+   202.1,
+   189.9,
+   216.7
+  ],
+  "Servo_jaw": [
+   45.4,
+   54.0,
+   20.0
+  ],
+  "Servo_jaw_b": [
+   45.4,
+   54.0,
+   20.0
+  ],
+  "JawCrank": [
+   6.0,
+   32.8,
+   19.2
+  ],
+  "JawLink": [
+   3.0,
+   19.2,
+   24.6
+  ],
+  "JawCrank2": [
+   6.0,
+   26.5,
+   26.2
+  ],
+  "JawLink2": [
+   3.0,
+   12.1,
+   27.5
+  ],
+  "SmileArm_L": [
+   16.9,
+   31.1,
+   46.5
+  ],
+  "SmileArm_R": [
+   16.9,
+   31.1,
+   46.5
+  ],
+  "Cheek_L": [
+   22.7,
+   38.1,
+   45.8
+  ],
+  "Cheek_R": [
+   22.7,
+   37.9,
+   45.7
+  ],
+  "GuideRods": [
+   108.6,
+   38.7,
+   143.6
+  ],
+  "Servo_lip_c": [
+   30.9,
+   32.2,
+   12.2
+  ],
+  "LipCArm": [
+   8.7,
+   12.0,
+   22.2
+  ],
+  "LipCRod": [
+   3.0,
+   26.4,
+   9.0
+  ],
+  "LipCLever": [
+   42.0,
+   21.0,
+   31.5
+  ],
+  "SmileUp_L": [
+   48.5,
+   33.3,
+   48.0
+  ],
+  "SmileUp_R": [
+   48.5,
+   33.3,
+   48.0
+  ],
+  "SmileLow_L": [
+   32.7,
+   23.2,
+   46.2
+  ],
+  "SmileLow_R": [
+   32.7,
+   23.2,
+   46.2
+  ],
+  "SmileDrive_L": [
+   29.2,
+   15.1,
+   19.3
+  ],
+  "SmileDrive_R": [
+   29.2,
+   15.1,
+   19.3
+  ],
+  "SmileLink_L": [
+   25.6,
+   16.4,
+   20.4
+  ],
+  "SmileLink_R": [
+   25.6,
+   16.4,
+   20.4
+  ],
+  "Eyebrow_L": [
+   68.4,
+   18.7,
+   28.3
+  ],
+  "Eyebrow_R": [
+   68.4,
+   18.7,
+   28.3
+  ],
+  "EyebrowArm_L": [
+   21.8,
+   12.4,
+   32.2
+  ],
+  "EyebrowArm_R": [
+   21.8,
+   12.4,
+   32.2
+  ],
+  "BrowSlider_L": [
+   29.8,
+   33.7,
+   25.7
+  ],
+  "BrowSlider_R": [
+   29.8,
+   33.9,
+   25.7
+  ],
+  "BrowCSlider": [
+   42.3,
+   47.4,
+   50.2
+  ],
+  "Jaw": [
+   109.2,
+   144.0,
+   63.7
+  ],
+  "Forehead": [
+   154.4,
+   169.3,
+   83.3
+  ],
+  "Servo_nose": [
+   30.9,
+   32.2,
+   12.2
+  ],
+  "NoseArm": [
+   2.5,
+   31.8,
+   12.0
+  ],
+  "NoseLink": [
+   3.0,
+   8.4,
+   34.8
+  ],
+  "Core": [
+   96.0,
+   185.6,
+   146.6
+  ],
+  "Servo_lip_up": [
+   30.9,
+   12.2,
+   32.2
+  ],
+  "LipUpArm": [
+   7.2,
+   12.3,
+   22.0
+  ],
+  "LipUpRod": [
+   3.0,
+   18.9,
+   33.8
+  ],
+  "LipUpLever": [
+   44.4,
+   25.2,
+   19.8
+  ],
+  "HW_Pins_Jaw": [
+   97.3,
+   122.6,
+   32.6
+  ],
+  "HW_Pins_EyeFrame_L": [
+   70.2,
+   2.0,
+   11.2
+  ],
+  "HW_Pins_EyeFrame_R": [
+   70.2,
+   2.0,
+   11.2
+  ],
+  "HW_Pins_TieBar": [
+   91.9,
+   2.0,
+   9.8
+  ],
+  "HW_Pins_Eye_L": [
+   47.2,
+   10.5,
+   28.4
+  ],
+  "HW_Pins_Eye_R": [
+   47.2,
+   10.5,
+   28.4
+  ],
+  "HW_Pins_LidUp_L": [
+   7.5,
+   5.5,
+   5.5
+  ],
+  "HW_Pins_LidUp_R": [
+   7.5,
+   5.5,
+   5.5
+  ],
+  "HW_Pins_LidLow_L": [
+   13.6,
+   5.5,
+   5.5
+  ],
+  "HW_Pins_LidLow_R": [
+   13.6,
+   5.5,
+   5.5
+  ],
+  "HW_Pins_LidUpArm_L": [
+   7.1,
+   5.5,
+   5.5
+  ],
+  "HW_Pins_LidUpArm_R": [
+   7.1,
+   5.5,
+   5.5
+  ],
+  "HW_Pins_LidLowArm_L": [
+   7.6,
+   5.5,
+   5.5
+  ],
+  "HW_Pins_LidLowArm_R": [
+   7.6,
+   5.5,
+   5.5
+  ],
+  "HW_Pins_LipUpArm": [
+   10.9,
+   2.0,
+   2.0
+  ],
+  "HW_Pins_LipUpLever": [
+   15.4,
+   5.5,
+   5.5
+  ],
+  "HW_Pins_LipCArm": [
+   13.5,
+   5.5,
+   5.5
+  ],
+  "HW_Pins_LipCLever": [
+   7.8,
+   5.5,
+   5.5
+  ],
+  "HW_Pins_JawCrank": [
+   10.8,
+   5.5,
+   5.5
+  ],
+  "HW_Pins_JawCrank2": [
+   10.8,
+   5.5,
+   5.5
+  ],
+  "HW_Pins_SmileUp_L": [
+   6.7,
+   7.8,
+   5.5
+  ],
+  "HW_Pins_SmileUp_R": [
+   6.7,
+   7.8,
+   5.5
+  ],
+  "HW_Pins_SmileLow_L": [
+   6.7,
+   7.8,
+   5.5
+  ],
+  "HW_Pins_SmileLow_R": [
+   6.7,
+   7.8,
+   5.5
+  ],
+  "HW_Pins_GumArm_L": [
+   5.4,
+   2.0,
+   2.0
+  ],
+  "HW_Pins_GumArm_R": [
+   5.4,
+   2.0,
+   2.0
+  ],
+  "HW_Pins_SmileArm_L": [
+   10.9,
+   2.0,
+   2.0
+  ],
+  "HW_Pins_SmileArm_R": [
+   10.9,
+   2.0,
+   2.0
+  ],
+  "HW_Pins_BrowArm_L": [
+   7.6,
+   5.5,
+   5.5
+  ],
+  "HW_Pins_BrowArm_R": [
+   7.6,
+   5.5,
+   5.5
+  ],
+  "HW_Pins_BrowLink_L": [
+   7.1,
+   5.5,
+   5.5
+  ],
+  "HW_Pins_BrowLink_R": [
+   7.1,
+   5.5,
+   5.5
+  ],
+  "HW_Pins_BrowSlider_L": [
+   5.5,
+   10.6,
+   7.2
+  ],
+  "HW_Pins_BrowSlider_R": [
+   5.5,
+   10.6,
+   7.2
+  ],
+  "HW_Pins_BrowCArm": [
+   6.3,
+   2.0,
+   2.0
+  ],
+  "HW_Pins_BrowCLink": [
+   7.1,
+   5.5,
+   5.5
+  ],
+  "HW_Pins_BrowCSlider": [
+   34.3,
+   13.8,
+   8.5
+  ],
+  "HW_Pins_NoseArm": [
+   7.1,
+   5.5,
+   5.5
+  ],
+  "HW_Pins_NoseLink": [
+   7.1,
+   5.5,
+   5.5
+  ],
+  "HW_Pins_Eyebrow_L": [
+   5.5,
+   9.7,
+   6.8
+  ],
+  "HW_Pins_Eyebrow_R": [
+   5.5,
+   9.7,
+   6.8
+  ],
+  "NoseTip": [
+   12.4,
+   35.8,
+   24.7
+  ],
+  "NoseBridge": [
+   15.9,
+   25.3,
+   48.7
+  ],
+  "Base": [
+   114.1,
+   172.6,
+   77.7
+  ],
+  "HW_Pins_NoseTip": [
+   17.0,
+   5.5,
+   5.5
+  ],
+  "HW_Pins_NoseSlider": [
+   43.7,
+   14.2,
+   49.3
+  ],
+  "HW_Pins_Base": [
+   14.9,
+   11.0,
+   20.6
+  ],
+  "NoseSlider": [
+   53.2,
+   27.4,
+   64.8
+  ],
+  "Gum_L": [
+   20.6,
+   70.3,
+   13.9
+  ],
+  "Gum_R": [
+   20.6,
+   70.3,
+   13.9
+  ],
+  "GumUpper_L": [
+   35.5,
+   40.0,
+   34.2
+  ],
+  "GumUpper_R": [
+   35.4,
+   40.0,
+   34.2
+  ],
+  "HW_Pins_GumUpper_L": [
+   8.5,
+   5.5,
+   5.5
+  ],
+  "HW_Pins_GumUpper_R": [
+   8.5,
+   5.5,
+   5.5
+  ],
+  "EyeFrame_L": [
+   75.1,
+   126.6,
+   101.5
+  ],
+  "EyeFrame_R": [
+   75.1,
+   126.6,
+   101.5
+  ]
+ },
+ "contacts": [
+  [
+   "Servo_eye_pan",
+   "PanArm",
+   0.0
+  ],
+  [
+   "Servo_eye_pan",
+   "Core",
+   0.0
+  ],
+  [
+   "Servo_eye_tilt",
+   "TiltCrank",
+   0.0
+  ],
+  [
+   "Servo_eye_tilt",
+   "Core",
+   0.0
+  ],
+  [
+   "Servo_lid_up_L",
+   "LidUpArm_L",
+   0.0
+  ],
+  [
+   "Servo_lid_up_L",
+   "EyeFrame_L",
+   0.0
+  ],
+  [
+   "Servo_lid_up_R",
+   "LidUpArm_R",
+   0.0
+  ],
+  [
+   "Servo_lid_up_R",
+   "EyeFrame_R",
+   0.0
+  ],
+  [
+   "Servo_lid_low_L",
+   "LidLowArm_L",
+   0.0
+  ],
+  [
+   "Servo_lid_low_L",
+   "EyeFrame_L",
+   0.0
+  ],
+  [
+   "Servo_lid_low_R",
+   "LidLowArm_R",
+   0.0
+  ],
+  [
+   "Servo_lid_low_R",
+   "EyeFrame_R",
+   0.0
+  ],
+  [
+   "Servo_gum_L",
+   "GumArm_L",
+   0.0
+  ],
+  [
+   "Servo_gum_L",
+   "Jaw",
+   0.0
+  ],
+  [
+   "Servo_gum_R",
+   "GumArm_R",
+   0.0
+  ],
+  [
+   "Servo_gum_R",
+   "Jaw",
+   0.0
+  ],
+  [
+   "Servo_brow_L",
+   "BrowArm_L",
+   0.0
+  ],
+  [
+   "Servo_brow_L",
+   "Forehead",
+   0.0
+  ],
+  [
+   "Servo_brow_R",
+   "BrowArm_R",
+   0.0
+  ],
+  [
+   "Servo_brow_R",
+   "Forehead",
+   0.0
+  ],
+  [
+   "Servo_brow_c",
+   "BrowCArm",
+   0.0
+  ],
+  [
+   "Servo_brow_c",
+   "Forehead",
+   0.0
+  ],
+  [
+   "Servo_smile_L",
+   "SmileArm_L",
+   0.0
+  ],
+  [
+   "Servo_smile_L",
+   "Base",
+   0.0
+  ],
+  [
+   "Servo_smile_R",
+   "SmileArm_R",
+   0.0
+  ],
+  [
+   "Servo_smile_R",
+   "Base",
+   0.0
+  ],
+  [
+   "Yoke_L",
+   "HW_Pins_EyeFrame_L",
+   0.1
+  ],
+  [
+   "Yoke_L",
+   "HW_Pins_TieBar",
+   0.125
+  ],
+  [
+   "Yoke_L",
+   "HW_Pins_Eye_L",
+   0.125
+  ],
+  [
+   "Yoke_R",
+   "HW_Pins_EyeFrame_R",
+   0.1
+  ],
+  [
+   "Yoke_R",
+   "HW_Pins_TieBar",
+   0.125
+  ],
+  [
+   "Yoke_R",
+   "HW_Pins_Eye_R",
+   0.125
+  ],
+  [
+   "Eye_L",
+   "EyeCap_L",
+   0.0
+  ],
+  [
+   "Eye_L",
+   "TiltRod_L",
+   0.0
+  ],
+  [
+   "Eye_L",
+   "LidUp_L",
+   0.026
+  ],
+  [
+   "Eye_L",
+   "HW_Pins_EyeFrame_L",
+   0.001
+  ],
+  [
+   "Eye_L",
+   "HW_Pins_Eye_L",
+   0.0
+  ],
+  [
+   "Eye_R",
+   "EyeCap_R",
+   0.0
+  ],
+  [
+   "Eye_R",
+   "TiltRod_R",
+   0.0
+  ],
+  [
+   "Eye_R",
+   "LidUp_R",
+   0.026
+  ],
+  [
+   "Eye_R",
+   "HW_Pins_EyeFrame_R",
+   0.001
+  ],
+  [
+   "Eye_R",
+   "HW_Pins_Eye_R",
+   0.0
+  ],
+  [
+   "EyeCap_L",
+   "HW_Pins_Eye_L",
+   0.0
+  ],
+  [
+   "EyeCap_R",
+   "HW_Pins_Eye_R",
+   0.0
+  ],
+  [
+   "PanArm",
+   "HW_Pins_TieBar",
+   0.125
+  ],
+  [
+   "TieBar",
+   "HW_Pins_TieBar",
+   0.0
+  ],
+  [
+   "TiltCrank",
+   "TiltRod_L",
+   0.06
+  ],
+  [
+   "TiltCrank",
+   "TiltRod_R",
+   0.06
+  ],
+  [
+   "LidUp_L",
+   "HW_Pins_EyeFrame_L",
+   0.125
+  ],
+  [
+   "LidUp_L",
+   "HW_Pins_LidUp_L",
+   0.0
+  ],
+  [
+   "LidUp_R",
+   "HW_Pins_EyeFrame_R",
+   0.125
+  ],
+  [
+   "LidUp_R",
+   "HW_Pins_LidUp_R",
+   0.0
+  ],
+  [
+   "LidLow_L",
+   "HW_Pins_EyeFrame_L",
+   0.125
+  ],
+  [
+   "LidLow_L",
+   "HW_Pins_LidLow_L",
+   0.0
+  ],
+  [
+   "LidLow_R",
+   "HW_Pins_EyeFrame_R",
+   0.125
+  ],
+  [
+   "LidLow_R",
+   "HW_Pins_LidLow_R",
+   0.0
+  ],
+  [
+   "LidUpRod_L",
+   "HW_Pins_LidUp_L",
+   0.125
+  ],
+  [
+   "LidUpRod_L",
+   "HW_Pins_LidUpArm_L",
+   0.125
+  ],
+  [
+   "LidUpRod_R",
+   "HW_Pins_LidUp_R",
+   0.125
+  ],
+  [
+   "LidUpRod_R",
+   "HW_Pins_LidUpArm_R",
+   0.125
+  ],
+  [
+   "LidLowRod_L",
+   "HW_Pins_LidLow_L",
+   0.125
+  ],
+  [
+   "LidLowRod_L",
+   "HW_Pins_LidLowArm_L",
+   0.125
+  ],
+  [
+   "LidLowRod_R",
+   "HW_Pins_LidLow_R",
+   0.125
+  ],
+  [
+   "LidLowRod_R",
+   "HW_Pins_LidLowArm_R",
+   0.125
+  ],
+  [
+   "LidUpArm_L",
+   "HW_Pins_LidUpArm_L",
+   0.0
+  ],
+  [
+   "LidUpArm_R",
+   "HW_Pins_LidUpArm_R",
+   0.0
+  ],
+  [
+   "LidLowArm_L",
+   "HW_Pins_LidLowArm_L",
+   0.0
+  ],
+  [
+   "LidLowArm_R",
+   "HW_Pins_LidLowArm_R",
+   0.0
+  ],
+  [
+   "GumArm_L",
+   "HW_Pins_GumArm_L",
+   0.0
+  ],
+  [
+   "GumArm_R",
+   "HW_Pins_GumArm_R",
+   0.0
+  ],
+  [
+   "BrowArm_L",
+   "HW_Pins_BrowArm_L",
+   0.0
+  ],
+  [
+   "BrowArm_R",
+   "HW_Pins_BrowArm_R",
+   0.0
+  ],
+  [
+   "BrowLink_L",
+   "HW_Pins_BrowArm_L",
+   0.125
+  ],
+  [
+   "BrowLink_L",
+   "HW_Pins_BrowLink_L",
+   0.0
+  ],
+  [
+   "BrowLink_R",
+   "HW_Pins_BrowArm_R",
+   0.125
+  ],
+  [
+   "BrowLink_R",
+   "HW_Pins_BrowLink_R",
+   0.0
+  ],
+  [
+   "BrowCArm",
+   "HW_Pins_BrowCArm",
+   0.0
+  ],
+  [
+   "BrowCLink",
+   "HW_Pins_BrowCArm",
+   0.125
+  ],
+  [
+   "BrowCLink",
+   "HW_Pins_BrowCLink",
+   0.0
+  ],
+  [
+   "Cortex",
+   "Core",
+   0.0
+  ],
+  [
+   "Cortex",
+   "Base",
+   0.0
+  ],
+  [
+   "Cortex",
+   "EyeFrame_L",
+   0.0
+  ],
+  [
+   "Cortex",
+   "EyeFrame_R",
+   0.0
+  ],
+  [
+   "Servo_jaw",
+   "JawCrank",
+   0.0
+  ],
+  [
+   "Servo_jaw",
+   "Base",
+   0.0
+  ],
+  [
+   "Servo_jaw_b",
+   "JawCrank2",
+   0.0
+  ],
+  [
+   "Servo_jaw_b",
+   "Base",
+   0.0
+  ],
+  [
+   "JawCrank",
+   "HW_Pins_JawCrank",
+   0.0
+  ],
+  [
+   "JawLink",
+   "HW_Pins_Jaw",
+   0.125
+  ],
+  [
+   "JawLink",
+   "HW_Pins_JawCrank",
+   0.125
+  ],
+  [
+   "JawCrank2",
+   "HW_Pins_JawCrank2",
+   0.0
+  ],
+  [
+   "JawLink2",
+   "HW_Pins_Jaw",
+   0.125
+  ],
+  [
+   "JawLink2",
+   "HW_Pins_JawCrank2",
+   0.125
+  ],
+  [
+   "SmileArm_L",
+   "SmileDrive_L",
+   0.06
+  ],
+  [
+   "SmileArm_L",
+   "HW_Pins_SmileArm_L",
+   0.0
+  ],
+  [
+   "SmileArm_L",
+   "GumUpper_L",
+   0.209
+  ],
+  [
+   "SmileArm_R",
+   "SmileDrive_R",
+   0.06
+  ],
+  [
+   "SmileArm_R",
+   "HW_Pins_SmileArm_R",
+   0.0
+  ],
+  [
+   "SmileArm_R",
+   "GumUpper_R",
+   0.29
+  ],
+  [
+   "Cheek_L",
+   "EyeFrame_L",
+   0.24
+  ],
+  [
+   "Cheek_R",
+   "EyeFrame_R",
+   0.24
+  ],
+  [
+   "GuideRods",
+   "BrowSlider_L",
+   0.1
+  ],
+  [
+   "GuideRods",
+   "BrowSlider_R",
+   0.1
+  ],
+  [
+   "GuideRods",
+   "BrowCSlider",
+   0.1
+  ],
+  [
+   "GuideRods",
+   "Forehead",
+   0.0
+  ],
+  [
+   "GuideRods",
+   "Base",
+   0.0
+  ],
+  [
+   "GuideRods",
+   "NoseSlider",
+   0.1
+  ],
+  [
+   "Servo_lip_c",
+   "Jaw",
+   0.0
+  ],
+  [
+   "LipCArm",
+   "HW_Pins_LipCArm",
+   0.0
+  ],
+  [
+   "LipCRod",
+   "HW_Pins_LipCArm",
+   0.125
+  ],
+  [
+   "LipCRod",
+   "HW_Pins_LipCLever",
+   0.125
+  ],
+  [
+   "LipCLever",
+   "HW_Pins_Jaw",
+   0.125
+  ],
+  [
+   "LipCLever",
+   "HW_Pins_LipCLever",
+   0.0
+  ],
+  [
+   "SmileUp_L",
+   "SmileDrive_L",
+   0.004
+  ],
+  [
+   "SmileUp_L",
+   "HW_Pins_SmileUp_L",
+   0.0
+  ],
+  [
+   "SmileUp_L",
+   "HW_Pins_NoseSlider",
+   0.125
+  ],
+  [
+   "SmileUp_L",
+   "NoseSlider",
+   0.229
+  ],
+  [
+   "SmileUp_R",
+   "SmileDrive_R",
+   0.004
+  ],
+  [
+   "SmileUp_R",
+   "HW_Pins_SmileUp_R",
+   0.0
+  ],
+  [
+   "SmileUp_R",
+   "HW_Pins_NoseSlider",
+   0.125
+  ],
+  [
+   "SmileUp_R",
+   "NoseSlider",
+   0.229
+  ],
+  [
+   "SmileLow_L",
+   "HW_Pins_SmileLow_L",
+   0.0
+  ],
+  [
+   "SmileLow_L",
+   "HW_Pins_NoseSlider",
+   0.125
+  ],
+  [
+   "SmileLow_L",
+   "NoseSlider",
+   0.277
+  ],
+  [
+   "SmileLow_R",
+   "HW_Pins_SmileLow_R",
+   0.0
+  ],
+  [
+   "SmileLow_R",
+   "HW_Pins_NoseSlider",
+   0.125
+  ],
+  [
+   "SmileLow_R",
+   "NoseSlider",
+   0.277
+  ],
+  [
+   "SmileLink_L",
+   "HW_Pins_SmileUp_L",
+   0.125
+  ],
+  [
+   "SmileLink_L",
+   "HW_Pins_SmileLow_L",
+   0.125
+  ],
+  [
+   "SmileLink_R",
+   "HW_Pins_SmileUp_R",
+   0.125
+  ],
+  [
+   "SmileLink_R",
+   "HW_Pins_SmileLow_R",
+   0.125
+  ],
+  [
+   "Eyebrow_L",
+   "HW_Pins_BrowCSlider",
+   0.125
+  ],
+  [
+   "Eyebrow_L",
+   "HW_Pins_Eyebrow_L",
+   0.0
+  ],
+  [
+   "Eyebrow_R",
+   "HW_Pins_BrowCSlider",
+   0.125
+  ],
+  [
+   "Eyebrow_R",
+   "HW_Pins_Eyebrow_R",
+   0.0
+  ],
+  [
+   "EyebrowArm_L",
+   "BrowSlider_L",
+   0.048
+  ],
+  [
+   "EyebrowArm_L",
+   "HW_Pins_BrowSlider_L",
+   0.125
+  ],
+  [
+   "EyebrowArm_L",
+   "HW_Pins_Eyebrow_L",
+   0.125
+  ],
+  [
+   "EyebrowArm_R",
+   "BrowSlider_R",
+   0.048
+  ],
+  [
+   "EyebrowArm_R",
+   "HW_Pins_BrowSlider_R",
+   0.125
+  ],
+  [
+   "EyebrowArm_R",
+   "HW_Pins_Eyebrow_R",
+   0.125
+  ],
+  [
+   "BrowSlider_L",
+   "HW_Pins_BrowLink_L",
+   0.125
+  ],
+  [
+   "BrowSlider_L",
+   "HW_Pins_BrowSlider_L",
+   0.0
+  ],
+  [
+   "BrowSlider_R",
+   "HW_Pins_BrowLink_R",
+   0.125
+  ],
+  [
+   "BrowSlider_R",
+   "HW_Pins_BrowSlider_R",
+   0.0
+  ],
+  [
+   "BrowCSlider",
+   "HW_Pins_BrowCLink",
+   0.125
+  ],
+  [
+   "BrowCSlider",
+   "HW_Pins_BrowCSlider",
+   0.0
+  ],
+  [
+   "Jaw",
+   "HW_Pins_Jaw",
+   0.0
+  ],
+  [
+   "Forehead",
+   "Core",
+   0.0
+  ],
+  [
+   "Servo_nose",
+   "NoseArm",
+   0.0
+  ],
+  [
+   "Servo_nose",
+   "Core",
+   0.0
+  ],
+  [
+   "NoseArm",
+   "HW_Pins_NoseArm",
+   0.0
+  ],
+  [
+   "NoseLink",
+   "HW_Pins_NoseArm",
+   0.125
+  ],
+  [
+   "NoseLink",
+   "HW_Pins_NoseLink",
+   0.0
+  ],
+  [
+   "Core",
+   "Base",
+   0.0
+  ],
+  [
+   "Core",
+   "NoseSlider",
+   0.0
+  ],
+  [
+   "Core",
+   "EyeFrame_L",
+   0.0
+  ],
+  [
+   "Core",
+   "EyeFrame_R",
+   0.0
+  ],
+  [
+   "Servo_lip_up",
+   "Base",
+   0.0
+  ],
+  [
+   "LipUpArm",
+   "HW_Pins_LipUpArm",
+   0.0
+  ],
+  [
+   "LipUpRod",
+   "HW_Pins_LipUpArm",
+   0.125
+  ],
+  [
+   "LipUpRod",
+   "HW_Pins_LipUpLever",
+   0.125
+  ],
+  [
+   "LipUpLever",
+   "HW_Pins_LipUpLever",
+   0.0
+  ],
+  [
+   "LipUpLever",
+   "HW_Pins_Base",
+   0.125
+  ],
+  [
+   "HW_Pins_Jaw",
+   "Base",
+   0.125
+  ],
+  [
+   "HW_Pins_EyeFrame_L",
+   "EyeFrame_L",
+   0.0
+  ],
+  [
+   "HW_Pins_EyeFrame_R",
+   "EyeFrame_R",
+   0.0
+  ],
+  [
+   "HW_Pins_TieBar",
+   "EyeFrame_L",
+   0.1
+  ],
+  [
+   "HW_Pins_TieBar",
+   "EyeFrame_R",
+   0.1
+  ],
+  [
+   "HW_Pins_GumArm_L",
+   "Gum_L",
+   0.1
+  ],
+  [
+   "HW_Pins_GumArm_R",
+   "Gum_R",
+   0.1
+  ],
+  [
+   "HW_Pins_SmileArm_L",
+   "GumUpper_L",
+   0.1
+  ],
+  [
+   "HW_Pins_SmileArm_R",
+   "GumUpper_R",
+   0.1
+  ],
+  [
+   "HW_Pins_NoseLink",
+   "NoseSlider",
+   0.125
+  ],
+  [
+   "NoseTip",
+   "Base",
+   0.24
+  ],
+  [
+   "NoseTip",
+   "HW_Pins_NoseTip",
+   0.0
+  ],
+  [
+   "NoseTip",
+   "HW_Pins_Base",
+   0.125
+  ],
+  [
+   "NoseBridge",
+   "HW_Pins_NoseTip",
+   0.125
+  ],
+  [
+   "NoseBridge",
+   "HW_Pins_NoseSlider",
+   0.125
+  ],
+  [
+   "NoseBridge",
+   "NoseSlider",
+   0.235
+  ],
+  [
+   "Base",
+   "HW_Pins_Base",
+   0.0
+  ],
+  [
+   "HW_Pins_NoseSlider",
+   "NoseSlider",
+   0.0
+  ],
+  [
+   "Gum_L",
+   "HW_Pins_GumUpper_L",
+   0.0
+  ],
+  [
+   "Gum_R",
+   "HW_Pins_GumUpper_R",
+   0.0
+  ],
+  [
+   "GumUpper_L",
+   "HW_Pins_GumUpper_L",
+   0.0
+  ],
+  [
+   "GumUpper_R",
+   "HW_Pins_GumUpper_R",
+   0.0
+  ]
+ ],
+ "wire": {
+  "Servo_eye_pan": [],
+  "Servo_eye_tilt": [],
+  "Servo_lid_up_L": [
+   "EyeFrame_L"
+  ],
+  "Servo_lid_up_R": [
+   "EyeFrame_R"
+  ],
+  "Servo_lid_low_L": [
+   "EyeFrame_L"
+  ],
+  "Servo_lid_low_R": [
+   "EyeFrame_R"
+  ],
+  "Servo_lip_up": [],
+  "Servo_lip_c": [],
+  "Servo_gum_L": [
+   "Servo_jaw",
+   "Base"
+  ],
+  "Servo_gum_R": [
+   "Servo_jaw"
+  ],
+  "Servo_jaw": [
+   "Servo_jaw_b",
+   "Base"
+  ],
+  "Servo_jaw_b": [
+   "Base"
+  ],
+  "Servo_brow_L": [],
+  "Servo_brow_R": [],
+  "Servo_brow_c": [],
+  "Servo_nose": [],
+  "Servo_smile_L": [],
+  "Servo_smile_R": []
+ }
+}

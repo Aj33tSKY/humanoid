@@ -1,0 +1,35 @@
+item,material_or_spec,qty,printed,bbox_mm_XYZ,volume_cm3,print_hint_or_use
+base,PETG,1,True,190.0 x 70.0 x 8.0,104.04,flat on bed
+cheek_R,PETG,1,True,8.0 x 110.0 x 94.0,81.85,lie on its side (X face down)
+cheek_L,PETG,1,True,8.0 x 110.0 x 94.0,81.85,lie on its side (X face down); layer lines must NOT run across the hinge slot ears
+crossbar,PETG,1,True,136.0 x 14.0 x 8.0,15.23,flat on bed
+shaft,"M5 steel bolt/rod, cut to length",1,False,144.0 x 5.0 x 5.0,2.83,purchased - length 144 mm incl. nuts
+servo_main,Feetech STS3215 12 V (envelope),1,False,35.0 x 45.0 x 24.7,38.90,"purchased - envelope model, verify vs real part"
+cradle,PETG,1,True,35.0 x 49.0 x 3.7,6.26,flat on bed; servo screws into inserts
+horn,PETG,1,True,3.0 x 26.8 x 31.3,1.14,flat; 100% infill; check hub hole vs servo spline
+coupler,PETG,1,True,3.0 x 36.4 x 21.2,0.95,flat; 100% infill (or use M3 rod + ball links)
+arm_R,PETG,1,True,8.0 x 123.1 x 53.0,33.91,lie flat (X face down); 4+ walls
+arm_L,PETG,1,True,8.0 x 123.1 x 53.0,34.06,lie flat (X face down): load is in-plane so layers stay parallel to load; 4+ walls
+lug_beam,PETG,1,True,26.6 x 20.0 x 20.0,2.90,lie on its side so the pin hole axis is vertical-to-bed; 100% infill
+bridge,PETG,1,True,116.0 x 8.0 x 24.0,22.27,flat on bed
+chin_cup,PETG (stand-in),1,True,100.0 x 22.0 x 24.0,52.80,stand-in block: replace with final cup shell
+lower_plates,PLA (stand-in),1,True,91.0 x 2.5 x 18.0,3.92,"3 plate stand-ins, print flat"
+upper_plate_R,PETG,1,True,4.0 x 52.0 x 36.0,7.46,flat (X face down)
+upper_plate_L,PETG,1,True,4.0 x 52.0 x 36.0,7.46,flat (X face down)
+upper_arm_R,PETG,1,True,4.0 x 74.1 x 37.6,6.60,flat (X face down)
+upper_arm_L,PETG,1,True,4.0 x 74.1 x 37.6,6.62,flat (X face down)
+upper_pad,PETG,1,True,81.8 x 8.0 x 25.5,16.69,flat
+palate,PETG,1,True,70.0 x 52.0 x 3.0,10.92,flat
+upper_plates,PLA (stand-in),1,True,91.0 x 2.5 x 22.5,4.89,"3 plate stand-ins, print flat"
+lip_servo,EMAX ES08MA II class (envelope),1,False,24.0 x 23.0 x 12.0,6.62,purchased - ASSUMED envelope
+lip_bracket,PETG,1,True,21.5 x 27.0 x 10.0,5.80,flat
+lip_horn,PETG,1,True,3.0 x 19.6 x 17.0,0.48,flat; 100% infill
+lip_coupler,PETG,1,True,3.0 x 22.2 x 22.9,0.53,flat; 100% infill
+MR105ZZ bearing 5x10x4,purchased,2,False,,,"hinge, pressed into arm seats"
+M5 nuts + washers + 2 mm spacers (steel),purchased,6,False,,,shaft retention / spacing between arm and cheek
+M3x10 socket screws + M3 heat-set inserts,purchased,8,False,,,"lug beam flange, ball-link/pivot studs, servo mounts"
+M3 shoulder bolts or Ø3 pins (pivots),purchased,6,False,,,horn-coupler-lug / lip linkage pivots
+M4 bolts + T-nuts/nuts,purchased,10,False,,,cheek/cradle to base slots
+M2 screws + inserts,purchased,8,False,,,plate stand-ins to pads
+Washers 0.8 mm (PTFE or steel shim),purchased,12,False,,,set the 0.8 mm gaps between horn / coupler / lug
+Ballast: M4 bolts + steel washers,purchased,1,False,,,tune jaw mass 0.12 -> 0.30 kg on the chin cup for load tests

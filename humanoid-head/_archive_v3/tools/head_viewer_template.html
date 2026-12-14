@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Head layout mockup</title>
+<style>html,body{margin:0;height:100%;background:#15171a;color:#e8eaed;font:13px -apple-system,Segoe UI,sans-serif;overflow:hidden}
+#ui{position:absolute;left:12px;top:12px;background:#000b;padding:12px 14px;border-radius:8px;width:270px}
+h3{margin:0 0 6px;font-size:14px}label{display:block;margin:5px 0 1px}input[type=range]{width:100%}
+button{margin:5px 4px 0 0;padding:3px 8px;background:#2b2f36;color:#e8eaed;border:1px solid #444;border-radius:5px;cursor:pointer}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 8px}#tip{position:absolute;right:12px;bottom:12px;color:#9aa0a6;text-align:right}</style></head><body>
+<div id="ui"><h3>Head LAYOUT mockup (envelopes only)</h3>
+<label>Jaw <b id="v_jaw">0</b>&deg;</label><input id="jaw" type="range" min="0" max="28" value="0">
+<label>Upper lip <b id="v_lip">0</b>&deg;</label><input id="lip" type="range" min="0" max="12" value="0">
+<label>Eye pan <b id="v_pan">0</b>&deg;</label><input id="pan" type="range" min="-30" max="30" value="0">
+<label>Eye tilt <b id="v_tilt">0</b>&deg;</label><input id="tilt" type="range" min="-25" max="20" value="0">
+<label>Upper lid open <b id="v_lu">0</b>&deg;</label><input id="lu" type="range" min="0" max="85" value="0">
+<label>Lower lid <b id="v_ll">0</b>&deg;</label><input id="ll" type="range" min="0" max="35" value="0">
+<div><button id="bf">Front</button><button id="bs">Side</button><button id="bw">Wide open</button></div>
+<label><input type="checkbox" id="shell" checked> frame plates</label><label><input type="checkbox" id="srv" checked> servo/rack envelopes</label>
+<label><input type="checkbox" id="rigc" checked> mouth rig</label><label><input type="checkbox" id="eyes" checked> eyes</label>
+<div style="margin-top:6px;color:#9aa0a6">Mouth rig shown as verified on the bench &mdash; it does not fit this head yet.</div>
+<div style="margin-top:6px"><span class="sw" style="background:#ff8c1a"></span>jaw<span class="sw" style="background:#8a7cff"></span>upper lip<span class="sw" style="background:#c9a227"></span>rig frame<span class="sw" style="background:#3b82f6"></span>servos<span class="sw" style="background:#38bdf8"></span>eye</div></div>
+<div id="tip">drag=orbit &middot; right-drag=pan &middot; scroll=zoom &middot; face toward +Y</div>
+<script>__THREE__</script><script>__ORBIT__</script><script>
+const PARTS=__PARTS__,POSES=__POSES__,FR=__FRAME__;
+const r=new THREE.WebGLRenderer({antialias:true});r.setSize(innerWidth,innerHeight);document.body.appendChild(r.domElement);
+const sc=new THREE.Scene();sc.background=new THREE.Color(0x15171a);
+const cam=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,1,4000);cam.up.set(0,0,1);
+const ctl=new THREE.OrbitControls(cam,r.domElement);
+function view(p){cam.position.set(...p);ctl.target.set(0,100,90);ctl.update()}view([420,330,230]);
+sc.add(new THREE.AmbientLight(0xffffff,.6));const d=new THREE.DirectionalLight(0xffffff,.8);d.position.set(300,500,500);sc.add(d);
+const g=new THREE.GridHelper(500,25,0x444444,0x2a2a2a);g.rotation.x=Math.PI/2;g.position.z=-90;sc.add(g);sc.add(new THREE.AxesHelper(40));
+const bb=new THREE.Box3(new THREE.Vector3(-FR[0]/2,0,0),new THREE.Vector3(FR[0]/2,FR[1],FR[2]));const bh=new THREE.Box3Helper(bb,0x666666);sc.add(bh);
+const M={};
+for(const[n,p]of Object.entries(PARTS)){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(p.v,3));geo.setIndex(p.f);geo.computeVertexNormals();
+ const op=p.grp=='frame'?0.18:(p.grp=='rig'?0.8:0.85);
+ const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:p.color,side:THREE.DoubleSide,transparent:true,opacity:op,roughness:.6,metalness:.1,depthWrite:p.grp!='frame'}));
+ m.matrixAutoUpdate=false;m.userData=p;sc.add(m);M[n]=m;}
+const mat=a=>new THREE.Matrix4().fromArray(a).transpose();
+const V=id=>+document.getElementById(id).value;
+function upd(){for(const k of['jaw','lip','pan','tilt','lu','ll'])document.getElementById('v_'+k).textContent=V(k);
+ const P=POSES[V('jaw')+','+V('lip')];
+ for(const[n,m]of Object.entries(M)){const u=m.userData;
+  if(u.grp=='rig'){const nm=n.slice(4);const S=mat(u.S);m.matrix.copy(S);if(P[nm])m.matrix.multiply(mat(P[nm]));}
+  else if(u.grp=='eye'){const c=u.c,R=THREE.MathUtils.degToRad;const T=new THREE.Matrix4().makeTranslation(c[0],c[1],c[2]);
+   T.multiply(new THREE.Matrix4().makeRotationZ(R(V('pan'))));T.multiply(new THREE.Matrix4().makeRotationX(R(V('tilt'))));
+   if(u.part=='lid_up')T.multiply(new THREE.Matrix4().makeRotationX(R(V('lu'))));if(u.part=='lid_lo')T.multiply(new THREE.Matrix4().makeRotationX(R(-V('ll'))));m.matrix.copy(T);}
+  else m.matrix.identity();
+  m.visible=u.grp=='frame'?shell.checked:u.grp=='servo'?srv.checked:u.grp=='rig'?rigc.checked:u.grp=='eye'?eyes.checked:true;}}
+['jaw','lip','pan','tilt','lu','ll'].forEach(k=>document.getElementById(k).oninput=upd);['shell','srv','rigc','eyes'].forEach(k=>document.getElementById(k).onchange=upd);
+bf.onclick=()=>view([0,600,110]);bs.onclick=()=>view([620,100,110]);bw.onclick=()=>{jaw.value=28;lip.value=12;lu.value=85;upd()};
+upd();(function loop(){ctl.update();r.render(sc,cam);requestAnimationFrame(loop)})();
+addEventListener('resize',()=>{r.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()});
+</script></body></html>
