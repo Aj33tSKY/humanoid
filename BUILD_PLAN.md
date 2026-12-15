@@ -13,7 +13,7 @@ Updated 15 Dec 2026. Detailed engineering notes, commands and rules live in [`AG
 | Skeleton and mechanisms (CAD) | Done. Interference sweep clean in every pose |
 | Face plates (CAD) | Done. 37 plates, 51 screw mounts |
 | Print files | Ready: `humanoid-head/headv3/out/print/by_order/` |
-| Assembly guide | Ready: [`ASSEMBLY.md`](humanoid-head/headv3/out/print/ASSEMBLY.md), with exploded views |
+| Assembly guide | Ready: [`ASSEMBLY.md`](ASSEMBLY.md), with exploded views |
 | Printing | Not started. Fit coupon is first |
 | Electronics and firmware | Not started |
 | Expression software | Not started |
@@ -80,7 +80,7 @@ Buy a few spares of everything. Exact pin lengths per part are in the assembly g
 | What | Where |
 |---|---|
 | Print files, sorted in print order | `humanoid-head/headv3/out/print/by_order/` |
-| Step-by-step assembly with pictures | `humanoid-head/headv3/out/print/ASSEMBLY.md` |
+| Step-by-step assembly with pictures | [`ASSEMBLY.md`](ASSEMBLY.md) (top level) |
 | Part list and plate sizes | `humanoid-head/headv3/out/print/README.md` |
 | Animation to preview every motion | `humanoid-head/headv3/out/gen/head_anim.blend` (open in Blender) |
 | CAD source | `humanoid-head/headv3/rig.py` and `hw.py`; Fusion archive `out/print/HeadV4_skeleton.f3d` |

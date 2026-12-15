@@ -4,7 +4,7 @@ Generated 2026-12-15 from rig.py (skeleton, Fusion `HeadV4_skeleton`, filleted e
 Assumes a 250 mm bed; every part fits. PLA, 0.4 nozzle.
 
 ## Order
-Files are also sorted into `out/print/by_order/` (0_coupon ... 9_face_plates). Assembly: `ASSEMBLY.md`.
+Files are also sorted into `out/print/by_order/` (0_coupon ... 9_face_plates). Assembly: `ASSEMBLY.md` at the top of the repo.
 1. `out/print/00_FitCoupon.stl` - confirm pin, rod, insert, bearing and servo-window fits (regenerate with `blender/coupon_export.py`); put the confirmed numbers in hw.py and rebuild before printing anything else.
 2. Jaw module (pilot assembly).
 3. Remaining modules from the core outwards: base, core, eye, nose, forehead, cheek, cortex.
@@ -114,5 +114,5 @@ Pin lengths are rounded up to the next mm; cut from 2 mm rod. The 3 mm guide rod
 - **2 mm dowels now:** {6: 2, 7: 9, 8: 17, 9: 14, 10: 8, 11: 3, 12: 2, 13: 2, 14: 1, 15: 1, 16: 1, 17: 2} (length mm: count), 62 in all; push-on washers 43 (the ones on the 3 mm pins need the 3 mm size).
 - **Screws:** 48 skeleton M3 (2 are the jaw axles), 36 servo ear screws, 16 horn screws.
 - Skeleton STLs: 74 parts, filleted (cortex plain), Fusion sweep: 0 touches in all 10 poses (pan deck and gum washer reliefs added).
-- Assembly guide: `out/print/ASSEMBLY.md`.
+- Assembly guide: `ASSEMBLY.md` at the top of the repo.
 - Lid layouts can be re-searched in seconds: `out/mv/venv/bin/python blender/lid_fast.py --plot` (after `blender/lid_cache.py` if the skeleton changed), exact check with `blender/lid_verify.py`.

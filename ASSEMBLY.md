@@ -31,7 +31,7 @@ Exploded views for every step are below the table, followed by a picture of the 
 
 | # | Step | Parts | Hardware | Do this | Check before moving on |
 |---|---|---|---|---|---|
-| 0 | Fit coupon | `00_FitCoupon.stl` | one of each pin, insert, bearing, servo | Try every fit; report the hole that works in each ladder | Sizes updated and parts re-exported |
+| 0 | Fit coupon | `humanoid-head/headv3/out/print/00_FitCoupon.stl` | one of each pin, insert, bearing, servo | Try every fit; report the hole that works in each ladder | Sizes updated and parts re-exported |
 | 1 | Jaw sub-assembly | Jaw, LipCArm, LipCLever, LipCRod, GumArm L/R | 3 micro servos, 2 bearings, pins 8 / 14 / 8 / 7 / 7 mm | Press a bearing into each jaw wall from outside, flange out. Screw in the centre-lip and two gum servos. Fit the arms, the lip lever and its rod | Lip lever and gum arms swing freely by hand |
 | 2 | Base sub-assembly | Base, JawCrank, JawCrank2, JawLink, JawLink2 | 2 MG996R, 2 inserts in the hangers, 3 mm pins 2 x 11 mm | Inserts into the hangers from the inboard side. Screw both MG996Rs in. Cranks onto the horns, glue the crank pins, hang the links on them | Cranks turn the links without rubbing |
 | 3 | Jaw onto Base | the two sub-assemblies | 2 x M3x12, 3 mm pins 2 x 17 mm | Lift the jaw between the hangers. One M3x12 through each bearing into the hanger, snug only. Glue the long pins through the links into the jaw lugs | Jaw swings its full travel with no binding |
@@ -47,65 +47,65 @@ Exploded views for every step are below the table, followed by a picture of the 
 | 13 | Face plates | 37 plates | 51 x M3x8 countersunk | Work from the inner layers out. Drop each plate onto its hex bosses, one screw per boss | Run the full animation: no plate touches another |
 
 ## Exploded views
-Grey = already in place. Each coloured part has a dashed line to the spot it fits; the dot marks where it goes. Regenerate with `blender/exploded_views.py` then `blender/exploded_label.py`.
+Grey = already in place. Each coloured part has a dashed line to the spot it fits; the dot marks where it goes. Regenerate from `humanoid-head/headv3/` with `blender/exploded_views.py` then `blender/exploded_label.py`.
 
 ### Step 1 Jaw sub-assembly
-![](img/explode_01.png)
+![](humanoid-head/headv3/out/print/img/explode_01.png)
 
 ### Step 2 Base sub-assembly
-![](img/explode_02.png)
+![](humanoid-head/headv3/out/print/img/explode_02.png)
 
 ### Step 3 Jaw onto Base
-![](img/explode_03.png)
+![](humanoid-head/headv3/out/print/img/explode_03.png)
 
 ### Step 4a Upper lip
-![](img/explode_04.png)
+![](humanoid-head/headv3/out/print/img/explode_04.png)
 
 ### Step 4b Smile and gum (left shown, right the same)
-![](img/explode_05.png)
+![](humanoid-head/headv3/out/print/img/explode_05.png)
 
 ### Step 5 Core sub-assembly
-![](img/explode_06.png)
+![](humanoid-head/headv3/out/print/img/explode_06.png)
 
 ### Step 6 Core onto Base
-![](img/explode_07.png)
+![](humanoid-head/headv3/out/print/img/explode_07.png)
 
 ### Step 7 Eye unit (left shown)
-![](img/explode_08.png)
+![](humanoid-head/headv3/out/print/img/explode_08.png)
 
 ### Step 8 Lid drive (left shown, from behind)
-![](img/explode_09.png)
+![](humanoid-head/headv3/out/print/img/explode_09.png)
 
 ### Step 9 Eyes onto Core
-![](img/explode_10.png)
+![](humanoid-head/headv3/out/print/img/explode_10.png)
 
 ### Step 10a Forehead sub-assembly
-![](img/explode_11.png)
+![](humanoid-head/headv3/out/print/img/explode_11.png)
 
 ### Step 10b Forehead onto Core
-![](img/explode_12.png)
+![](humanoid-head/headv3/out/print/img/explode_12.png)
 
 ### Step 11 Cheeks
-![](img/explode_13.png)
+![](humanoid-head/headv3/out/print/img/explode_13.png)
 
 ### Step 12 Cortex shell
-![](img/explode_14.png)
+![](humanoid-head/headv3/out/print/img/explode_14.png)
 
 ### Step 13 Face plates
-![](img/explode_15.png)
+![](humanoid-head/headv3/out/print/img/explode_15.png)
 
 ## Assembled result after each step
 Orange = fitted in this step, blue = servos, grey = earlier steps.
 
 | | |
 |---|---|
-| **1 Jaw sub-assembly** ![](img/step_01.png) | **2 Base sub-assembly** ![](img/step_02.png) |
-| **3 Jaw onto Base** ![](img/step_03.png) | **4 Lower face** ![](img/step_04.png) |
-| **5 Core sub-assembly** ![](img/step_05.png) | **6 Core onto Base** ![](img/step_06.png) |
-| **7 Eye unit** ![](img/step_07.png) | **8 Lid drive (from behind)** ![](img/step_08.png) |
-| **9 Eyes onto Core** ![](img/step_09.png) | **10 Forehead** ![](img/step_10.png) |
-| **11 Cheeks** ![](img/step_11.png) | **12 Cortex shell (from behind)** ![](img/step_12.png) |
-| **13 Face plates** ![](img/step_13.png) |  |
+| **1 Jaw sub-assembly** ![](humanoid-head/headv3/out/print/img/step_01.png) | **2 Base sub-assembly** ![](humanoid-head/headv3/out/print/img/step_02.png) |
+| **3 Jaw onto Base** ![](humanoid-head/headv3/out/print/img/step_03.png) | **4 Lower face** ![](humanoid-head/headv3/out/print/img/step_04.png) |
+| **5 Core sub-assembly** ![](humanoid-head/headv3/out/print/img/step_05.png) | **6 Core onto Base** ![](humanoid-head/headv3/out/print/img/step_06.png) |
+| **7 Eye unit** ![](humanoid-head/headv3/out/print/img/step_07.png) | **8 Lid drive (from behind)** ![](humanoid-head/headv3/out/print/img/step_08.png) |
+| **9 Eyes onto Core** ![](humanoid-head/headv3/out/print/img/step_09.png) | **10 Forehead** ![](humanoid-head/headv3/out/print/img/step_10.png) |
+| **11 Cheeks** ![](humanoid-head/headv3/out/print/img/step_11.png) | **12 Cortex shell (from behind)** ![](humanoid-head/headv3/out/print/img/step_12.png) |
+| **13 Face plates** ![](humanoid-head/headv3/out/print/img/step_13.png) |  |
 
 ## Pin lengths by part
 Length in mm of each dowel, listed under the part it is glued into. `*` = 3 mm dowel, the rest 2 mm. `x2` = same again on the right side.
