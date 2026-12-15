@@ -1,81 +1,75 @@
-# HeadV4 assembly guide (2026-12-15)
+# HeadV4 assembly guide
 
-Replaces `out/ASSEMBLY_pass1_backup.md` (Dec 12: M2 screw pivots and brass bushings, two lid servos per eye - all superseded).
-Source of truth: `rig.py` + `hw.py`. Fusion document `HeadV4_skeleton`. Counts below are read from `out/fasteners.json` and `out/pins.json`.
-Nothing here has been built yet: fits marked *(coupon)* are nominal until the coupon is printed.
+Updated 2026-12-15. Nothing has been built yet: hole sizes are nominal until the fit coupon is printed.
+Pictures: orange = parts fitted in this step, blue = servos, grey = already fitted. Regenerate with `blender/assembly_shots.py`.
 
-## 0. Fit coupon first (`out/print/00_FitCoupon.stl`, 80 x 96 x 5 mm, flat)
-| feature | where | what to find |
-|---|---|---|
-| 1.80 - 2.50 ladder | row 1 | 2 mm dowel: snug push (glue bore, now 2.00) and free-turning (running bore, now 2.25) |
-| 2.80 - 3.50 ladder | row 2 | 3 mm guide rod press / slide (3.0 / 3.2) and 3 mm jaw dowel glue / run (3.00 / 3.25) |
-| 3.9 - 4.3, 3.4, 4.5, 1.5 / 1.7 / 1.8 | row 3 | M3 heat-set insert, M3 clearance, horn-screw driver, servo screw pilots |
-| MG90S window, MG996R window | middle strips | servo drops in, ears sit flat, screws line up (measure your servos) |
-| 7.90 - 8.15 ladder, 4.8 thick | far strip | F693ZZ bearing: firm thumb press, flange flat (now 8.00) |
-Put the sizes that work into `hw.py` (one constant each) and rebuild before printing anything else.
+## Before you start
 
-## 1. How the head goes together
-| joint | fixing | located by |
-|---|---|---|
-| Core on Base | 4 x M3 into inserts | screws only |
-| EyeFrame L / R on Core side walls | 4 x M3 each, from inside the spine box | screws only |
-| Forehead on Core roof | 4 x M3 | screws only |
-| Cheek L / R on EyeFrame | 2 x M3 each | screws only |
-| Cortex shell | 4 to Core, 4 to Forehead, 2 to Base, 1 to each EyeFrame | screws only |
-| Eye unit (eye + yoke) on EyeFrame | slides onto the frame tongue, 1 pan dowel | tongue |
-| Tilt rods, smile drive | printed snap ball joints | snap |
-| Face plates (37) on the skeleton | 51 x M3x8 countersunk into short inserts | hex boss in a hex recess (cannot turn), one screw each node |
-| Moving joints | 2 mm dowel glued in one part, running in the other, push-on washer where a part could slide off | - |
-| Jaw hinge | F693ZZ bearing in each jaw wall, M3x12 axle into an insert in the hanger | bearing |
-| Jaw crank / link | 3 mm dowels | - |
-Module joints use 3.4 mm clearance holes on M3, so each module can sit up to about 0.2 mm off before the screws are tightened. There are no tabs, tongues or clips between modules yet.
+**Tools:** soldering iron (inserts), 2.5 mm hex key, small cross-head driver, CA glue or epoxy, flush cutters, servo tester.
 
-## 2. Hardware
+**Three rules used in every step**
+1. **Inserts first.** Heat-set every M3 insert into a part before anything is mounted on it.
+2. **Pins.** Each pivot is a steel dowel: glue it in the part with the tight hole, let it cure, slide the moving part on, push a retaining washer on the end where listed.
+3. **Horns.** Centre the servo (1500 us) before pressing its horn on, then fit the horn screw.
+
+**Hardware**
 | item | qty |
 |---|---|
-| MG996R servo | 2 (jaw) |
-| Micro servo, MG90S class | 14: pan, tilt, lids 2, brows 3, nose, upper lip, centre lip, smile 2, gum 2 |
-| M3 screws, skeleton | 48 (includes the 2 jaw axles, M3x12) |
+| MG996R servo | 2 |
+| Micro servo (MG90S class) | 14 |
+| M3 socket screws, skeleton | 48 (2 of them M3x12 jaw axles) |
 | M3x8 countersunk, face plates | 51 |
-| M3 heat-set inserts | skeleton joints + 2 jaw hangers + 51 short ones for the face nodes |
+| M3 heat-set inserts | one per M3 screw above |
 | Servo ear screws / horn screws | 36 / 16 |
 | F693ZZ flanged bearing 3 x 8 x 4 | 2 |
-| 2 mm dowel, cut to length | 62 pins, 6 - 17 mm (lengths per part below) |
-| 3 mm dowel | 2 x 11 mm (cranks), 2 x 17 mm (jaw lugs) |
-| Push-on retaining washers | 43 (4 of them 3 mm size) |
-| 3 mm steel guide rods | nose and brow sliders (lengths: measure from the model) |
+| 2 mm dowel pins | 62 (6 - 17 mm, cut from rod) |
+| 3 mm dowel pins | 2 x 11 mm, 2 x 17 mm |
+| Push-on retaining washers | 43 in all (up to 4 of them on the 3 mm pins) |
+| 3 mm steel guide rods | nose and brow sliders (measure lengths from the printed parts) |
 
-Pins by the part they are glued in (length mm; `*` = 3 mm dowel; `x2` = same on the right side):
-Base 8, 15 | BrowArm x2 8 | BrowCArm 7 | BrowCLink 8 | BrowCSlider 8, 8 | BrowLink x2 8 | BrowSlider x2 10 | EyeFrame x2 9, 9, 9 | Eye x2 9, 9, 7, 7 | Eyebrow x2 9 | GumArm x2 7 | GumUpper x2 9 | Jaw 8, 17*, 17* | JawCrank 11* | JawCrank2 11* | LidLow x2 13 | LidUpArm x2 11, 6 | LidUp x2 7 | LipCArm 14 | LipCLever 8 | LipUpArm 11 | LipUpLever 16 | NoseArm 8 | NoseLink 8 | NoseSlider 10, 10, 10, 10, 17 | NoseTip 17 | SmileArm x2 12 | SmileLow x2 8 | SmileUp x2 8 | TieBar 10, 10, 8
+## Step by step
 
-## 3. Order of assembly
-Rule for every pivot: glue the dowel in the part with the tight bore, let it cure, then fit the running part and its washer. Centre every servo (1500 us) before fitting its horn.
+| # | Step | Parts | Hardware | Do this | Check before moving on |
+|---|---|---|---|---|---|
+| 0 | Fit coupon | `00_FitCoupon.stl` | one of each pin, insert, bearing, servo | Try every fit; report the hole that works in each ladder | Sizes updated and parts re-exported |
+| 1 | Jaw sub-assembly | Jaw, LipCArm, LipCLever, LipCRod, GumArm L/R | 3 micro servos, 2 bearings, pins 8 / 14 / 8 / 7 / 7 mm | Press a bearing into each jaw wall from outside, flange out. Screw in the centre-lip and two gum servos. Fit the arms, the lip lever and its rod | Lip lever and gum arms swing freely by hand |
+| 2 | Base sub-assembly | Base, JawCrank, JawCrank2, JawLink, JawLink2 | 2 MG996R, 2 inserts in the hangers, 3 mm pins 2 x 11 mm | Inserts into the hangers from the inboard side. Screw both MG996Rs in. Cranks onto the horns, glue the crank pins, hang the links on them | Cranks turn the links without rubbing |
+| 3 | Jaw onto Base | the two sub-assemblies | 2 x M3x12, 3 mm pins 2 x 17 mm | Lift the jaw between the hangers. One M3x12 through each bearing into the hanger, snug only. Glue the long pins through the links into the jaw lugs | Jaw swings its full travel with no binding |
+| 4 | Lower face | LipUpArm / Rod / Lever, SmileArm, SmileDrive, SmileLink, SmileUp, SmileLow, Gum, GumUpper (L and R) | 3 micro servos, pins 8 - 16 mm | Upper-lip servo, lever and rod. Both smile servos and arms. Snap the smile drives onto their balls. Pin the smile bars and links, then the gum crescents | Each side moves on its own; nothing touches the jaw |
+| 5 | Core sub-assembly | Core, PanArm, TiltCrank, NoseSlider, NoseArm, NoseLink | 3 micro servos, nose guide rods, pins 8 - 17 mm | Inserts into the Core. Pan, tilt and nose servos in. Press the nose rods in, slide the carriage on, fit the nose arm and link | Nose carriage slides end to end |
+| 6 | Core onto Base | Core assembly, NoseBridge, NoseTip | 4 x M3, pin 17 mm | Sit the Core on the Base bridge, 4 screws from below. Fit the nose bridge and tip carriers | Core does not rock; nose still slides |
+| 7 | Eye unit (x2) | EyeFrame, Yoke, Eye, EyeCap, LidUp, LidLow | pins 9, 9, 7, 7 (eye), 9, 9, 9 (frame) | Eye into the yoke with the two tilt pins from outside. Slide the yoke onto the frame tongue, fit the pan pin. Both lids onto their side pivots | Eye pans and tilts; lids swing clear of the eye |
+| 8 | Lid drive (x2) | LidUpArm, LidUpRod, LidLowRod, TiltRod | 1 micro servo, pins 11 / 6 / 7 / 13 mm | Lid servo into the pocket behind the eye, shaft inboard. Two-pin horn on at the open position. Lower-lid rod on first, next to the horn; upper-lid rod outside it on the pin with the spacer. Rods onto the lid levers | Turn the horn 60 degrees: both lids close together and reopen |
+| 9 | Eyes onto Core | both eye modules, TieBar | 8 x M3, pins 10 / 10 / 8 | 4 screws per side from inside the spine box. Pin the tie bar between the yokes and the pan arm. Snap the tilt rods onto the tilt crank | Both eyes pan and tilt together |
+| 10 | Forehead | Forehead, BrowSlider L/R, BrowCSlider, BrowArm, BrowLink, BrowCArm, BrowCLink, Eyebrow, EyebrowArm | 3 micro servos, brow guide rods, 4 x M3, pins 7 - 10 mm | On the bench: servos in, sliders on their rods, arms and links pinned. Then 4 screws down into the Core roof | Each brow slides freely |
+| 11 | Cheeks | Cheek L/R | 4 x M3 | 2 screws each into the eye frame side bar | - |
+| 12 | Wire, test, close | Cortex | 12 x M3 | Tie the leads at the slots and take them out through the neck floor. Power up and run every motion. Then fit the shell: 4 to Core, 4 to Forehead, 2 to Base, 1 to each eye frame | Every servo moves its full range with the shell on |
+| 13 | Face plates | 37 plates | 51 x M3x8 countersunk | Work from the inner layers out. Drop each plate onto its hex bosses, one screw per boss | Run the full animation: no plate touches another |
 
-1. **Inserts**, all of them, before any servo: Base, Core, both EyeFrames, Forehead, both jaw hangers (from the inboard boss face, so the axle pulls the insert into the plastic), and the 51 face nodes.
-2. **Jaw module (pilot build).**
-   1. Press a bearing into each jaw wall from outside, flange outside.
-   2. Mount the centre-lip and both gum servos in the Jaw; fit their arms, the lip lever and rod.
-   3. Mount both MG996Rs in the Base. Fit the cranks on the horns, glue the 3 mm crank pins, then the links.
-   4. Offer the Jaw up between the hangers and fit the two M3x12 axles through the bearings. Snug only: the seat ring clamps the inner race, the jaw must swing freely.
-   5. Glue the 3 mm lug pins through the links into the jaw lugs. Hand-cycle the jaw through its full travel.
-3. **Lower face on the Base:** upper-lip servo and lever, both smile servos, smile arms, drives (snap balls), smile bars and links, gum arms and crescents.
-4. **Core:** pan, tilt and nose servos; pan arm, tie bar, tilt crank; nose slider on its rods, nose arm and link.
-5. **Core onto Base:** 4 screws.
-6. **Eye modules, each on the bench first.**
-   1. Eye into its yoke (2 tilt dowels from outside), yoke onto the EyeFrame tongue (pan dowel).
-   2. Both lids on their side pivots.
-   3. One lid servo, shaft inboard, in the pocket behind the eye. Fit the two-pin horn at the open position.
-   4. Lower-lid rod goes on first, next to the horn; the upper-lid rod sits outside it, on the pin that carries the printed spacer. Then both rods onto the lid levers.
-   5. Sweep the horn 60 degrees by hand: both lids must meet and reopen without touching the eye or the crossbar.
-7. **Eye modules onto the Core:** 4 screws each from inside the spine box; connect the tie bar and the tilt rods (snap).
-8. **Forehead:** three brow servos, sliders on their rods, arms and links, eyebrow arms; then 4 screws onto the Core roof.
-9. **Cheeks** onto the EyeFrames (2 screws each).
-10. **Wiring:** leads tied at the slots, out through the neck floor. Power every servo once and run each motion before closing up.
-11. **Cortex shell:** 12 screws.
-12. **Face plates last,** from the inside layers out. Each plate drops onto its hex bosses; one M3x8 countersunk screw per node.
+## Pictures
 
-## 4. Checks already done in the model
-- Fusion interference sweep, 10 poses: 0 touches.
-- Rules check (pins, washers, connectivity): clean. Every pin joint stays together in all animation states.
-- Face plates: 51 screw holes and countersinks cut, driver path clear, 0 static hits, no plate-skeleton clearance below zero in motion.
-- Torque margins (stall / need): jaw 11, nose 3.6 (lowest), all others 6.7 or more.
+| | |
+|---|---|
+| **1 Jaw sub-assembly** ![](img/step_01.png) | **2 Base sub-assembly** ![](img/step_02.png) |
+| **3 Jaw onto Base** ![](img/step_03.png) | **4 Lower face** ![](img/step_04.png) |
+| **5 Core sub-assembly** ![](img/step_05.png) | **6 Core onto Base** ![](img/step_06.png) |
+| **7 Eye unit** ![](img/step_07.png) | **8 Lid drive (seen from behind)** ![](img/step_08.png) |
+| **9 Eyes onto Core** ![](img/step_09.png) | **10 Forehead** ![](img/step_10.png) |
+| **11 Cheeks** ![](img/step_11.png) | **12 Cortex shell (from behind)** ![](img/step_12.png) |
+| **13 Face plates** ![](img/step_13.png) | |
+
+## Pin lengths by part
+Length in mm of each dowel, listed under the part it is glued into. `*` = 3 mm dowel, the rest 2 mm. `x2` = same again on the right side.
+
+| module | pins |
+|---|---|
+| Jaw | Jaw 8, 17*, 17* - JawCrank 11* - JawCrank2 11* - LipCArm 14 - LipCLever 8 - GumArm x2 7 |
+| Base / lower face | Base 8, 15 - LipUpArm 11 - LipUpLever 16 - SmileArm x2 12 - SmileLow x2 8 - SmileUp x2 8 - GumUpper x2 9 |
+| Core / nose | TieBar 10, 10, 8 - NoseArm 8 - NoseLink 8 - NoseSlider 10, 10, 10, 10, 17 - NoseTip 17 |
+| Eyes | EyeFrame x2 9, 9, 9 - Eye x2 9, 9, 7, 7 - LidUp x2 7 - LidLow x2 13 - LidUpArm x2 11, 6 |
+| Forehead | BrowArm x2 8 - BrowLink x2 8 - BrowSlider x2 10 - BrowCArm 7 - BrowCLink 8 - BrowCSlider 8, 8 - Eyebrow x2 9 |
+
+## How the joints are held
+- Modules (Base, Core, eye frames, Forehead, cheeks, Cortex): M3 screws into inserts. No tabs or clips; hold each module in place while you start its screws.
+- Eye unit: slides onto a tongue. Tilt rods and smile drives: printed snap ball joints.
+- Face plates: hex boss in a hex recess, so one screw holds each boss and the plate cannot turn.
