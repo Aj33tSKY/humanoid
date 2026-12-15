@@ -26,7 +26,7 @@ Blender = `/Applications/Blender.app/Contents/MacOS/Blender`; venv python = `hea
 | Plate STLs | `Blender -b out/gen/plates_tripo_rig.blend --python blender/print_export.py` | ~1 min |
 | Animation file | `Blender -b out/gen/plates_tripo_rig.blend --python blender/gen_anim.py` | ~5 s |
 | Fit coupon STL | `Blender -b --python blender/coupon_export.py` | ~5 s |
-| Assembly pictures | `blender/assembly_shots.py`, `blender/exploded_views.py` then `blender/exploded_label.py` | ~10 s |
+| Assembly pictures | `blender/assembly_shots.py`, `blender/exploded_views.py`, `blender/detail_views.py` (close-ups with hardware from `fasteners.json` + `drc.json`), then `blender/exploded_label.py` and `blender/exploded_label.py detail` | ~20 s |
 | Lid layout search | `blender/lid_cache.py` (once per skeleton change), `lid_fast.py`, `lid_verify.py` | ~15 s each |
 
 `fast_check.sh` must end with: 0 unsolved, mounts all ok, no holes or countersinks uncut, `NEW vs baseline 0`, no skeleton pair below 0, `SH pairs 0`, hole check 0 missing.

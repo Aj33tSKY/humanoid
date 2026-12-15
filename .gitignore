@@ -49,3 +49,7 @@ humanoid-head/headv3/out/print/by_order/
 # lid search caches (regenerate with blender/lid_cache.py)
 humanoid-head/headv3/out/gen/lid_tris.npz
 humanoid-head/headv3/out/gen/lid_vox.npz
+
+# unlabelled renders (the labelled .jpg files are kept)
+humanoid-head/headv3/out/print/img/explode_*.png
+humanoid-head/headv3/out/print/img/detail_*.png

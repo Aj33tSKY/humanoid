@@ -47,52 +47,210 @@ Exploded views for every step are below the table, followed by a picture of the 
 | 13 | Face plates | 37 plates | 51 x M3x8 countersunk | Work from the inner layers out. Drop each plate onto its hex bosses, one screw per boss | Run the full animation: no plate touches another |
 
 ## Exploded views
-Grey = already in place. Each coloured part has a dashed line to the spot it fits; the dot marks where it goes. Regenerate from `humanoid-head/headv3/` with `blender/exploded_views.py` then `blender/exploded_label.py`.
+**How to read the close-ups.** Only the parts being joined are shown, each in its own colour (key at top left). Hardware is drawn pulled out along the line it goes in on; the dot marks its hole.
+
+| colour | what | how it goes in |
+|---|---|---|
+| brass | M3 heat-set insert | Melt it into its hole with the soldering iron before anything else, flush with the surface. It always sits in the part the screw does *not* pass through |
+| red | M3 screw | Passes through the part named in the label and threads into the insert in the other part. The two parts are drawn lifted apart so you can see the insert between them |
+| blue | steel dowel pin | Push through the loose hole, glue into the tight hole of the part named. Lengths are the cut lengths |
+| green | servo screw | Through the servo ear into the printed pilot hole |
+| grey | bearing | Press in from outside, flange outside |
+
+Left-side parts are shown; the right side is a mirror image. Horn screws and push-on washers are not drawn.
+
+Grey = already in place. Each coloured part has a dashed line to the spot it fits; the dot marks where it goes. Regenerate from `humanoid-head/headv3/` with `blender/exploded_views.py`, `blender/detail_views.py`, then `blender/exploded_label.py` and `blender/exploded_label.py detail`.
 
 ### Step 1 Jaw sub-assembly
-![](humanoid-head/headv3/out/print/img/explode_01.png)
+![](humanoid-head/headv3/out/print/img/explode_01.jpg)
+
+#### Close-ups
+![](humanoid-head/headv3/out/print/img/detail_01_1.jpg)
+
+Shown: 2 x servo screw; 2 mm pin, 14 mm, glue in LipCArm; 2 mm pin, 8 mm, glue in LipCLever; 2 mm pin, 8 mm, glue in Jaw.
+
+![](humanoid-head/headv3/out/print/img/detail_01_2.jpg)
+
+Shown: 2 x servo screw.
+
+![](humanoid-head/headv3/out/print/img/detail_01_3.jpg)
+
+Shown: 2 x servo screw.
 
 ### Step 2 Base sub-assembly
-![](humanoid-head/headv3/out/print/img/explode_02.png)
+![](humanoid-head/headv3/out/print/img/explode_02.jpg)
+
+#### Close-ups
+![](humanoid-head/headv3/out/print/img/detail_02_1.jpg)
+
+Shown: 4 x servo screw; 3 mm pin, 11 mm, glue in JawCrank.
+
+![](humanoid-head/headv3/out/print/img/detail_02_2.jpg)
+
+Shown: 4 x servo screw; 3 mm pin, 11 mm, glue in JawCrank2.
 
 ### Step 3 Jaw onto Base
-![](humanoid-head/headv3/out/print/img/explode_03.png)
+![](humanoid-head/headv3/out/print/img/explode_03.jpg)
+
+#### Close-ups
+![](humanoid-head/headv3/out/print/img/detail_03_1.jpg)
+
+Shown: heat-set insert, from the inboard face; F693ZZ bearing, flange outside; M3x12 axle screw (snug only).
+
+![](humanoid-head/headv3/out/print/img/detail_03_2.jpg)
+
+Shown: 3 mm pin, 17 mm, glue in Jaw.
+
+![](humanoid-head/headv3/out/print/img/detail_03_3.jpg)
+
+Shown: 3 mm pin, 17 mm, glue in Jaw.
 
 ### Step 4a Upper lip
-![](humanoid-head/headv3/out/print/img/explode_04.png)
+![](humanoid-head/headv3/out/print/img/explode_04.jpg)
+
+#### Close-ups
+![](humanoid-head/headv3/out/print/img/detail_04_1.jpg)
+
+Shown: 2 x servo screw; 2 mm pin, 8 mm, glue in Base; 2 mm pin, 11 mm, glue in LipUpArm; 2 mm pin, 16 mm, glue in LipUpLever.
 
 ### Step 4b Smile and gum (left shown, right the same)
-![](humanoid-head/headv3/out/print/img/explode_05.png)
+![](humanoid-head/headv3/out/print/img/explode_05.jpg)
+
+#### Close-ups
+![](humanoid-head/headv3/out/print/img/detail_05_1.jpg)
+
+Shown: 2 x servo screw; 2 mm pin, 8 mm, glue in SmileUp; 2 mm pin, 8 mm, glue in SmileLow; 2 mm pin, 7 mm, glue in GumArm; 2 mm pin, 12 mm, glue in SmileArm.
+
+![](humanoid-head/headv3/out/print/img/detail_05_2.jpg)
+
+Shown: 2 mm pin, 9 mm, glue in GumUpper.
 
 ### Step 5 Core sub-assembly
-![](humanoid-head/headv3/out/print/img/explode_06.png)
+![](humanoid-head/headv3/out/print/img/explode_06.jpg)
+
+#### Close-ups
+![](humanoid-head/headv3/out/print/img/detail_06_1.jpg)
+
+Shown: 3 x servo screw; 2 mm pin, 8 mm, glue in NoseArm; 2 mm pin, 8 mm, glue in NoseLink.
+
+![](humanoid-head/headv3/out/print/img/detail_06_2.jpg)
+
+Shown: 2 x servo screw.
+
+![](humanoid-head/headv3/out/print/img/detail_06_3.jpg)
+
+Shown: servo screw.
 
 ### Step 6 Core onto Base
-![](humanoid-head/headv3/out/print/img/explode_07.png)
+![](humanoid-head/headv3/out/print/img/explode_07.jpg)
+
+#### Close-ups
+![](humanoid-head/headv3/out/print/img/detail_07_1.jpg)
+
+Shown: 2 x M3 screw through Base; 2 x heat-set insert (melt in first).
+
+![](humanoid-head/headv3/out/print/img/detail_07_2.jpg)
+
+Shown: 2 x M3 screw through Base; 2 x heat-set insert (melt in first).
+
+![](humanoid-head/headv3/out/print/img/detail_07_3.jpg)
+
+Shown: 2 mm pin, 15 mm, glue in Base; 2 mm pin, 17 mm, glue in NoseTip.
 
 ### Step 7 Eye unit (left shown)
-![](humanoid-head/headv3/out/print/img/explode_08.png)
+![](humanoid-head/headv3/out/print/img/explode_08.jpg)
+
+#### Close-ups
+![](humanoid-head/headv3/out/print/img/detail_08_1.jpg)
+
+Shown: 2 mm pin, 9 mm; 2 x 2 mm pin, 9 mm, glue in EyeFrame; 2 x 2 mm pin, 9 mm, glue in Eye; 2 x 2 mm pin, 7 mm, glue in Eye.
 
 ### Step 8 Lid drive (left shown, from behind)
-![](humanoid-head/headv3/out/print/img/explode_09.png)
+![](humanoid-head/headv3/out/print/img/explode_09.jpg)
+
+#### Close-ups
+![](humanoid-head/headv3/out/print/img/detail_09_1.jpg)
+
+Shown: 2 x servo screw; 2 mm pin, 11 mm, glue in LidUpArm; 2 mm pin, 6 mm, glue in LidUpArm.
+
+![](humanoid-head/headv3/out/print/img/detail_09_2.jpg)
+
+Shown: 2 mm pin, 7 mm, glue in LidUp; 2 mm pin, 13 mm, glue in LidLow.
 
 ### Step 9 Eyes onto Core
-![](humanoid-head/headv3/out/print/img/explode_10.png)
+![](humanoid-head/headv3/out/print/img/explode_10.jpg)
+
+#### Close-ups
+![](humanoid-head/headv3/out/print/img/detail_10_1.jpg)
+
+Shown: 3 x M3 screw through Core; 3 x heat-set insert (melt in first).
+
+![](humanoid-head/headv3/out/print/img/detail_10_2.jpg)
+
+Shown: 3 x M3 screw through Core; 3 x heat-set insert (melt in first).
+
+![](humanoid-head/headv3/out/print/img/detail_10_3.jpg)
+
+Shown: M3 screw through Core; heat-set insert (melt in first).
 
 ### Step 10a Forehead sub-assembly
-![](humanoid-head/headv3/out/print/img/explode_11.png)
+![](humanoid-head/headv3/out/print/img/explode_11.jpg)
+
+#### Close-ups
+![](humanoid-head/headv3/out/print/img/detail_11_1.jpg)
+
+Shown: 2 x servo screw; 2 mm pin, 8 mm, glue in BrowArm; 2 mm pin, 7 mm, glue in BrowCArm; 2 mm pin, 8 mm, glue in BrowCLink.
+
+![](humanoid-head/headv3/out/print/img/detail_11_2.jpg)
+
+Shown: 2 x servo screw; 2 mm pin, 8 mm, glue in BrowArm; 2 mm pin, 8 mm, glue in BrowLink.
+
+![](humanoid-head/headv3/out/print/img/detail_11_3.jpg)
+
+Shown: 2 x servo screw; 2 mm pin, 8 mm, glue in BrowLink.
 
 ### Step 10b Forehead onto Core
-![](humanoid-head/headv3/out/print/img/explode_12.png)
+![](humanoid-head/headv3/out/print/img/explode_12.jpg)
+
+#### Close-ups
+![](humanoid-head/headv3/out/print/img/detail_12_1.jpg)
+
+Shown: 2 x M3 screw through Forehead; 2 x heat-set insert (melt in first).
+
+![](humanoid-head/headv3/out/print/img/detail_12_2.jpg)
+
+Shown: 2 x M3 screw through Forehead; 2 x heat-set insert (melt in first).
 
 ### Step 11 Cheeks
-![](humanoid-head/headv3/out/print/img/explode_13.png)
+![](humanoid-head/headv3/out/print/img/explode_13.jpg)
+
+#### Close-ups
+![](humanoid-head/headv3/out/print/img/detail_13_1.jpg)
+
+Shown: 2 x M3 screw through Cheek; 2 x heat-set insert (melt in first).
+
+![](humanoid-head/headv3/out/print/img/detail_13_2.jpg)
+
+Shown: 2 x M3 screw through Cheek; 2 x heat-set insert (melt in first).
 
 ### Step 12 Cortex shell
-![](humanoid-head/headv3/out/print/img/explode_14.png)
+![](humanoid-head/headv3/out/print/img/explode_14.jpg)
+
+#### Close-ups
+![](humanoid-head/headv3/out/print/img/detail_14_1.jpg)
+
+Shown: 2 x M3 screw through Cortex; 2 x heat-set insert (melt in first).
+
+![](humanoid-head/headv3/out/print/img/detail_14_2.jpg)
+
+Shown: 2 x M3 screw through Cortex; 2 x heat-set insert (melt in first).
+
+![](humanoid-head/headv3/out/print/img/detail_14_3.jpg)
+
+Shown: 2 x M3 screw through Cortex; 2 x heat-set insert (melt in first).
 
 ### Step 13 Face plates
-![](humanoid-head/headv3/out/print/img/explode_15.png)
+![](humanoid-head/headv3/out/print/img/explode_15.jpg)
 
 ## Assembled result after each step
 Orange = fitted in this step, blue = servos, grey = earlier steps.
