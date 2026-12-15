@@ -1,7 +1,7 @@
 # HeadV4 assembly guide
 
 Updated 2026-12-15. Nothing has been built yet: hole sizes are nominal until the fit coupon is printed.
-Pictures: orange = parts fitted in this step, blue = servos, grey = already fitted. Regenerate with `blender/assembly_shots.py`.
+Exploded views for every step are below the table, followed by a picture of the result after each step.
 
 ## Before you start
 
@@ -46,17 +46,66 @@ Pictures: orange = parts fitted in this step, blue = servos, grey = already fitt
 | 12 | Wire, test, close | Cortex | 12 x M3 | Tie the leads at the slots and take them out through the neck floor. Power up and run every motion. Then fit the shell: 4 to Core, 4 to Forehead, 2 to Base, 1 to each eye frame | Every servo moves its full range with the shell on |
 | 13 | Face plates | 37 plates | 51 x M3x8 countersunk | Work from the inner layers out. Drop each plate onto its hex bosses, one screw per boss | Run the full animation: no plate touches another |
 
-## Pictures
+## Exploded views
+Grey = already in place. Each coloured part has a dashed line to the spot it fits; the dot marks where it goes. Regenerate with `blender/exploded_views.py` then `blender/exploded_label.py`.
+
+### Step 1 Jaw sub-assembly
+![](img/explode_01.png)
+
+### Step 2 Base sub-assembly
+![](img/explode_02.png)
+
+### Step 3 Jaw onto Base
+![](img/explode_03.png)
+
+### Step 4a Upper lip
+![](img/explode_04.png)
+
+### Step 4b Smile and gum (left shown, right the same)
+![](img/explode_05.png)
+
+### Step 5 Core sub-assembly
+![](img/explode_06.png)
+
+### Step 6 Core onto Base
+![](img/explode_07.png)
+
+### Step 7 Eye unit (left shown)
+![](img/explode_08.png)
+
+### Step 8 Lid drive (left shown, from behind)
+![](img/explode_09.png)
+
+### Step 9 Eyes onto Core
+![](img/explode_10.png)
+
+### Step 10a Forehead sub-assembly
+![](img/explode_11.png)
+
+### Step 10b Forehead onto Core
+![](img/explode_12.png)
+
+### Step 11 Cheeks
+![](img/explode_13.png)
+
+### Step 12 Cortex shell
+![](img/explode_14.png)
+
+### Step 13 Face plates
+![](img/explode_15.png)
+
+## Assembled result after each step
+Orange = fitted in this step, blue = servos, grey = earlier steps.
 
 | | |
 |---|---|
 | **1 Jaw sub-assembly** ![](img/step_01.png) | **2 Base sub-assembly** ![](img/step_02.png) |
 | **3 Jaw onto Base** ![](img/step_03.png) | **4 Lower face** ![](img/step_04.png) |
 | **5 Core sub-assembly** ![](img/step_05.png) | **6 Core onto Base** ![](img/step_06.png) |
-| **7 Eye unit** ![](img/step_07.png) | **8 Lid drive (seen from behind)** ![](img/step_08.png) |
+| **7 Eye unit** ![](img/step_07.png) | **8 Lid drive (from behind)** ![](img/step_08.png) |
 | **9 Eyes onto Core** ![](img/step_09.png) | **10 Forehead** ![](img/step_10.png) |
 | **11 Cheeks** ![](img/step_11.png) | **12 Cortex shell (from behind)** ![](img/step_12.png) |
-| **13 Face plates** ![](img/step_13.png) | |
+| **13 Face plates** ![](img/step_13.png) |  |
 
 ## Pin lengths by part
 Length in mm of each dowel, listed under the part it is glued into. `*` = 3 mm dowel, the rest 2 mm. `x2` = same again on the right side.
