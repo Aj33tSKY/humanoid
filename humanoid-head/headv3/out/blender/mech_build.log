@@ -1,0 +1,3 @@
+WARN (bke.modifier): source/blender/blenkernel/intern/modifier.cc:426 BKE_modifier_set_error: Object: "NoseTip", Modifier: "b", Cannot execute, non-manifold inputs
+WARN (bke.modifier): source/blender/blenkernel/intern/modifier.cc:426 BKE_modifier_set_error: Object: "NoseTip", Modifier: "b", Cannot execute, non-manifold inputs
+WARN (bke.modifier): source/blender/blenkernel/intern/modifier.cc:426 BKE_modifier_set_error: Object: "NoseTip", Modifier: "b", Cannot execute, non-manifold inputs

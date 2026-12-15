@@ -17,8 +17,8 @@ BACK_Y = FRONT_Y - DEPTH
 
 # eyes (drawing: B-B section)
 EYE_SPACING = 74.91      # centre to centre
-EYE_R = 20.0             # eyeball radius (R20)
-IRIS_R = 15.29           # front lens / iris radius
+EYE_R = 14.0             # eyeball radius (v4: R15.5 = 18.6 mm real, 1.1x human at our scale; was R20)
+IRIS_R = 13.6            # v4: pupil recess = IRIS_R/2 = 6.8 -> iris 16.3 mm real (headshots: 0.18 IPD)
 EYE_L = (+EYE_SPACING / 2, 0.0, 0.0)
 EYE_R_POS = (-EYE_SPACING / 2, 0.0, 0.0)
 EYE_SERVO_SPACING = 78.3 # eye-servo bank width (drawing)

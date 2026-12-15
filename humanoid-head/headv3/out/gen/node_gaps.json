@@ -1,0 +1,344 @@
+[
+ {
+  "node": 0,
+  "part": "Forehead",
+  "plate": "SkullTemple_L",
+  "back": 1.0,
+  "front": 4.0,
+  "nearest": 1.0
+ },
+ {
+  "node": 1,
+  "part": "Forehead",
+  "plate": "SkullTemple_R",
+  "back": 1.0,
+  "front": 4.0,
+  "nearest": 1.0
+ },
+ {
+  "node": 2,
+  "part": "Forehead",
+  "plate": "SkullTemple_L",
+  "back": 1.0,
+  "front": 4.0,
+  "nearest": 1.0
+ },
+ {
+  "node": 3,
+  "part": "Forehead",
+  "plate": "SkullTemple_R",
+  "back": 1.0,
+  "front": 4.0,
+  "nearest": 1.0
+ },
+ {
+  "node": 4,
+  "part": "Cheek_L",
+  "plate": "UnderEye_L",
+  "back": 0.0,
+  "front": 4.0,
+  "nearest": 0.0
+ },
+ {
+  "node": 5,
+  "part": "Cheek_R",
+  "plate": "UnderEye_R",
+  "back": 0.0,
+  "front": 4.0,
+  "nearest": 0.0
+ },
+ {
+  "node": 6,
+  "part": "Cortex",
+  "plate": null
+ },
+ {
+  "node": 7,
+  "part": "Cortex",
+  "plate": null
+ },
+ {
+  "node": 8,
+  "part": "Cortex",
+  "plate": null
+ },
+ {
+  "node": 9,
+  "part": "Cortex",
+  "plate": null
+ },
+ {
+  "node": 10,
+  "part": "Cortex",
+  "plate": null
+ },
+ {
+  "node": 11,
+  "part": "Cortex",
+  "plate": null
+ },
+ {
+  "node": 12,
+  "part": "Cortex",
+  "plate": null
+ },
+ {
+  "node": 13,
+  "part": "Cortex",
+  "plate": null
+ },
+ {
+  "node": 14,
+  "part": "Cortex",
+  "plate": null
+ },
+ {
+  "node": 15,
+  "part": "Cortex",
+  "plate": null
+ },
+ {
+  "node": 16,
+  "part": "Cortex",
+  "plate": null
+ },
+ {
+  "node": 17,
+  "part": "Cortex",
+  "plate": null
+ },
+ {
+  "node": 18,
+  "part": "Cortex",
+  "plate": null
+ },
+ {
+  "node": 19,
+  "part": "Cortex",
+  "plate": null
+ },
+ {
+  "node": 20,
+  "part": "Cortex",
+  "plate": null
+ },
+ {
+  "node": 21,
+  "part": "Cortex",
+  "plate": null
+ },
+ {
+  "node": 22,
+  "part": "Cortex",
+  "plate": null
+ },
+ {
+  "node": 23,
+  "part": "Cortex",
+  "plate": null
+ },
+ {
+  "node": 24,
+  "part": "Cortex",
+  "plate": null
+ },
+ {
+  "node": 25,
+  "part": "Cortex",
+  "plate": null
+ },
+ {
+  "node": 26,
+  "part": "Cortex",
+  "plate": null
+ },
+ {
+  "node": 27,
+  "part": "Cortex",
+  "plate": null
+ },
+ {
+  "node": 28,
+  "part": "LipUpLever",
+  "plate": "LipUp_R",
+  "back": -0.0,
+  "front": 4.0,
+  "nearest": 0.0
+ },
+ {
+  "node": 29,
+  "part": "LipUpLever",
+  "plate": "LipUpC",
+  "back": 0.0,
+  "front": 4.0,
+  "nearest": 0.0
+ },
+ {
+  "node": 30,
+  "part": "LipUpLever",
+  "plate": "LipUp_L",
+  "back": -0.0,
+  "front": 4.0,
+  "nearest": 0.0
+ },
+ {
+  "node": 31,
+  "part": "LipCLever",
+  "plate": "LipLow_R",
+  "back": 0.0,
+  "front": 4.0,
+  "nearest": 0.0
+ },
+ {
+  "node": 32,
+  "part": "LipCLever",
+  "plate": "LipLowC",
+  "back": -0.0,
+  "front": 4.0,
+  "nearest": 0.0
+ },
+ {
+  "node": 33,
+  "part": "LipCLever",
+  "plate": "LipLow_L",
+  "back": 0.0,
+  "front": 4.0,
+  "nearest": 0.0
+ },
+ {
+  "node": 34,
+  "part": "Jaw",
+  "plate": "JawSide_L",
+  "back": 0.0,
+  "front": 4.0,
+  "nearest": 0.0
+ },
+ {
+  "node": 35,
+  "part": "Jaw",
+  "plate": "JawSide_R",
+  "back": 0.0,
+  "front": 4.0,
+  "nearest": 0.0
+ },
+ {
+  "node": 36,
+  "part": "Jaw",
+  "plate": "Chin",
+  "back": 0.0,
+  "front": 4.0,
+  "nearest": 0.0
+ },
+ {
+  "node": 37,
+  "part": "Jaw",
+  "plate": "Chin",
+  "back": -0.0,
+  "front": 4.0,
+  "nearest": 0.0
+ },
+ {
+  "node": 38,
+  "part": "SmileUp_L",
+  "plate": "SmileUp_L",
+  "back": -0.0,
+  "front": 4.0,
+  "nearest": 0.0
+ },
+ {
+  "node": 39,
+  "part": "SmileUp_R",
+  "plate": "SmileUp_R",
+  "back": -0.0,
+  "front": 4.0,
+  "nearest": 0.0
+ },
+ {
+  "node": 40,
+  "part": "SmileLow_L",
+  "plate": "SmileLow_L",
+  "back": 0.0,
+  "front": 4.0,
+  "nearest": 0.0
+ },
+ {
+  "node": 41,
+  "part": "SmileLow_R",
+  "plate": "SmileLow_R",
+  "back": 0.0,
+  "front": 4.0,
+  "nearest": 0.0
+ },
+ {
+  "node": 42,
+  "part": "GumUpper_L",
+  "plate": "JawFront_L",
+  "back": 0.0,
+  "front": 4.0,
+  "nearest": 0.0
+ },
+ {
+  "node": 43,
+  "part": "GumUpper_R",
+  "plate": "JawFront_R",
+  "back": 0.0,
+  "front": 4.0,
+  "nearest": 0.0
+ },
+ {
+  "node": 44,
+  "part": "BrowSlider_L",
+  "plate": "Brow_L",
+  "back": 0.0,
+  "front": 4.0,
+  "nearest": 0.0
+ },
+ {
+  "node": 45,
+  "part": "BrowSlider_R",
+  "plate": "Brow_R",
+  "back": -0.0,
+  "front": 4.0,
+  "nearest": 0.0
+ },
+ {
+  "node": 46,
+  "part": "BrowCSlider",
+  "plate": "BrowC",
+  "back": 0.7,
+  "front": 4.8,
+  "nearest": 0.7
+ },
+ {
+  "node": 47,
+  "part": "Eyebrow_L",
+  "plate": "Eyebrow_L",
+  "back": 0.0,
+  "front": 4.0,
+  "nearest": 0.0
+ },
+ {
+  "node": 48,
+  "part": "Eyebrow_R",
+  "plate": "Eyebrow_R",
+  "back": 0.0,
+  "front": 4.0,
+  "nearest": 0.0
+ },
+ {
+  "node": 49,
+  "part": "NoseTip",
+  "plate": "NoseTip",
+  "back": -0.0,
+  "front": 4.0,
+  "nearest": 0.0
+ },
+ {
+  "node": 50,
+  "part": "NoseBridge",
+  "plate": "NoseBridge",
+  "back": 0.0,
+  "front": 4.0,
+  "nearest": 0.0
+ }
+]

@@ -1,0 +1,72 @@
+{
+ "Cheek_L": [
+  0.0,
+  "tilt_lo",
+  0.0
+ ],
+ "LipUpLever": [
+  5.4,
+  "lip_up_hi",
+  9.6
+ ],
+ "LipCLever": [
+  54.6,
+  "grid9",
+  55.5
+ ],
+ "Jaw": [
+  27.7,
+  "jaw_hi",
+  27.7
+ ],
+ "SmileUp_L": [
+  4.6,
+  "smile",
+  8.2
+ ],
+ "SmileLow_L": [
+  4.4,
+  "smile",
+  8.1
+ ],
+ "Gum_L": [
+  21.8,
+  "grid3",
+  30.4
+ ],
+ "GumUpper_L": [
+  12.4,
+  "grid3",
+  23.6
+ ],
+ "BrowSlider_L": [
+  4.5,
+  "surprise",
+  9.0
+ ],
+ "BrowCSlider": [
+  9.2,
+  "surprise",
+  15.9
+ ],
+ "Eyebrow_L": [
+  5.9,
+  "surprise",
+  11.0
+ ],
+ "SmileArm_L": [
+  9.0,
+  "smile_hi",
+  11.3
+ ],
+ "NoseTip": [
+  3.8,
+  "nose_lo",
+  6.6
+ ],
+ "NoseBridge": [
+  3.5,
+  "nose_lo",
+  5.8
+ ]
+}

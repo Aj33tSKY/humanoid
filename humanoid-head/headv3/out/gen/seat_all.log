@@ -1,0 +1,4 @@
+DONE
+round 28 R2 0 skeleton NEW [('LipCLever', 'LipUpLever'), ('Eyebrow_L', 'GuideRods'), ('Eyebrow_R', 'GuideRods'), ('Eyebrow_L', 'Forehead'), ('Eyebrow_R', 'Forehead')] idx [0, 17, 6, 17, 0, 0, 0, 0, 3, 0, 0, 0, 29, 26, 0, 0]
+round 29 R2 0 skeleton NEW [('LipCLever', 'LipUpLever'), ('Eyebrow_L', 'GuideRods'), ('Eyebrow_R', 'GuideRods'), ('Eyebrow_L', 'Forehead'), ('Eyebrow_R', 'Forehead')] idx [0, 17, 6, 17, 0, 0, 0, 0, 3, 0, 0, 0, 30, 26, 0, 0]
+round 30 R2 0 skeleton NEW [('LipCLever', 'LipUpLever'), ('Eyebrow_L', 'GuideRods'), ('Eyebrow_R', 'GuideRods'), ('Eyebrow_L', 'Forehead'), ('Eyebrow_R', 'Forehead')] idx [0, 17, 6, 17, 0, 0, 0, 0, 3, 0, 0, 0, 31, 26, 0, 0]

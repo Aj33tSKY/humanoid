@@ -1,0 +1,24 @@
+LIFT {'BrowC': 1.0, 'Brow': 1.0, 'Eyebrow': 1.0, 'Zygoma': 1.0, 'JawFront': 1.0, 'LipLow': 1.0, 'LipUp': 1.0, 'SmileLow': 1.0, 'JawLow': 1.0, 'LipLowC': 1.0, 'LipUpC': 1.0, 'NoseBridge': 0.99, 'SideCheek': 1.0, 'SmileUp': 1.0, 'Temple': 0.69, 'UnderEye': 1.0}
+ROUND 1
+pairs 75 plate-plate 35 plate-skeleton 40 | skeleton pairs below 0: 34
+   JawLow_L GumUpper_L -3.46 smile_lo [44.9, -111.9, 38.4, -1.4]
+   JawLow_L Gum_L -3.01 angry [59.8, -122.8, 28.3, -23.5]
+   LipLowC LipUpLever -2.93 grid1 [7.8, -92.6, 9.8, 31.5]
+   LipLow_L LipUpLever -2.39 grid1 [11.2, -92.9, 13.9, 30.1]
+   SmileUp_L SmileArm_L -2.09 grid2 [59.6, -83.3, 60.6, -4.5]
+   SmileLow_L GumUpper_L -2.04 smile [56.4, -85.5, 53.4, -4.5]
+   SmileLow_L LipUpLever -1.95 lip_up_hi [10.6, -78.8, 14.5, 37.6]
+   SmileLow_L SmileArm_L -1.89 grid4 [59.8, -84.6, 60.0, -5.1]
+   JawFront_L Jaw -1.87 gum_hi [33.5, -144.4, 28.0, 2.2]
+   LipUp_L LipCLever -1.33 lip_up_lo [17.6, -97.6, 20.9, 25.9]
+   JawLow_L GumArm_L -1.2 rest [91.9, -115.4, 38.0, -41.3]
+   Eyebrow_L LidLow_L -0.71 grid4 [46.8, -11.2, 56.2, 12.7]
+   SideCheek_L Servo_lid_low_L -0.7 smile_lo [113.8, -40.6, 65.9, -69.1]
+   JawFront_L LipCLever -0.3 talk1 [18.9, -117.4, 22.2, 25.1]
+   BrowC BrowSlider_L -0.19 brow_c_lo [44.2, 68.9, 43.7, 5.0]
+   BrowC BrowSlider_R -0.18 brow_c_lo [-43.6, 68.2, -43.4, 5.6]
+   Skull Cortex -0.15 angry [115.4, 92.8, 87.4, -81.6]
+   UnderEye_L SmileUp_L -0.12 smile [38.0, -38.4, 41.6, 13.3]
+   SideCheek_L Base -0.04 angry [106.2, -53.0, 52.8, -55.3]
+   Zygoma_L Cheek_L 0.12 talk3 [58.7, -33.5, 63.4, -1.5]
+LIFT_DONE

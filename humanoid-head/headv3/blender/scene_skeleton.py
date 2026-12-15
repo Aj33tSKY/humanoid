@@ -3,7 +3,15 @@ import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy, math
 from mathutils import Matrix, Vector
 from common import *
-reset(); objs = import_skeleton(); fr = anim(); keyframe_all(objs, fr)
+def preview_skeleton():
+    """the current rig.py (fast preview meshes, same as skel_check) instead of the last Fusion STL export"""
+    import rig_mesh
+    c = coll('Skeleton'); m = mat('skeleton', (0.05, 0.05, 0.055), 0.5); objs = rig_mesh.build()
+    for o in objs.values():
+        for cc in o.users_collection: cc.objects.unlink(o)
+        c.objects.link(o); o.data.materials.append(m)
+    return objs
+reset(); objs = import_skeleton() if os.environ.get('STL') else preview_skeleton(); fr = anim_dense(); keyframe_all(objs, fr)
 # node markers: small orange hexes parented to their part (move with it)
 c = coll('Nodes'); mk = mat('node', (1.0, 0.45, 0.05), 0.4)
 for i, n in enumerate(nodes()):

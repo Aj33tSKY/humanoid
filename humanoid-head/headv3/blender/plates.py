@@ -17,36 +17,38 @@ SEAM = 3.0                    # default seam width (each side insets SEAM/2): da
 # ---- layout (left side, az > 0; *_L mirrored to *_R).  part = skeleton part the plate rides on
 S = 's'   # marks a sharp (pointed) outline vertex
 SAME = 1.2  # seam between plates split on the same part (no relative motion)
-L = dict(   # v3z round 6 - REFERENCE LANGUAGE: crisp shards along muscle flow, big plates, uniform seams.  lift = plate front above guide.
- #  forehead shards point down; eyebrow = heavy crescent on its skeleton; cheekbone shard with a long diagonal lower edge;
- #  nasolabial blade (smile-up) + lower-cheek shard (side-cheek) parallel to it; mouth-corner block (gum-upper); big chin block.
- BrowC=dict(part='BrowCSlider', lift=0.5, pts=[(-17, 100), (17, 100), (19, 74), (9, 54), (0, 42, S), (-9, 54), (-19, 74)]),
+L = dict(   # v4 round 8 - reference (Screenshot 2026-12-14 14.55.59): heavy brow-ridge crescents down to the eye, under-eye crescents tight
+ #  under it, wide cheek corners round the outer eye corner, compact angular nose, nasolabial blade + outer smile plate, flat faceted lips.
+ BrowC=dict(part='BrowCSlider', lift=0.5, pts=[(-17, 100), (17, 100), (21, 74), (12, 56), (0, 40, S), (-12, 56), (-21, 74)]),
  Brow_L=dict(part='BrowSlider_L', lift=dict(base=0.3, az=[(62, 5.5), (46, 0.0)], bump=[(21, 80, 5, 40, -5.2)]),
-     pts=[(21, 100), (52, 98), (76, 90), (83, 70), (80, 48, S), (70, 55), (58, 60), (42, 62), (24, 66, S)]),
- Eyebrow_L=dict(part='Eyebrow_L', lift=dict(base=3.6, az=[(40, 3.8), (30, 0.0)]),
-     pts=[(3, 48), (14, 53), (26, 56), (38, 54), (48, 47), (54, 38), (57, 30, S), (50, 25), (44, 24), (36, 27), (28, 33), (18, 34), (8, 32), (3, 33)]),
- NoseBridge=dict(part='NoseBridge', lift=dict(base=1.0, z=[(24, -2.6), (12, 0.0)]),
-     pts=[(-7, 23), (7, 23), (10, 4), (11, -18), (12.5, -36), (-12.5, -36), (-11, -18), (-10, 4)]),
- NoseTip=dict(part='NoseTip', lift=1.5, pts=[(-11, -40), (11, -40), (15, -50), (14, -60), (8, -66), (-8, -66), (-14, -60), (-15, -50)]),
- Cheek_L=dict(part='Cheek_L', deg=6, lift=dict(base=1.0, z=[(-25, 0.0), (-36, 3.6)]),
-     pts=[(17, 14), (19.5, 4), (20, -8), (24, -17), (30, -22), (36, -25), (46, -25), (56, -20), (64, -12), (70, -7, S), (80, -10), (89, -22), (89, -50, S),
-          (60, -53), (38, -47), (27, -37), (21, -26), (17, -16)]),
- SmileLow_L=dict(part='SmileLow_L', lift=1.9, pts=[(18, -50, S), (25, -53), (31, -70), (30, -87, S), (19, -79), (15, -63)]),
- SmileUp_L=dict(part='SmileUp_L', lift=0.7, pts=[(22, -41, S), (34, -43), (45, -51), (48, -64), (46, -80), (40, -92, S), (32, -80), (28, -62), (23, -48)]),
+     pts=[(21, 100), (52, 98), (76, 90), (86, 66), (88, 30), (81, 15, S), (75, 27), (68, 41), (58, 53), (44, 59), (26, 61, S)]),
+ Eyebrow_L=dict(part='Eyebrow_L', lift=dict(base=1.0, az=[(60, 1.5), (40, 0.0)]),          # brow ridge: covers the upper lid line
+     pts=[(4, 45), (16, 51), (30, 54), (44, 52), (56, 46), (66, 35), (73, 20, S), (64, 23), (54, 27), (42, 28.5), (30, 27), (18, 25), (8, 24), (4, 30)]),
+ NoseBridge=dict(part='NoseBridge', lift=dict(base=1.0, z=[(4, 2.9), (-10, 0.0)]), deg=2,
+     pts=[(-5, 22), (5, 22), (7, 4), (8.5, -16), (10, -33), (-10, -33), (-8.5, -16), (-7, 4)]),
+ NoseTip=dict(part='NoseTip', lift=1.2, deg=2, pts=[(-9, -37), (9, -37), (12, -47), (11, -56), (6, -62), (-6, -62), (-11, -56), (-12, -47)]),
+ UnderEye_L=dict(part='Cheek_L', lift=dict(base=0.5, az=[(30, 3.6), (38, 0.0)]),           # under-eye crescent, tight under the lower lid
+     pts=[(25, -3, S), (31, -13), (38, -19), (47, -21.5), (57, -18.5), (65, -10), (72, 2, S), (65, -16), (56, -21.5), (47, -28), (39, -33), (32, -29), (27, -17)]),
+ Cheek_L=dict(part='Cheek_L', deg=6, lift=dict(base=1.0, z=[(-30, 0.0), (-40, 3.8)], az=[(18, -1.4), (25, 0.0)]),
+     pts=[(16, 9), (19, -3), (23, -16), (29, -32), (39, -37.5), (47, -32.5), (55, -26), (64, -20), (71, -8), (76, 6, S), (84, 2), (90, -12), (90, -50, S),
+          (60, -53), (38, -47), (27, -38), (20, -27), (16, -14)]),
+ SmileLow_L=dict(part='SmileLow_L', lift=1.9, pts=[(21, -44, S), (28, -46), (33, -60), (36, -76), (36, -89, S), (28, -78), (22, -61)]),   # nasolabial blade
+ SmileUp_L=dict(part='SmileUp_L', lift=dict(base=-0.4, az=[(49, -2.6), (42, 0.0)]),     # outer smile plate beside the fold
+     pts=[(29, -41, S), (37, -42.5), (46, -49), (50, -62), (48, -80), (41, -93, S), (38, -80), (36, -62), (31, -48)]),
  GumUpper_L=dict(part='GumUpper_L', lift=-2.4, pts=[(34, -98), (50, -93), (60, -100), (58, -114), (46, -120, S), (34, -110)]),
- SideCheek_L=dict(part='SmileArm_L', lift=dict(base=-1.0, z=[(-100, 0.0), (-112, -2.5)], bump=[(50, -66, 9, 28, 5.8)]),
+ SideCheek_L=dict(part='SmileArm_L', lift=dict(base=-1.0, z=[(-100, 0.0), (-112, -2.5)], bump=[(50, -66, 9, 28, 7.0)]),
      pts=[(57, -57), (88, -50), (93, -72), (90, -100), (78, -118, S), (60, -102), (52, -78)]),
- LipUpC=dict(part='LipUpLever', seam_same=True, lift=dict(z=[(-74, -1.6), (-89, 3.0)], bulge=(-83, 7, 1.2)),
+ LipUpC=dict(part='LipUpLever', seam_same=True, deg=1, lift=dict(base=0.2, z=[(-74, -0.4), (-89, 0.6)]),   # flat facets like the reference
      pts=[(-6, -73), (6, -73), (6, -89.5), (-6, -89.5)]),
- LipUp_L=dict(part='LipUpLever', seam_same=True, lift=dict(z=[(-74, -1.6), (-89, 3.0)], bulge=(-83, 7, 1.2)),
+ LipUp_L=dict(part='LipUpLever', seam_same=True, deg=1, lift=dict(base=0.0, z=[(-74, -0.4), (-89, 0.6)]),
      pts=[(6, -73), (15, -72), (22, -80), (26, -89, S), (6, -89.5)]),
- LipLowC=dict(part='LipCLever', seam_same=True, lift=dict(z=[(-94, 4.0), (-115, 1.7)], bulge=(-102, 9, 2.4)),
+ LipLowC=dict(part='LipCLever', seam_same=True, deg=2, lift=dict(base=0.2, z=[(-94, -2.0), (-104, 0.4)]),
      pts=[(-6, -93.5), (6, -93.5), (6, -114), (-6, -114)]),
- LipLow_L=dict(part='LipCLever', seam_same=True, lift=dict(z=[(-94, 4.0), (-115, 1.7)], bulge=(-102, 9, 2.4)),
-     pts=[(6, -93.5), (22, -95, S), (17, -108), (6, -114)]),
- Chin=dict(part='Jaw', lift=dict(base=2.0, z=[(-118, -5.2), (-142, 0.0)], bulge=(-145, 26, 2.5)),
+ LipLow_L=dict(part='LipCLever', seam_same=True, deg=2, lift=dict(base=0.5, z=[(-94, -2.0), (-104, 0.4)]),
+     pts=[(6, -93.5), (24, -95, S), (19.5, -109), (6, -114)]),
+ Chin=dict(part='Jaw', lift=dict(base=2.0, z=[(-118, 0.6), (-142, 0.0)], bulge=(-145, 26, 2.5)),
      pts=[(-24, -117), (24, -117), (32, -134), (28, -158), (14, -170), (-14, -170), (-28, -158), (-32, -134)]),
- JawSide_L=dict(part='Jaw', lift=1.0, pts=[(34, -121), (66, -116), (88, -126), (90, -148), (68, -164, S), (36, -160)]),
+ JawSide_L=dict(part='Jaw', lift=1.0, pts=[(34, -121), (66, -116), (92, -120), (99, -146), (72, -164, S), (36, -160)]),
 )
 def with_bumps(spec, extra):
     if not extra: return spec
@@ -82,7 +84,8 @@ def catmull(P, n=6):
         A, B = p1 + a * t, p1 + b * t
         for k in range(n + 1):
             u = k / n; out.append(tuple((1 - u) ** 2 * A + 2 * u * (1 - u) * p1 + u * u * B))
-    return np.array(out)
+    out = np.array(out); keep = np.linalg.norm(out - np.roll(out, 1, 0), axis=1) > 1e-6   # drop repeated points (zero-length corners)
+    return out[keep]
 
 def uv(pts): return np.array([(math.radians(q[0]) * R0, q[1]) for q in pts])
 
@@ -136,6 +139,7 @@ def lift_field(spec, U):
     U = np.asarray(U, float); A, Z = np.degrees(np.abs(U[:, 0]) / R0), U[:, 1]          # |az| in degrees, z mm
     if np.isscalar(spec): return np.full(len(U), float(spec))
     if isinstance(spec, (list, tuple)): spec = dict(z=list(spec))
+    U = np.asarray(U, float)
     def grade(c, g):
         (c0, d0), (c1, d1) = g; k = np.clip((c - c1) / (c0 - c1), 0, 1); return d1 + (d0 - d1) * k
     L = np.full(len(U), float(spec.get('base', 0.0)))
@@ -145,6 +149,11 @@ def lift_field(spec, U):
         r2 = ((A - az0) / ra) ** 2 + ((Z - z0) / rz) ** 2; L += amp * np.clip(1 - r2, 0, 1) ** 2
     for a0, b0, c0, azc, zc in spec.get('plane', []):                # smooth whole-plate rise + tilt (layer_loop)
         L += a0 + b0 * (A - azc) + c0 * (Z - zc)
+    for a0, z0, a1, z1, band, drop in spec.get('dips', []):            # mosaic overlap: stepped down where the top plate slides over
+        P0 = np.array([math.radians(a0) * R0, z0]); P1 = np.array([math.radians(a1) * R0, z1]); T = P1 - P0; l2 = max(T @ T, 1e-9)
+        tt = np.clip(((U - P0) @ T) / l2, 0, 1); dist = np.linalg.norm(U - (P0 + tt[:, None] * T), axis=1)
+        from mosaic import FADE
+        L -= drop * np.clip(1 - (dist - band) / FADE, 0, 1)
     if 'bulge' in spec:
         zc, h, amp = spec['bulge']; L += amp * np.clip(1 - ((Z - zc) / h) ** 2, 0, 1)
     return L
@@ -210,8 +219,32 @@ def boss_parts(node, post_len):
     b = bpy.context.object; b.matrix_world = R @ b.matrix_world; objs.append(b)
     return objs, R
 
+def mosaic_layout(bvh):
+    """round 9: plates from blender/mosaic.py, seams sized from the bone motion over every key pose"""
+    import mosaic
+    def surf(az, z):
+        O, D = rays([(math.radians(az) * R0, z)]); h = bvh.ray_cast(O[0] + D[0] * 200, -D[0], 260)
+        if h[0] is None: return np.array([math.sin(math.radians(az)) * 70, CY + math.cos(math.radians(az)) * 70, z]), np.array([0, 1.0, 0])
+        return np.array(h[0][:]), np.array(h[1][:])
+    def rscale(az, z):
+        p, _ = surf(az, z); return math.hypot(p[0], p[1] - CY) * math.pi / 180.0
+    PL = mosaic.plates(); W = mosaic.seams(PL, surf, anim())
+    print('SEAMS (edge: width mm, closing mm, pose)')
+    for k_, v_ in sorted(W.items(), key=lambda kv: -kv[1][1]):
+        w, c, fn = v_[:3]
+        if c > 0.5 and not any(x.endswith('~') for x in k_):
+            print('  %-12s seam %4.1f closing %5.1f %-10s %s' % ('-'.join(sorted(k_)), w, c, fn, ('OVERLAP top ' + v_[3]) if len(v_) > 3 else ''))
+    json.dump({'-'.join(sorted(k_)): v for k_, v in W.items()}, open(os.path.join(OUT, 'mosaic_seams.json'), 'w'), indent=0)
+    out = {}
+    for k_, d in PL.items():
+        d = dict(d, key=k_); lf = d.get('lift', 0.0); lf = dict(base=float(lf)) if np.isscalar(lf) else dict(lf)
+        dp = mosaic.dips(k_, d, W)
+        if dp: lf['dips'] = dp; print('  TOP', k_, [(round(x[4], 1)) for x in dp])
+        out[k_] = dict(part=d['part'], lift=lf, deg=d.get('deg', 3), pts=mosaic.outline(d, W, rscale), mosaic=True, pulls=[])
+    return out
+
 def build(name, d, bvh, nodes_by_part, mat_):
-    seam = SAME if d.get('seam_same') else SEAM
+    seam = 0.0 if d.get('mosaic') else SAME if d.get('seam_same') else SEAM
     o = plate_mesh(name, d['pts'], bvh, seam=seam, grid=2.6 if PREVIEW else 1.6, lift=d.get('lift', 0.0), smooth=d.get('smooth', 0), deg=d.get('deg', 3), pulls=d.get('pulls', ()))
     sbvh = BVHTree.FromObject(o, bpy.context.evaluated_depsgraph_get())     # the smoothed sheet (outer face) for post lengths
     OUTLINE = pulled(resample(inset(catmull(d['pts']), seam / 2), 1.2), d.get('pulls', ()))
@@ -259,14 +292,15 @@ if __name__ == '__main__':
     pal = [(0.86, 0.86, 0.84)]; mats = mat('plate', pal[0], 0.75)
     os.makedirs(os.path.join(OUT, 'plates'), exist_ok=True); built = {}
     c = coll('Plates')
-    for k, d in layout().items():
+    LAY = mosaic_layout(bvh) if os.environ.get('MOSAIC', '1') != '0' else layout()
+    for k, d in LAY.items():
         if only and k not in only: continue
         print('PLATE>', k); o = build('FP_' + k, d, bvh, NB, mats); built[k] = o            # FP_ prefix: never collides with skeleton names
         for cc in o.users_collection: cc.objects.unlink(o)
         c.objects.link(o); print('PLATE', k, 'on', d['part'], 'nodes', o['nodes'], 'verts', len(o.data.vertices))
         if d['part'] in sk: o.parent = sk[d['part']]; o.matrix_parent_inverse = Matrix.Identity(4)
-    json.dump({k: [[float(math.degrees(abs(c[0]) / R0)), float(c[1])] for c in pulled(resample(inset(catmull(d['pts']), (SAME if d.get('seam_same') else SEAM) / 2), 1.2), d['pulls'])]
-               for k, d in layout().items() if not k.endswith('_R')}, open(os.path.join(OUT, 'plate_outlines.json'), 'w'))
+    json.dump({k: [[float(math.degrees(abs(c[0]) / R0)), float(c[1])] for c in pulled(resample(inset(catmull(d['pts']), (0.0 if d.get('mosaic') else SAME if d.get('seam_same') else SEAM) / 2), 1.2), d['pulls'])]
+               for k, d in LAY.items() if not k.endswith('_R')}, open(os.path.join(OUT, 'plate_outlines.json'), 'w'))
     keyframe_all(sk, fr)
     render_setup(); sh = bpy.context.scene.display.shading; sh.light = 'MATCAP'
     marks = {m.name: m.frame for m in bpy.context.scene.timeline_markers}

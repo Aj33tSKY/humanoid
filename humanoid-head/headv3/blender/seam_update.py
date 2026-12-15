@@ -5,7 +5,7 @@ H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = os.path.j
 PP, SK, MARGIN, CY, MM = 0.8, 1.0, 0.4, -40.0, math.pi / 180 * 80.0      # MM: mm per az degree on the layout plane
 EDGE, R_PULL, PULL_MAX, LIFT_MAX = 7.0, 15.0, 3.5, 1.5
 RANK = dict(GumUpper=1, Chin=2, SmileUp=3, Brow=4, SideCheek=4, LipLowC=4, LipLow=4, JawSide=5, LipUpC=5, LipUp=5, BrowC=5,
-            SmileLow=6, Cheek=7, NoseBridge=8, NoseTip=9, Eyebrow=9)
+            SmileLow=6, UnderEye=6, Cheek=7, NoseBridge=8, NoseTip=9, Eyebrow=9)
 J = lambda f: json.load(open(os.path.join(OUT, f)))
 res, info, OL = J('plate_clearance.json'), J('plate_parts.json'), J('plate_outlines.json')
 frames = {f['name']: f for f in json.load(open(os.path.join(H, 'out', 'blender_anim.json')))['frames']}

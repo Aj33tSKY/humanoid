@@ -8,25 +8,102 @@
   "pocket_d": 1.0,
   "hole_d": 3.3333333333333335,
   "boss_af": 6.2,
-  "boss_h": 0.8
+  "boss_h": 0.8,
+  "spot": 4.0
  },
  "nodes": [
+  {
+   "part": "Forehead",
+   "static": true,
+   "front_centre": [
+    79.38,
+    -14.02,
+    39.27
+   ],
+   "normal": [
+    0.9626,
+    0.2602,
+    0.076
+   ],
+   "hex_vertex_dir": [
+    -0.2609,
+    0.9654,
+    0.0
+   ]
+  },
+  {
+   "part": "Forehead",
+   "static": true,
+   "front_centre": [
+    -79.38,
+    -14.02,
+    39.27
+   ],
+   "normal": [
+    -0.9626,
+    0.2602,
+    0.076
+   ],
+   "hex_vertex_dir": [
+    -0.2609,
+    -0.9654,
+    0.0
+   ]
+  },
+  {
+   "part": "Forehead",
+   "static": true,
+   "front_centre": [
+    79.67,
+    -20.05,
+    56.34
+   ],
+   "normal": [
+    0.9626,
+    0.2602,
+    0.076
+   ],
+   "hex_vertex_dir": [
+    -0.2609,
+    0.9654,
+    0.0
+   ]
+  },
+  {
+   "part": "Forehead",
+   "static": true,
+   "front_centre": [
+    -79.67,
+    -20.05,
+    56.34
+   ],
+   "normal": [
+    -0.9626,
+    0.2602,
+    0.076
+   ],
+   "hex_vertex_dir": [
+    -0.2609,
+    -0.9654,
+    0.0
+   ]
+  },
   {
    "part": "Cheek_L",
    "static": true,
    "front_centre": [
-    69.917,
-    9.332,
-    -35.109
+    43.45,
+    10.52,
+    -31.75
    ],
    "normal": [
-    0.4528,
-    0.8554,
-    -0.2516
+    0.3392,
+    0.928,
+    -0.1543
    ],
    "hex_vertex_dir": [
-    -0.8838,
-    0.4679,
+    -0.9392,
+    0.3433,
     0.0
    ]
   },
@@ -34,18 +111,436 @@
    "part": "Cheek_R",
    "static": true,
    "front_centre": [
-    -69.917,
-    9.332,
-    -35.109
+    -43.45,
+    10.52,
+    -31.75
    ],
    "normal": [
-    -0.4528,
-    0.8554,
-    -0.2516
+    -0.3392,
+    0.928,
+    -0.1543
    ],
    "hex_vertex_dir": [
-    0.8838,
-    0.4679,
+    0.9392,
+    0.3433,
+    0.0
+   ]
+  },
+  {
+   "part": "Cortex",
+   "static": true,
+   "front_centre": [
+    88.19,
+    -68.84,
+    -65.75
+   ],
+   "normal": [
+    0.958,
+    0.2147,
+    -0.1901
+   ],
+   "hex_vertex_dir": [
+    -0.2187,
+    0.9758,
+    0.0
+   ]
+  },
+  {
+   "part": "Cortex",
+   "static": true,
+   "front_centre": [
+    -88.19,
+    -68.84,
+    -65.75
+   ],
+   "normal": [
+    -0.958,
+    0.2147,
+    -0.1901
+   ],
+   "hex_vertex_dir": [
+    -0.2187,
+    -0.9758,
+    0.0
+   ]
+  },
+  {
+   "part": "Cortex",
+   "static": true,
+   "front_centre": [
+    82.86,
+    -54.75,
+    -77.65
+   ],
+   "normal": [
+    0.9593,
+    0.206,
+    -0.1933
+   ],
+   "hex_vertex_dir": [
+    -0.21,
+    0.9777,
+    0.0
+   ]
+  },
+  {
+   "part": "Cortex",
+   "static": true,
+   "front_centre": [
+    -82.86,
+    -54.75,
+    -77.65
+   ],
+   "normal": [
+    -0.9593,
+    0.206,
+    -0.1933
+   ],
+   "hex_vertex_dir": [
+    -0.21,
+    -0.9777,
+    0.0
+   ]
+  },
+  {
+   "part": "Cortex",
+   "static": true,
+   "front_centre": [
+    83.82,
+    -75.43,
+    -35.33
+   ],
+   "normal": [
+    0.9073,
+    0.4201,
+    -0.0163
+   ],
+   "hex_vertex_dir": [
+    -0.4202,
+    0.9074,
+    0.0
+   ]
+  },
+  {
+   "part": "Cortex",
+   "static": true,
+   "front_centre": [
+    -83.82,
+    -75.43,
+    -35.33
+   ],
+   "normal": [
+    -0.9073,
+    0.4201,
+    -0.0163
+   ],
+   "hex_vertex_dir": [
+    -0.4202,
+    -0.9074,
+    0.0
+   ]
+  },
+  {
+   "part": "Cortex",
+   "static": true,
+   "front_centre": [
+    50.9,
+    -138.23,
+    121.27
+   ],
+   "normal": [
+    0.4602,
+    -0.4348,
+    0.774
+   ],
+   "hex_vertex_dir": [
+    0.6868,
+    0.7269,
+    0.0
+   ]
+  },
+  {
+   "part": "Cortex",
+   "static": true,
+   "front_centre": [
+    -50.9,
+    -138.23,
+    121.27
+   ],
+   "normal": [
+    -0.4602,
+    -0.4348,
+    0.774
+   ],
+   "hex_vertex_dir": [
+    0.6868,
+    -0.7269,
+    0.0
+   ]
+  },
+  {
+   "part": "Cortex",
+   "static": true,
+   "front_centre": [
+    53.62,
+    -37.03,
+    119.28
+   ],
+   "normal": [
+    0.5253,
+    0.3605,
+    0.7708
+   ],
+   "hex_vertex_dir": [
+    -0.5658,
+    0.8245,
+    0.0
+   ]
+  },
+  {
+   "part": "Cortex",
+   "static": true,
+   "front_centre": [
+    -53.62,
+    -37.03,
+    119.28
+   ],
+   "normal": [
+    -0.5253,
+    0.3605,
+    0.7708
+   ],
+   "hex_vertex_dir": [
+    -0.5658,
+    -0.8245,
+    0.0
+   ]
+  },
+  {
+   "part": "Cortex",
+   "static": true,
+   "front_centre": [
+    74.63,
+    -51.64,
+    104.08
+   ],
+   "normal": [
+    0.8137,
+    0.1935,
+    0.5481
+   ],
+   "hex_vertex_dir": [
+    -0.2314,
+    0.9729,
+    0.0
+   ]
+  },
+  {
+   "part": "Cortex",
+   "static": true,
+   "front_centre": [
+    -74.63,
+    -51.64,
+    104.08
+   ],
+   "normal": [
+    -0.8137,
+    0.1935,
+    0.5481
+   ],
+   "hex_vertex_dir": [
+    -0.2314,
+    -0.9729,
+    0.0
+   ]
+  },
+  {
+   "part": "Cortex",
+   "static": true,
+   "front_centre": [
+    67.82,
+    -139.85,
+    106.65
+   ],
+   "normal": [
+    0.6744,
+    -0.3952,
+    0.6237
+   ],
+   "hex_vertex_dir": [
+    0.5056,
+    0.8628,
+    0.0
+   ]
+  },
+  {
+   "part": "Cortex",
+   "static": true,
+   "front_centre": [
+    -67.82,
+    -139.85,
+    106.65
+   ],
+   "normal": [
+    -0.6744,
+    -0.3952,
+    0.6237
+   ],
+   "hex_vertex_dir": [
+    0.5056,
+    -0.8628,
+    0.0
+   ]
+  },
+  {
+   "part": "Cortex",
+   "static": true,
+   "front_centre": [
+    91.13,
+    -45.85,
+    17.08
+   ],
+   "normal": [
+    0.855,
+    0.5109,
+    0.0894
+   ],
+   "hex_vertex_dir": [
+    -0.5129,
+    0.8584,
+    0.0
+   ]
+  },
+  {
+   "part": "Cortex",
+   "static": true,
+   "front_centre": [
+    -91.13,
+    -45.85,
+    17.08
+   ],
+   "normal": [
+    -0.855,
+    0.5109,
+    0.0894
+   ],
+   "hex_vertex_dir": [
+    -0.5129,
+    -0.8584,
+    0.0
+   ]
+  },
+  {
+   "part": "Cortex",
+   "static": true,
+   "front_centre": [
+    88.19,
+    -62.51,
+    73.14
+   ],
+   "normal": [
+    0.8827,
+    0.3706,
+    0.2889
+   ],
+   "hex_vertex_dir": [
+    -0.3871,
+    0.922,
+    0.0
+   ]
+  },
+  {
+   "part": "Cortex",
+   "static": true,
+   "front_centre": [
+    -88.19,
+    -62.51,
+    73.14
+   ],
+   "normal": [
+    -0.8827,
+    0.3706,
+    0.2889
+   ],
+   "hex_vertex_dir": [
+    -0.3871,
+    -0.922,
+    0.0
+   ]
+  },
+  {
+   "part": "Cortex",
+   "static": true,
+   "front_centre": [
+    91.22,
+    -54.05,
+    -6.76
+   ],
+   "normal": [
+    0.9045,
+    0.3202,
+    0.2818
+   ],
+   "hex_vertex_dir": [
+    -0.3337,
+    0.9427,
+    0.0
+   ]
+  },
+  {
+   "part": "Cortex",
+   "static": true,
+   "front_centre": [
+    -91.22,
+    -54.05,
+    -6.76
+   ],
+   "normal": [
+    -0.9045,
+    0.3202,
+    0.2818
+   ],
+   "hex_vertex_dir": [
+    -0.3337,
+    -0.9427,
+    0.0
+   ]
+  },
+  {
+   "part": "Cortex",
+   "static": true,
+   "front_centre": [
+    94.6,
+    -69.87,
+    -11.95
+   ],
+   "normal": [
+    0.9976,
+    0.0337,
+    -0.0611
+   ],
+   "hex_vertex_dir": [
+    -0.0338,
+    0.9994,
+    0.0
+   ]
+  },
+  {
+   "part": "Cortex",
+   "static": true,
+   "front_centre": [
+    -94.6,
+    -69.87,
+    -11.95
+   ],
+   "normal": [
+    -0.9976,
+    0.0337,
+    -0.0611
+   ],
+   "hex_vertex_dir": [
+    -0.0338,
+    -0.9994,
     0.0
    ]
   },
@@ -53,19 +548,19 @@
    "part": "LipUpLever",
    "static": false,
    "front_centre": [
-    -16.8,
-    38.4,
-    -81.6
+    -13.51,
+    37.42,
+    -85.88
    ],
    "normal": [
-    0.0,
-    1.0,
-    0.0
+    -0.5157,
+    0.7735,
+    0.3684
    ],
    "hex_vertex_dir": [
-    -0.866,
-    0.0,
-    0.5
+    -0.832,
+    -0.5547,
+    0.0
    ]
   },
   {
@@ -73,56 +568,56 @@
    "static": false,
    "front_centre": [
     0.0,
-    43.2,
-    -81.6
+    40.79,
+    -80.85
    ],
    "normal": [
     0.0,
-    1.0,
-    0.0
+    0.9636,
+    0.2675
    ],
    "hex_vertex_dir": [
-    -0.866,
+    -1.0,
     0.0,
-    0.5
+    0.0
    ]
   },
   {
    "part": "LipUpLever",
    "static": false,
    "front_centre": [
-    16.8,
-    38.4,
-    -81.6
+    13.51,
+    37.42,
+    -85.88
    ],
    "normal": [
-    0.0,
-    1.0,
-    0.0
+    0.5157,
+    0.7735,
+    0.3684
    ],
    "hex_vertex_dir": [
-    -0.866,
-    0.0,
-    0.5
+    -0.832,
+    0.5547,
+    0.0
    ]
   },
   {
    "part": "LipCLever",
    "static": false,
    "front_centre": [
-    -15.6,
-    37.2,
-    -100.8
+    -17.24,
+    31.46,
+    -105.42
    ],
    "normal": [
-    0.0,
-    1.0,
-    0.0
+    -0.6653,
+    0.7411,
+    -0.0907
    ],
    "hex_vertex_dir": [
-    -0.866,
-    0.0,
-    0.5
+    -0.7441,
+    -0.668,
+    0.0
    ]
   },
   {
@@ -130,37 +625,514 @@
    "static": false,
    "front_centre": [
     0.0,
-    42.0,
-    -103.8
+    36.14,
+    -101.28
    ],
    "normal": [
     0.0,
-    1.0,
-    0.0
+    0.992,
+    -0.1263
    ],
    "hex_vertex_dir": [
-    -0.866,
+    -1.0,
     0.0,
-    0.5
+    0.0
    ]
   },
   {
    "part": "LipCLever",
    "static": false,
    "front_centre": [
-    15.6,
-    37.2,
-    -100.8
+    17.24,
+    31.46,
+    -105.42
+   ],
+   "normal": [
+    0.6653,
+    0.7411,
+    -0.0907
+   ],
+   "hex_vertex_dir": [
+    -0.7441,
+    0.668,
+    0.0
+   ]
+  },
+  {
+   "part": "Jaw",
+   "static": false,
+   "front_centre": [
+    55.68,
+    -51.54,
+    -120.12
+   ],
+   "normal": [
+    0.915,
+    0.4019,
+    -0.0348
+   ],
+   "hex_vertex_dir": [
+    -0.4022,
+    0.9156,
+    0.0
+   ]
+  },
+  {
+   "part": "Jaw",
+   "static": false,
+   "front_centre": [
+    -55.68,
+    -51.54,
+    -120.12
+   ],
+   "normal": [
+    -0.915,
+    0.4019,
+    -0.0348
+   ],
+   "hex_vertex_dir": [
+    -0.4022,
+    -0.9156,
+    0.0
+   ]
+  },
+  {
+   "part": "Jaw",
+   "static": false,
+   "front_centre": [
+    9.01,
+    43.85,
+    -140.52
+   ],
+   "normal": [
+    0.1077,
+    0.9879,
+    0.1116
+   ],
+   "hex_vertex_dir": [
+    -0.9941,
+    0.1084,
+    0.0
+   ]
+  },
+  {
+   "part": "Jaw",
+   "static": false,
+   "front_centre": [
+    -9.01,
+    43.85,
+    -140.52
+   ],
+   "normal": [
+    -0.1077,
+    0.9879,
+    0.1116
+   ],
+   "hex_vertex_dir": [
+    -0.9941,
+    -0.1084,
+    0.0
+   ]
+  },
+  {
+   "part": "SmileUp_L",
+   "static": false,
+   "front_centre": [
+    50.42,
+    11.0,
+    -62.47
+   ],
+   "normal": [
+    0.617,
+    0.7755,
+    -0.1338
+   ],
+   "hex_vertex_dir": [
+    -0.7825,
+    0.6226,
+    0.0
+   ]
+  },
+  {
+   "part": "SmileUp_R",
+   "static": false,
+   "front_centre": [
+    -50.42,
+    11.0,
+    -62.47
+   ],
+   "normal": [
+    -0.617,
+    0.7755,
+    -0.1338
+   ],
+   "hex_vertex_dir": [
+    0.7825,
+    0.6226,
+    0.0
+   ]
+  },
+  {
+   "part": "SmileLow_L",
+   "static": false,
+   "front_centre": [
+    40.53,
+    23.84,
+    -82.05
+   ],
+   "normal": [
+    0.6744,
+    0.725,
+    0.14
+   ],
+   "hex_vertex_dir": [
+    -0.7322,
+    0.6811,
+    0.0
+   ]
+  },
+  {
+   "part": "SmileLow_R",
+   "static": false,
+   "front_centre": [
+    -40.53,
+    23.84,
+    -82.05
+   ],
+   "normal": [
+    -0.6744,
+    0.725,
+    0.14
+   ],
+   "hex_vertex_dir": [
+    0.7322,
+    0.6811,
+    0.0
+   ]
+  },
+  {
+   "part": "GumUpper_L",
+   "static": false,
+   "front_centre": [
+    44.95,
+    10.89,
+    -129.27
+   ],
+   "normal": [
+    0.9117,
+    0.1615,
+    -0.3778
+   ],
+   "hex_vertex_dir": [
+    -0.1744,
+    0.9847,
+    0.0
+   ]
+  },
+  {
+   "part": "GumUpper_R",
+   "static": false,
+   "front_centre": [
+    -44.95,
+    10.89,
+    -129.27
+   ],
+   "normal": [
+    -0.9117,
+    0.1615,
+    -0.3778
+   ],
+   "hex_vertex_dir": [
+    0.1744,
+    0.9847,
+    0.0
+   ]
+  },
+  {
+   "part": "BrowSlider_L",
+   "static": false,
+   "front_centre": [
+    65.59,
+    10.82,
+    75.99
+   ],
+   "normal": [
+    0.709,
+    0.6481,
+    0.278
+   ],
+   "hex_vertex_dir": [
+    -0.6747,
+    0.738,
+    0.0
+   ]
+  },
+  {
+   "part": "BrowSlider_R",
+   "static": false,
+   "front_centre": [
+    -65.59,
+    10.82,
+    75.99
+   ],
+   "normal": [
+    -0.709,
+    0.6481,
+    0.278
+   ],
+   "hex_vertex_dir": [
+    0.6747,
+    0.738,
+    0.0
+   ]
+  },
+  {
+   "part": "BrowCSlider",
+   "static": false,
+   "front_centre": [
+    0.0,
+    12.429,
+    75.05
    ],
    "normal": [
     0.0,
-    1.0,
+    0.9272,
+    0.3746
+   ],
+   "hex_vertex_dir": [
+    -1.0,
+    -0.0,
     0.0
+   ]
+  },
+  {
+   "part": "Eyebrow_L",
+   "static": false,
+   "front_centre": [
+    47.8,
+    28.17,
+    26.25
+   ],
+   "normal": [
+    0.3282,
+    0.9211,
+    0.2094
+   ],
+   "hex_vertex_dir": [
+    -0.942,
+    0.3356,
+    0.0
+   ]
+  },
+  {
+   "part": "Eyebrow_R",
+   "static": false,
+   "front_centre": [
+    -47.8,
+    28.17,
+    26.25
+   ],
+   "normal": [
+    -0.3282,
+    0.9211,
+    0.2094
+   ],
+   "hex_vertex_dir": [
+    0.942,
+    0.3356,
+    0.0
+   ]
+  },
+  {
+   "part": "NoseTip",
+   "static": false,
+   "front_centre": [
+    0.0,
+    67.88,
+    -57.32
+   ],
+   "normal": [
+    0.0,
+    0.9914,
+    -0.131
+   ],
+   "hex_vertex_dir": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "part": "NoseBridge",
+   "static": false,
+   "front_centre": [
+    0.0,
+    45.26,
+    -18.88
+   ],
+   "normal": [
+    0.0,
+    0.8263,
+    0.5632
+   ],
+   "hex_vertex_dir": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "nodes_raw": [
+  {
+   "part": "Cheek_L",
+   "static": true,
+   "front_centre": [
+    41.697,
+    9.998,
+    -25.982
+   ],
+   "normal": [
+    0.1494,
+    0.9863,
+    0.0697
+   ],
+   "hex_vertex_dir": [
+    -0.9887,
+    0.1498,
+    0.0
+   ]
+  },
+  {
+   "part": "Cheek_R",
+   "static": true,
+   "front_centre": [
+    -41.697,
+    9.998,
+    -25.982
+   ],
+   "normal": [
+    -0.1494,
+    0.9863,
+    0.0697
+   ],
+   "hex_vertex_dir": [
+    0.9887,
+    0.1498,
+    0.0
+   ]
+  },
+  {
+   "part": "LipUpLever",
+   "static": false,
+   "front_centre": [
+    -19.782,
+    31.89,
+    -79.811
+   ],
+   "normal": [
+    -0.4969,
+    0.815,
+    0.2982
+   ],
+   "hex_vertex_dir": [
+    -0.6618,
+    -0.5781,
+    0.4773
+   ]
+  },
+  {
+   "part": "LipUpLever",
+   "static": false,
+   "front_centre": [
+    0.0,
+    36.918,
+    -78.469
+   ],
+   "normal": [
+    0.0,
+    0.853,
+    0.5219
    ],
    "hex_vertex_dir": [
     -0.866,
+    -0.2609,
+    0.4265
+   ]
+  },
+  {
+   "part": "LipUpLever",
+   "static": false,
+   "front_centre": [
+    19.782,
+    31.89,
+    -79.811
+   ],
+   "normal": [
+    0.4969,
+    0.815,
+    0.2982
+   ],
+   "hex_vertex_dir": [
+    -0.817,
+    0.3236,
+    0.4773
+   ]
+  },
+  {
+   "part": "LipCLever",
+   "static": false,
+   "front_centre": [
+    -18.537,
+    29.154,
+    -99.901
+   ],
+   "normal": [
+    -0.4895,
+    0.8591,
+    0.1498
+   ],
+   "hex_vertex_dir": [
+    -0.7154,
+    -0.4938,
+    0.4944
+   ]
+  },
+  {
+   "part": "LipCLever",
+   "static": false,
+   "front_centre": [
     0.0,
-    0.5
+    34.595,
+    -102.247
+   ],
+   "normal": [
+    0.0,
+    0.9659,
+    0.2589
+   ],
+   "hex_vertex_dir": [
+    -0.866,
+    -0.1295,
+    0.483
+   ]
+  },
+  {
+   "part": "LipCLever",
+   "static": false,
+   "front_centre": [
+    18.537,
+    29.154,
+    -99.901
+   ],
+   "normal": [
+    0.4895,
+    0.8591,
+    0.1498
+   ],
+   "hex_vertex_dir": [
+    -0.7895,
+    0.3636,
+    0.4944
    ]
   },
   {
@@ -168,8 +1140,8 @@
    "static": false,
    "front_centre": [
     54.6,
-    -14.4,
-    -138.0
+    -40.8,
+    -132.0
    ],
    "normal": [
     1.0,
@@ -187,8 +1159,8 @@
    "static": false,
    "front_centre": [
     -54.6,
-    -14.4,
-    -138.0
+    -40.8,
+    -132.0
    ],
    "normal": [
     -1.0,
@@ -205,8 +1177,27 @@
    "part": "Jaw",
    "static": false,
    "front_centre": [
+    15.6,
+    32.4,
+    -140.165
+   ],
+   "normal": [
     0.0,
-    43.2,
+    1.0,
+    0.0
+   ],
+   "hex_vertex_dir": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "part": "Jaw",
+   "static": false,
+   "front_centre": [
+    -15.6,
+    32.4,
     -140.165
    ],
    "normal": [
@@ -224,9 +1215,9 @@
    "part": "SmileUp_L",
    "static": false,
    "front_centre": [
-    37.015,
-    17.431,
-    -46.895
+    36.083,
+    10.769,
+    -48.224
    ],
    "normal": [
     0.5,
@@ -243,9 +1234,9 @@
    "part": "SmileUp_R",
    "static": false,
    "front_centre": [
-    -37.015,
-    17.431,
-    -46.895
+    -36.083,
+    10.769,
+    -48.224
    ],
    "normal": [
     -0.5,
@@ -262,9 +1253,9 @@
    "part": "SmileLow_L",
    "static": false,
    "front_centre": [
-    28.641,
-    22.265,
-    -60.869
+    28.397,
+    15.207,
+    -61.082
    ],
    "normal": [
     0.5,
@@ -281,9 +1272,9 @@
    "part": "SmileLow_R",
    "static": false,
    "front_centre": [
-    -28.641,
-    22.265,
-    -60.869
+    -28.397,
+    15.207,
+    -61.082
    ],
    "normal": [
     -0.5,
@@ -297,50 +1288,12 @@
    ]
   },
   {
-   "part": "Gum_L",
-   "static": false,
-   "front_centre": [
-    25.63,
-    3.63,
-    -115.963
-   ],
-   "normal": [
-    -1.0,
-    0.0,
-    0.0
-   ],
-   "hex_vertex_dir": [
-    0.0,
-    -1.0,
-    0.0
-   ]
-  },
-  {
-   "part": "Gum_R",
-   "static": false,
-   "front_centre": [
-    -25.63,
-    3.63,
-    -115.963
-   ],
-   "normal": [
-    1.0,
-    0.0,
-    0.0
-   ],
-   "hex_vertex_dir": [
-    -0.0,
-    -1.0,
-    0.0
-   ]
-  },
-  {
    "part": "GumUpper_L",
    "static": false,
    "front_centre": [
-    51.252,
-    12.373,
-    -100.806
+    42.914,
+    -5.92,
+    -104.328
    ],
    "normal": [
     0.8,
@@ -357,9 +1310,9 @@
    "part": "GumUpper_R",
    "static": false,
    "front_centre": [
-    -51.252,
-    12.373,
-    -100.806
+    -42.914,
+    -5.92,
+    -104.328
    ],
    "normal": [
     -0.8,
@@ -376,18 +1329,18 @@
    "part": "BrowSlider_L",
    "static": false,
    "front_centre": [
-    47.618,
-    19.563,
-    71.141
+    49.884,
+    6.01,
+    68.574
    ],
    "normal": [
-    0.2079,
-    0.9069,
-    0.3664
+    0.3746,
+    0.8597,
+    0.3473
    ],
    "hex_vertex_dir": [
-    -0.9747,
-    0.2235,
+    -0.9167,
+    0.3995,
     0.0
    ]
   },
@@ -395,18 +1348,18 @@
    "part": "BrowSlider_R",
    "static": false,
    "front_centre": [
-    -47.618,
-    19.563,
-    71.141
+    -49.884,
+    6.01,
+    68.574
    ],
    "normal": [
-    -0.2079,
-    0.9069,
-    0.3664
+    -0.3746,
+    0.8597,
+    0.3473
    ],
    "hex_vertex_dir": [
-    0.9747,
-    0.2235,
+    0.9167,
+    0.3995,
     0.0
    ]
   },
@@ -415,27 +1368,8 @@
    "static": false,
    "front_centre": [
     0.0,
-    23.968,
-    76.803
-   ],
-   "normal": [
-    0.0,
-    0.9272,
-    0.3746
-   ],
-   "hex_vertex_dir": [
-    -1.0,
-    -0.0,
-    0.0
-   ]
-  },
-  {
-   "part": "BrowCSlider",
-   "static": false,
-   "front_centre": [
-    0.0,
-    29.362,
-    63.451
+    12.429,
+    75.05
    ],
    "normal": [
     0.0,
@@ -453,8 +1387,8 @@
    "static": false,
    "front_centre": [
     38.4,
-    41.43,
-    45.031
+    20.277,
+    39.393
    ],
    "normal": [
     0.0,
@@ -472,8 +1406,8 @@
    "static": false,
    "front_centre": [
     -38.4,
-    41.43,
-    45.031
+    20.277,
+    39.393
    ],
    "normal": [
     0.0,
@@ -487,50 +1421,12 @@
    ]
   },
   {
-   "part": "SmileArm_L",
-   "static": false,
-   "front_centre": [
-    74.72,
-    -11.891,
-    -78.248
-   ],
-   "normal": [
-    1.0,
-    0.0,
-    0.0
-   ],
-   "hex_vertex_dir": [
-    0.0,
-    1.0,
-    0.0
-   ]
-  },
-  {
-   "part": "SmileArm_R",
-   "static": false,
-   "front_centre": [
-    -74.72,
-    -11.891,
-    -78.248
-   ],
-   "normal": [
-    -1.0,
-    0.0,
-    0.0
-   ],
-   "hex_vertex_dir": [
-    -0.0,
-    1.0,
-    0.0
-   ]
-  },
-  {
    "part": "NoseTip",
    "static": false,
    "front_centre": [
     0.0,
-    58.812,
-    -56.412
+    47.691,
+    -54.291
    ],
    "normal": [
     0.0,
@@ -548,13 +1444,13 @@
    "static": false,
    "front_centre": [
     0.0,
-    49.496,
-    -12.37
+    38.994,
+    -22.579
    ],
    "normal": [
     0.0,
-    0.9143,
-    0.4049
+    0.879,
+    0.4768
    ],
    "hex_vertex_dir": [
     -1.0,

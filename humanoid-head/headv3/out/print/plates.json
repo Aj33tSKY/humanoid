@@ -1,0 +1,524 @@
+[
+ {
+  "plate": "BrowC",
+  "size": [
+   87.3,
+   67.3,
+   17.0
+  ],
+  "volume_cm3": 11.37,
+  "skin_p5": 4.0,
+  "mesh": "remeshed",
+  "tris": 207318,
+  "skin_median": 4.0,
+  "flags": []
+ },
+ {
+  "plate": "Brow_L",
+  "size": [
+   84.2,
+   61.0,
+   18.1
+  ],
+  "volume_cm3": 12.07,
+  "skin_p5": 4.0,
+  "mesh": "remeshed",
+  "tris": 361882,
+  "skin_median": 4.0,
+  "flags": []
+ },
+ {
+  "plate": "Brow_R",
+  "size": [
+   83.2,
+   61.1,
+   18.1
+  ],
+  "volume_cm3": 12.07,
+  "skin_p5": 4.0,
+  "mesh": "remeshed",
+  "tris": 123988,
+  "skin_median": 4.0,
+  "flags": []
+ },
+ {
+  "plate": "Chin",
+  "size": [
+   74.3,
+   52.0,
+   20.4
+  ],
+  "volume_cm3": 11.92,
+  "skin_p5": 4.0,
+  "mesh": "remeshed",
+  "tris": 114638,
+  "skin_median": 4.0,
+  "flags": []
+ },
+ {
+  "plate": "Ear_L",
+  "size": [
+   62.3,
+   31.0,
+   7.5
+  ],
+  "volume_cm3": 5.56,
+  "skin_p5": 4.0,
+  "mesh": "welded",
+  "tris": 4828,
+  "skin_median": 4.0,
+  "flags": []
+ },
+ {
+  "plate": "Ear_R",
+  "size": [
+   62.0,
+   31.2,
+   7.4
+  ],
+  "volume_cm3": 5.53,
+  "skin_p5": 4.0,
+  "mesh": "remeshed",
+  "tris": 83064,
+  "skin_median": 4.0,
+  "flags": []
+ },
+ {
+  "plate": "Eyebrow_L",
+  "size": [
+   83.2,
+   27.2,
+   20.0
+  ],
+  "volume_cm3": 6.39,
+  "skin_p5": 4.0,
+  "mesh": "welded",
+  "tris": 5096,
+  "skin_median": 4.0,
+  "flags": []
+ },
+ {
+  "plate": "Eyebrow_R",
+  "size": [
+   83.1,
+   27.2,
+   20.0
+  ],
+  "volume_cm3": 6.39,
+  "skin_p5": 4.0,
+  "mesh": "remeshed",
+  "tris": 47068,
+  "skin_median": 4.01,
+  "flags": []
+ },
+ {
+  "plate": "JawFront_L",
+  "size": [
+   68.3,
+   53.8,
+   39.9
+  ],
+  "volume_cm3": 11.74,
+  "skin_p5": 3.73,
+  "mesh": "welded",
+  "tris": 6386,
+  "skin_median": 4.02,
+  "flags": []
+ },
+ {
+  "plate": "JawFront_R",
+  "size": [
+   68.3,
+   53.9,
+   40.0
+  ],
+  "volume_cm3": 11.74,
+  "skin_p5": 3.72,
+  "mesh": "welded",
+  "tris": 6450,
+  "skin_median": 4.01,
+  "flags": []
+ },
+ {
+  "plate": "JawSide_L",
+  "size": [
+   66.8,
+   31.7,
+   13.8
+  ],
+  "volume_cm3": 4.89,
+  "skin_p5": 4.0,
+  "mesh": "welded",
+  "tris": 4242,
+  "skin_median": 4.0,
+  "flags": []
+ },
+ {
+  "plate": "JawSide_R",
+  "size": [
+   66.8,
+   31.7,
+   13.8
+  ],
+  "volume_cm3": 4.89,
+  "skin_p5": 4.0,
+  "mesh": "welded",
+  "tris": 4254,
+  "skin_median": 4.0,
+  "flags": []
+ },
+ {
+  "plate": "LipLowC",
+  "size": [
+   20.2,
+   18.5,
+   8.0
+  ],
+  "volume_cm3": 1.18,
+  "skin_p5": 3.99,
+  "mesh": "remeshed",
+  "tris": 15482,
+  "skin_median": 4.26,
+  "flags": []
+ },
+ {
+  "plate": "LipLow_L",
+  "size": [
+   20.8,
+   15.0,
+   8.8
+  ],
+  "volume_cm3": 0.86,
+  "skin_p5": 4.0,
+  "mesh": "remeshed",
+  "tris": 21542,
+  "skin_median": 4.01,
+  "flags": []
+ },
+ {
+  "plate": "LipLow_R",
+  "size": [
+   20.5,
+   14.9,
+   8.8
+  ],
+  "volume_cm3": 0.86,
+  "skin_p5": 4.0,
+  "mesh": "remeshed",
+  "tris": 18242,
+  "skin_median": 6.2,
+  "flags": []
+ },
+ {
+  "plate": "LipUpC",
+  "size": [
+   23.1,
+   22.7,
+   8.3
+  ],
+  "volume_cm3": 1.18,
+  "skin_p5": 3.99,
+  "mesh": "remeshed",
+  "tris": 19808,
+  "skin_median": 4.17,
+  "flags": []
+ },
+ {
+  "plate": "LipUp_L",
+  "size": [
+   34.1,
+   12.4,
+   12.7
+  ],
+  "volume_cm3": 1.17,
+  "skin_p5": 4.0,
+  "mesh": "remeshed",
+  "tris": 38278,
+  "skin_median": 4.01,
+  "flags": []
+ },
+ {
+  "plate": "LipUp_R",
+  "size": [
+   34.1,
+   12.4,
+   12.6
+  ],
+  "volume_cm3": 1.16,
+  "skin_p5": 3.99,
+  "mesh": "remeshed",
+  "tris": 20016,
+  "skin_median": 5.27,
+  "flags": []
+ },
+ {
+  "plate": "NoseBridge",
+  "size": [
+   43.9,
+   32.6,
+   18.4
+  ],
+  "volume_cm3": 6.53,
+  "skin_p5": 0.84,
+  "mesh": "remeshed",
+  "tris": 126392,
+  "skin_median": 4.0,
+  "flags": [
+   "thin 0.8"
+  ]
+ },
+ {
+  "plate": "NoseTip",
+  "size": [
+   40.5,
+   21.4,
+   23.2
+  ],
+  "volume_cm3": 3.31,
+  "skin_p5": 0.25,
+  "mesh": "remeshed",
+  "tris": 49886,
+  "skin_median": 4.0,
+  "flags": [
+   "thin 0.2"
+  ]
+ },
+ {
+  "plate": "SideCheek_L",
+  "size": [
+   56.0,
+   21.3,
+   21.5
+  ],
+  "volume_cm3": 3.49,
+  "skin_p5": 4.0,
+  "mesh": "welded",
+  "tris": 3268,
+  "skin_median": 4.0,
+  "flags": []
+ },
+ {
+  "plate": "SideCheek_R",
+  "size": [
+   56.0,
+   21.3,
+   21.5
+  ],
+  "volume_cm3": 3.49,
+  "skin_p5": 4.0,
+  "mesh": "welded",
+  "tris": 3244,
+  "skin_median": 4.0,
+  "flags": []
+ },
+ {
+  "plate": "Skull",
+  "size": [
+   169.1,
+   125.1,
+   57.6
+  ],
+  "volume_cm3": 70.97,
+  "skin_p5": 3.0,
+  "mesh": "remeshed",
+  "tris": 415986,
+  "skin_median": 3.0,
+  "flags": []
+ },
+ {
+  "plate": "SkullSide_L",
+  "size": [
+   152.6,
+   57.1,
+   28.9
+  ],
+  "volume_cm3": 20.71,
+  "skin_p5": 3.0,
+  "mesh": "remeshed",
+  "tris": 189516,
+  "skin_median": 3.0,
+  "flags": []
+ },
+ {
+  "plate": "SkullSide_R",
+  "size": [
+   152.6,
+   57.0,
+   28.7
+  ],
+  "volume_cm3": 20.72,
+  "skin_p5": 2.99,
+  "mesh": "remeshed",
+  "tris": 53064,
+  "skin_median": 3.0,
+  "flags": []
+ },
+ {
+  "plate": "SkullTemple_L",
+  "size": [
+   54.0,
+   38.7,
+   9.2
+  ],
+  "volume_cm3": 5.86,
+  "skin_p5": 3.0,
+  "mesh": "remeshed",
+  "tris": 118276,
+  "skin_median": 3.0,
+  "flags": []
+ },
+ {
+  "plate": "SkullTemple_R",
+  "size": [
+   54.6,
+   39.9,
+   9.2
+  ],
+  "volume_cm3": 5.88,
+  "skin_p5": 2.99,
+  "mesh": "remeshed",
+  "tris": 45802,
+  "skin_median": 3.08,
+  "flags": []
+ },
+ {
+  "plate": "SmileLow_L",
+  "size": [
+   73.2,
+   24.9,
+   13.5
+  ],
+  "volume_cm3": 5.04,
+  "skin_p5": 3.7,
+  "mesh": "welded",
+  "tris": 4532,
+  "skin_median": 4.0,
+  "flags": []
+ },
+ {
+  "plate": "SmileLow_R",
+  "size": [
+   73.2,
+   24.8,
+   13.5
+  ],
+  "volume_cm3": 5.04,
+  "skin_p5": 3.93,
+  "mesh": "remeshed",
+  "tris": 42818,
+  "skin_median": 4.5,
+  "flags": []
+ },
+ {
+  "plate": "SmileUp_L",
+  "size": [
+   115.9,
+   29.9,
+   11.3
+  ],
+  "volume_cm3": 8.7,
+  "skin_p5": 3.96,
+  "mesh": "remeshed",
+  "tris": 97512,
+  "skin_median": 4.0,
+  "flags": []
+ },
+ {
+  "plate": "SmileUp_R",
+  "size": [
+   115.7,
+   30.3,
+   11.4
+  ],
+  "volume_cm3": 8.71,
+  "skin_p5": 3.98,
+  "mesh": "welded",
+  "tris": 6902,
+  "skin_median": 4.0,
+  "flags": []
+ },
+ {
+  "plate": "Temple_L",
+  "size": [
+   92.4,
+   49.4,
+   14.9
+  ],
+  "volume_cm3": 11.67,
+  "skin_p5": 4.0,
+  "mesh": "remeshed",
+  "tris": 231718,
+  "skin_median": 4.0,
+  "flags": []
+ },
+ {
+  "plate": "Temple_R",
+  "size": [
+   92.8,
+   49.3,
+   15.0
+  ],
+  "volume_cm3": 11.7,
+  "skin_p5": 4.0,
+  "mesh": "welded",
+  "tris": 7772,
+  "skin_median": 4.0,
+  "flags": []
+ },
+ {
+  "plate": "UnderEye_L",
+  "size": [
+   72.9,
+   28.9,
+   13.3
+  ],
+  "volume_cm3": 3.67,
+  "skin_p5": 3.45,
+  "mesh": "welded",
+  "tris": 3948,
+  "skin_median": 4.0,
+  "flags": []
+ },
+ {
+  "plate": "UnderEye_R",
+  "size": [
+   72.9,
+   28.9,
+   13.4
+  ],
+  "volume_cm3": 3.75,
+  "skin_p5": 3.89,
+  "mesh": "welded",
+  "tris": 3864,
+  "skin_median": 4.0,
+  "flags": []
+ },
+ {
+  "plate": "Zygoma_L",
+  "size": [
+   89.9,
+   47.9,
+   16.3
+  ],
+  "volume_cm3": 11.56,
+  "skin_p5": 4.0,
+  "mesh": "remeshed",
+  "tris": 174416,
+  "skin_median": 4.0,
+  "flags": []
+ },
+ {
+  "plate": "Zygoma_R",
+  "size": [
+   89.4,
+   41.3,
+   16.3
+  ],
+  "volume_cm3": 11.55,
+  "skin_p5": 3.99,
+  "mesh": "remeshed",
+  "tris": 74602,
+  "skin_median": 4.25,
+  "flags": []
+ }
+]

@@ -160,7 +160,7 @@ def run_op(comp, op):
 
 # ---------------------------------------------------------------- polish (fillets last, large before small; fits cut after)
 POLISH = dict(blend=1.0, brk=0.4, bed=0.4)           # mm: inside-join blend, outside edge break, bed-face chamfer (elephant foot)
-NO_POLISH = ('Servo_', 'HW_', 'MG996R', 'GuideRods')
+NO_POLISH = ('Servo_', 'HW_', 'MG996R', 'GuideRods', 'Cortex')   # Cortex: hidden under the shells, its fillets are the slowest job in the build (user, 2026-12-15)
 _ORIENT = {}
 def _down(name):
     if not _ORIENT:
@@ -330,7 +330,7 @@ def _post_solids(root, name, ops):
 POLISH_LOG = {}
 def build_part(root, name, ops, polish=True, safe=False):
     occ = root.occurrences.addNewComponent(adsk.core.Matrix3D.create()); comp = occ.component; comp.name = name
-    if not polish or name.startswith(NO_POLISH):
+    if name.startswith(NO_POLISH):
         for op in ops: run_op(comp, op)
         _join_all(comp)
     else:                                                       # solids -> one body -> fillets -> every cut / pocket / late op in order
@@ -339,7 +339,8 @@ def build_part(root, name, ops, polish=True, safe=False):
         rest = [o for i, o in enumerate(ops) if o.get('late') or _is_cut(o) or i in post]
         for op in first: run_op(comp, op)
         _join_all(comp)
-        POLISH_LOG[name] = log = {}; _polish(comp, name, log, safe)
+        POLISH_LOG[name] = log = {}
+        if polish: _polish(comp, name, log, safe)                # iterating builds skip fillets; same solids / cut order otherwise
         for op in rest:
             try: run_op(comp, op)
             except RuntimeError as ex:

@@ -19,7 +19,14 @@ def coll(name):
     return c
 
 def import_skeleton(dark=(0.05, 0.05, 0.055)):
+    """current rig.py preview meshes (rig_mesh, same as skel_check); STL=1: the last Fusion STL export (out/head)"""
     c = coll('Skeleton'); m = mat('skeleton', dark, 0.5); objs = {}
+    if not os.environ.get('STL'):
+        import rig_mesh
+        for n, o in rig_mesh.build().items():
+            for cc in o.users_collection: cc.objects.unlink(o)
+            c.objects.link(o); o.data.materials.append(m); objs[n] = o
+        return objs
     d = os.path.join(HERE, 'out', 'head')
     for f in sorted(os.listdir(d)):
         if not f.endswith('.stl'): continue
@@ -32,7 +39,13 @@ def import_skeleton(dark=(0.05, 0.05, 0.055)):
 def anim():
     return json.load(open(os.path.join(HERE, 'out', 'blender_anim.json')))['frames']
 
-def keyframe_all(objs, frames, step=10):
+def anim_dense():
+    d = json.load(open(os.path.join(HERE, 'out', 'blender_anim.json'))); return d.get('dense') or d['frames']
+
+def keyframe_all(objs, frames, step=None):
+    """one key per frame (dense frames from export_anim: the rig is solved at every frame), CONSTANT interpolation: every
+    part's origin is the world origin, so Blender's own loc/rot blending would swing parts off their pivots"""
+    step = step or (1 if len(frames) > 100 else 10)
     for i, fr in enumerate(frames):
         f = 1 + i * step
         for n, o in objs.items():
@@ -40,7 +53,13 @@ def keyframe_all(objs, frames, step=10):
             o.matrix_world = Matrix(M) if M else Matrix.Identity(4)
             o.rotation_mode = 'QUATERNION'
             o.keyframe_insert('location', frame=f); o.keyframe_insert('rotation_quaternion', frame=f)
-        bpy.context.scene.timeline_markers.new(fr['name'], frame=f)
+        if fr.get('name'): bpy.context.scene.timeline_markers.new(fr['name'], frame=f)
+    for o in objs.values():
+        ad = o.animation_data
+        if not ad or not ad.action: continue
+        fcs = ad.action.fcurves if hasattr(ad.action, 'fcurves') else [fc for l in ad.action.layers for st in l.strips for cb in st.channelbags for fc in cb.fcurves]
+        for fc in fcs:
+            for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
     s = bpy.context.scene; s.frame_start, s.frame_end = 1, 1 + (len(frames) - 1) * step
 
 def nodes():

@@ -1,0 +1,62 @@
+{
+ "GP_BrowC": {
+  "max_need": 0.06,
+  "relieved": 0.06,
+  "verts": 18
+ },
+ "GP_Eyebrow_L": {
+  "max_need": 5.68,
+  "relieved": 2.5,
+  "verts": 18
+ },
+ "GP_SmileLow_L": {
+  "max_need": 5.38,
+  "relieved": 2.5,
+  "verts": 52
+ },
+ "GP_SmileLow_R": {
+  "max_need": 5.32,
+  "relieved": 2.5,
+  "verts": 52
+ },
+ "GP_SmileUp_L": {
+  "max_need": 0.68,
+  "relieved": 0.68,
+  "verts": 102
+ },
+ "GP_SmileUp_R": {
+  "max_need": 0.68,
+  "relieved": 0.68,
+  "verts": 102
+ },
+ "GP_Temple_L": {
+  "max_need": 5.89,
+  "relieved": 2.5,
+  "verts": 37
+ },
+ "GP_Temple_R": {
+  "max_need": 5.89,
+  "relieved": 2.5,
+  "verts": 37
+ },
+ "GP_UnderEye_L": {
+  "max_need": 5.88,
+  "relieved": 2.5,
+  "verts": 91
+ },
+ "GP_UnderEye_R": {
+  "max_need": 0.73,
+  "relieved": 0.73,
+  "verts": 54
+ },
+ "GP_Zygoma_L": {
+  "max_need": 0.56,
+  "relieved": 0.56,
+  "verts": 63
+ },
+ "GP_Zygoma_R": {
+  "max_need": 0.56,
+  "relieved": 0.56,
+  "verts": 63
+ }
+}

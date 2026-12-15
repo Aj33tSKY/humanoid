@@ -15,3 +15,31 @@ humanoid-head/headv3/out/blender/Screenshot*.png
 
 # large regenerable scratch
 humanoid-head/headv3/out/blender/plate_poc.blend
+
+# reference-derived working data (third-party imagery / AI mesh made from it): local only
+humanoid-head/headv3/out/mv/
+humanoid-head/headv3/out/gen/*.png
+!humanoid-head/headv3/out/gen/final_view.png
+!humanoid-head/headv3/out/gen/mt_front.png
+!humanoid-head/headv3/out/gen/mt_q.png
+!humanoid-head/headv3/out/gen/mt_side.png
+humanoid-head/headv3/out/gen/seg*
+!humanoid-head/headv3/out/gen/seg.py
+humanoid-head/headv3/out/gen/depth_*
+humanoid-head/headv3/out/gen/probe_*
+humanoid-head/headv3/out/gen/raw_head_tripo.blend
+humanoid-head/headv3/out/gen/tripo_aligned.blend
+humanoid-head/headv3/out/gen/gen_aligned.*
+humanoid-head/headv3/out/blender/*_vs_ref*.png
+humanoid-head/headv3/out/blender/ref_grid_*.png
+humanoid-head/headv3/out/blender/mech_overlay.png
+humanoid-head/headv3/out/blender/target_*
+humanoid-head/headv3/out/blender/face_guide_dec13.ply
+
+# regenerable / scratch
+humanoid-head/headv3/out/print/plates/*.stl
+humanoid-head/headv3/out/gen/rig_premount.blend
+humanoid-head/headv3/out/gen/gen_plates.blend
+humanoid-head/headv3/out/blender/fit_map.blend
+humanoid-head/headv3/out/*_done.txt
+humanoid-head/headv3/out/nt_dbg.json
