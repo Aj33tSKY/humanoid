@@ -53,7 +53,7 @@ for p in plates:                                                # weld the centr
         for k in q.edge_keys: ec[k] = ec.get(k, 0) + 1
     if any(c != 2 for c in ec.values()): print('MOUNTS open mesh', p.name, sum(1 for c in ec.values() if c != 2), 'edges')
 B = {o.name: bvh(o) for o in plates}
-rep = []; DONE = set(); USED = {}; NOHOLE = []
+rep = []; DONE = set(); USED = {}; NOHOLE = []; NOSINK = []
 for i, nd in enumerate(json.load(open(os.path.join(HERE, 'out', 'face_nodes.json')))['nodes']):
     fc, n = Vector(nd['front_centre']), Vector(nd['normal']).normalized(); best = None
     for p in plates:
@@ -81,10 +81,21 @@ for i, nd in enumerate(json.load(open(os.path.join(HERE, 'out', 'face_nodes.json
         W_ = t.matrix_world; return BVHTree.FromPolygons([W_ @ v.co for v in t.data.vertices], [q.vertices[:] for q in t.data.polygons]).ray_cast(a_, n_, L_)[0] is None
     if not boolean(p, prism('hole', fc - n * (KEY_H + 0.5), front + n * 2.0, HOLE_R, HOLE_R), 'DIFFERENCE', check=clear_): NOHOLE.append(p.name[3:])
     seat = front - n * rec                                                                                                            # top of the screw head
-    boolean(p, prism('csk', seat - n * CSK_H, seat + n * 0.6, HOLE_R, HOLE_R + (CSK_R - HOLE_R) * (CSK_H + 0.6) / CSK_H), 'DIFFERENCE', check=clear_)
-    if rec > 0.05: boolean(p, prism('cbore', seat + n * 0.3, front + n * 2.0, CSK_R + 0.3, CSK_R + 0.3), 'DIFFERENCE', check=clear_)
+    def sunk_(t, v0=0, v1=0, s_=seat, n_=n, u2=n.orthogonal().normalized()):                                                          # the cone is really there: 8 points just inside it are in free air
+        W_ = t.matrix_world; bv_ = BVHTree.FromPolygons([W_ @ v.co for v in t.data.vertices], [q.vertices[:] for q in t.data.polygons]); w2 = n_.cross(u2)
+        for k_ in range(8):
+            q_ = s_ - n_ * 0.25 + (u2 * math.cos(k_ * math.pi / 4) + w2 * math.sin(k_ * math.pi / 4)) * (HOLE_R + (CSK_R - HOLE_R) * (1 - 0.25 / CSK_H) - 0.3); c_ = 0
+            for _ in range(8):
+                h_ = bv_.ray_cast(q_, n_, 60.0)
+                if h_[0] is None: break
+                c_ += 1; q_ = h_[0] + n_ * 1e-3
+            if c_ % 2: return False
+        return True
+    ok_c = boolean(p, prism('csk', seat - n * (CSK_H + 0.4), seat + n * 0.6, HOLE_R - (CSK_R - HOLE_R) * 0.4 / CSK_H, HOLE_R + (CSK_R - HOLE_R) * (CSK_H + 0.6) / CSK_H), 'DIFFERENCE', check=lambda t, v0, v1: clear_(t, v0, v1) and sunk_(t))
+    if rec > 0.05: ok_c = boolean(p, prism('cbore', seat + n * 0.3, front + n * 2.0, CSK_R + 0.3, CSK_R + 0.3), 'DIFFERENCE', check=lambda t, v0, v1: clear_(t, v0, v1) and sunk_(t)) and ok_c
+    if not (ok_c and sunk_(p)): NOSINK.append(p.name[3:])
     B[p.name] = bvh(p)
-    rep.append(dict(node=i, part=nd['part'], plate=p.name[3:], gap=round(gap, 2), skin=round(th, 2), edge=round(edge, 1), tilt=round(tilt), recess=round(rec, 2), engage=round(SCREW_L - (gap + th - rec), 1), flags=flags))
+    rep.append(dict(node=i, part=nd['part'], plate=p.name[3:], gap=round(gap, 2), skin=round(th, 2), edge=round(edge, 1), tilt=round(tilt), recess=round(rec, 2), seat=[round(v, 3) for v in seat], engage=round(SCREW_L - (gap + th - rec), 1), flags=flags))
 # ---- static plates printed as one piece with a static neighbour: solid bridges where the two overlap (no node of their own)
 JOIN = (); joins = []; HC = Vector((0, -60, -20))     # (inner plate, outer plate over it, which of the two has no screw of its own)
 for a_, b_, mark in JOIN:
@@ -113,6 +124,7 @@ print('MOUNTS ok', sum(1 for r in rep if r['plate'] and not r['flags']), 'flagge
 print('MOUNTS failed booleans (undone):', FAIL, '| done with a fallback solver:', RETRY)
 print('MOUNTS nodes without a plate:', [(r['node'], r['part']) for r in rep if not r['plate']])
 print('MOUNTS screw holes NOT cut:', NOHOLE)
+print('MOUNTS countersinks NOT cut:', NOSINK)
 print('MOUNTS plates without a node:', sorted(o.name[3:] for o in plates if o.name[3:] not in have and not o.name.endswith('_R') and not o.get('joined_to')))
 bpy.ops.wm.save_mainfile()
 if 'view' in sys.argv or 'render' in sys.argv:

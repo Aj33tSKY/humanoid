@@ -2,9 +2,9 @@
 {
 "servo": "jaw x2",
 "kind": "BIG",
-"moved_g": 339.5,
+"moved_g": 339.9,
 "need_Nm": 0.0831,
-"grav_Nm": 0.0278,
+"grav_Nm": 0.0279,
 "inertia_Nm": 0.0276,
 "at": 39.5,
 "stall_Nm": 0.92,
@@ -33,26 +33,15 @@
 "margin": 47.5
 },
 {
-"servo": "lid_up_L",
+"servo": "lid_L (both lids)",
 "kind": "MICRO",
-"moved_g": 6.5,
-"need_Nm": 0.0009,
-"grav_Nm": 0.0003,
-"inertia_Nm": 0.0003,
-"at": 0.4,
-"stall_Nm": 0.196,
-"margin": 210.2
-},
-{
-"servo": "lid_low_L",
-"kind": "MICRO",
-"moved_g": 7.7,
-"need_Nm": 0.0012,
+"moved_g": 10.4,
+"need_Nm": 0.0013,
 "grav_Nm": 0.0004,
-"inertia_Nm": 0.0004,
-"at": 0.4,
+"inertia_Nm": 0.0005,
+"at": 1.0,
 "stall_Nm": 0.196,
-"margin": 157.1
+"margin": 149.3
 },
 {
 "servo": "brow_L",
@@ -79,9 +68,9 @@
 {
 "servo": "nose",
 "kind": "MICRO",
-"moved_g": 139.8,
-"need_Nm": 0.0548,
-"grav_Nm": 0.0242,
+"moved_g": 139.7,
+"need_Nm": 0.0549,
+"grav_Nm": 0.0243,
 "inertia_Nm": 0.0123,
 "at": 8.0,
 "stall_Nm": 0.196,

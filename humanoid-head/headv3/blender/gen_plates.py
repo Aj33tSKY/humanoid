@@ -8,7 +8,7 @@ from mathutils import Vector, Matrix
 from mathutils.geometry import delaunay_2d_cdt
 from common import *
 GEN = os.path.join(OUT, '..', 'gen'); T = 4.0; G = 1.5
-WRAP = dict(NoseBridge=(13.0, 14.0), NoseTip=(11.0, 10.0))      # folded parts: flat front + flat side walls (depth mm, flare deg)
+WRAP = dict(NoseBridge=(13.0, 14.0, 3.0, 6.0, 7.0), NoseTip=(11.0, 10.0, 4.0, 8.0, 8.0))      # solid nose parts: wall depth mm, flare deg, full-depth land mm, blend width mm, half-width of the T-deep centre channel
 def pip(P, C):
     x, y = P[:, 0][:, None], P[:, 1][:, None]; x0, y0 = C[:, 0][None], C[:, 1][None]; x1, y1 = np.roll(C[:, 0], -1)[None], np.roll(C[:, 1], -1)[None]
     return (((y0 > y) != (y1 > y)) & (x < (x1 - x0) * (y - y0) / (y1 - y0 + 1e-12) + x0)).sum(1) % 2 == 1
@@ -36,26 +36,31 @@ def build(name, d, U, V, W, mirror=False):
         try: bm.faces.new([vs[i] for i in t])
         except ValueError: pass
     wr = WRAP.get(name.replace('GP_', ''))
-    if wr:                                                          # side walls folded back from the lateral edges of the outline
-        dep, fl = wr; n_ = len(C); ar = 0.5 * np.sum(C[:, 0] * np.roll(C[:, 1], -1) - np.roll(C[:, 0], -1) * C[:, 1]); ring = []
+    if wr:                                                          # solid nose: front skin lofted to a back surface that is T deep in the middle channel
+        dep, fl, land, lw, band = wr; n_ = len(C); ar = 0.5 * np.sum(C[:, 0] * np.roll(C[:, 1], -1) - np.roll(C[:, 0], -1) * C[:, 1])   # and full wall depth along the lateral edges
         tt = np.roll(C, -3, axis=0) - np.roll(C, 3, axis=0); NX = tt[:, 1] / (np.linalg.norm(tt, axis=1) + 1e-9) * np.sign(ar)
         WG = np.clip((np.abs(NX) - 0.55) / 0.25, 0, 1); WG = np.convolve(np.r_[WG[-6:], WG, WG[:6]], np.ones(13) / 13, 'valid'); WG = WG * WG * (3 - 2 * WG)
+        ex = np.maximum(dep * WG - T, 0.0)                                                     # extra depth wanted at each outline point
+        D = np.linalg.norm(uv[:, None, :] - C[None, :, :], axis=2); K = np.clip((lw + land - D) / lw, 0, 1); K = K * K * (3 - 2 * K)
+        ch = np.clip((np.abs(uv[:, 0] - C[:, 0].mean()) - band) / 3.0, 0, 1); ch = ch * ch * (3 - 2 * ch)      # centre channel stays T deep: node seat + carrier
+        dv = T + (K * ex[None, :]).max(1) * ch; bk = []
+        for i, v in enumerate(vs):
+            sh = U * (math.copysign(1, NX[i]) * dep * math.tan(math.radians(fl)) * float(WG[i])) if i < n_ else Vector((0, 0, 0))
+            bk.append(bm.verts.new(v.co + sh - W * float(dv[i])))
+        for t in f2:
+            try: bm.faces.new([bk[i] for i in reversed(t)])
+            except ValueError: pass
         for i in range(n_):
-            nx, wg = NX[i], float(WG[i])
-            ring.append(bm.verts.new(vs[i].co + U * (math.copysign(1, nx) * dep * math.tan(math.radians(fl)) * wg) - W * (dep * wg)) if wg > 0.02 else vs[i])
-        for i in range(n_):
-            q = [vs[i], vs[(i + 1) % n_], ring[(i + 1) % n_], ring[i]]; q = [v for k, v in enumerate(q) if v not in q[:k]]
-            if len(q) >= 3:
-                try: bm.faces.new(q)
-                except ValueError: pass
+            try: bm.faces.new([vs[i], vs[(i + 1) % n_], bk[(i + 1) % n_], bk[i]])
+            except ValueError: pass
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
-    if sum(fc.normal.dot(W) * fc.calc_area() for fc in bm.faces) < 0: bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
+    if (bm.calc_volume(signed=True) if wr else sum(fc.normal.dot(W) * fc.calc_area() for fc in bm.faces)) < 0: bmesh.ops.reverse_faces(bm, faces=bm.faces[:])   # closed solid: by volume sign
     if mirror:
         for v in bm.verts: v.co.x = -v.co.x
         bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
     me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o)
     for p in me.polygons: p.use_smooth = True
-    m = o.modifiers.new('solid', 'SOLIDIFY'); m.thickness = T; m.offset = -1.0; m.use_even_offset = True; m.use_quality_normals = True
+    if not wr: m = o.modifiers.new('solid', 'SOLIDIFY'); m.thickness = T; m.offset = -1.0; m.use_even_offset = True; m.use_quality_normals = True
     b = o.modifiers.new('rim', 'BEVEL'); b.width = 0.7; b.segments = 2; b.limit_method = 'ANGLE'; b.angle_limit = math.radians(40 if wr else 55)
     dg = bpy.context.evaluated_depsgraph_get(); me2 = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); o.modifiers.clear(); o.data = me2
     P_ = np.empty(len(me2.vertices) * 3); me2.vertices.foreach_get('co', P_); P_ = P_.reshape(-1, 3)             # view coordinates kept per vertex (sweep_mask maps swept contacts back to the outline)

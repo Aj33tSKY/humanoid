@@ -4,30 +4,30 @@
   "relieved": 0.06,
   "verts": 18
  },
- "GP_Eyebrow_L": {
+ "GP_Eyebrow_R": {
   "max_need": 5.68,
   "relieved": 2.5,
   "verts": 18
  },
  "GP_SmileLow_L": {
-  "max_need": 5.38,
-  "relieved": 2.5,
-  "verts": 52
+  "max_need": 0.32,
+  "relieved": 0.32,
+  "verts": 26
  },
  "GP_SmileLow_R": {
-  "max_need": 5.32,
-  "relieved": 2.5,
-  "verts": 52
+  "max_need": 0.32,
+  "relieved": 0.32,
+  "verts": 26
  },
  "GP_SmileUp_L": {
   "max_need": 0.68,
   "relieved": 0.68,
-  "verts": 102
+  "verts": 86
  },
  "GP_SmileUp_R": {
   "max_need": 0.68,
   "relieved": 0.68,
-  "verts": 102
+  "verts": 86
  },
  "GP_Temple_L": {
   "max_need": 5.89,
@@ -42,12 +42,7 @@
  "GP_UnderEye_L": {
   "max_need": 5.88,
   "relieved": 2.5,
-  "verts": 91
- },
- "GP_UnderEye_R": {
-  "max_need": 0.73,
-  "relieved": 0.73,
-  "verts": 54
+  "verts": 37
  },
  "GP_Zygoma_L": {
   "max_need": 0.56,

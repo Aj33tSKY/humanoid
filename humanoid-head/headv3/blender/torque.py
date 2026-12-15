@@ -28,8 +28,7 @@ def angle(T0, T1, n):
 G = {   # control -> [(servo label, kind, arm part, parts it carries (None = every part the control moves), share)]
     'jaw': [('jaw x2', 'BIG', 'JawCrank', None, 0.5)], 'pan': [('eye_pan', 'MICRO', 'PanArm', None, 1)],
     'tilt': [('eye_tilt', 'MICRO', 'TiltCrank', None, 1)],
-    'blink': [('lid_up_L', 'MICRO', 'LidUpArm_L', ('LidUp_L', 'LidUpArm_L', 'LidUpRod_L'), 1),
-              ('lid_low_L', 'MICRO', 'LidLowArm_L', ('LidLow_L', 'LidLowArm_L', 'LidLowRod_L'), 1)],
+    'blink': [('lid_L (both lids)', 'MICRO', 'LidUpArm_L', ('LidUp_L', 'LidUpArm_L', 'LidUpRod_L', 'LidLow_L', 'LidLowRod_L'), 1)],
     'brow': [('brow_L', 'MICRO', 'BrowArm_L', ('BrowArm_L', 'BrowLink_L', 'BrowSlider_L', 'Eyebrow_L', 'EyebrowArm_L'), 1)],
     'brow_c': [('brow_c', 'MICRO', 'BrowCArm', None, 1)], 'nose': [('nose', 'MICRO', 'NoseArm', None, 1)],
     'smile': [('smile_L', 'MICRO', 'SmileArm_L', ('SmileUp_L', 'SmileLow_L', 'SmileLink_L', 'SmileArm_L', 'SmileDrive_L', 'Gum_L', 'GumUpper_L'), 1)],

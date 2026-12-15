@@ -155,7 +155,7 @@ for o in [o for o in bpy.data.objects if o.name.startswith('GP_') and not o.name
             if not wall_ok(part, q): WHY['wall'] = WHY.get('wall', 0) + 1; continue
             tried += 1; bk_ = q[0] - q[1] * T_; nP = max(2, int((bk_ - Vector(an)).length / 2.5))
             if sclash(node_pts(q, an, nP, bk_), part + '_L' if part + '_L' in OTH else part, o.name): WHY['clash'] = WHY.get('clash', 0) + 1; continue
-            if any(BV[o.name][1].find_nearest(x, 5.2 + 0.8)[0] is not None for x in [bk_.lerp(Vector(an), t / nP) for t in range(1, nP)] if (x - q[0]).length > 11.0): continue      # a slanted stand-off must not cross its own plate
+            if any(BV[o.name][1].find_nearest(x, 5.2 + 0.8)[0] is not None for x in [bk_.lerp(Vector(an), t / nP) for t in range(1, nP + 1)] if (x - q[0]).length > 11.0): continue      # a slanted stand-off must not cross its own plate (its foot included)
             got.append((L, an, part, q)); break
     CL.clear()
     print('STATIC', nb, 'span', round(span), 'seats', [(g[2], round(g[0], 1), [round(x) for x in g[3][0]]) for g in got])

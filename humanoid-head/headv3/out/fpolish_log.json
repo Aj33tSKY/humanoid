@@ -1,8 +1,8 @@
 {
  "ok": {
-  "Jaw": 149.2,
-  "Core": 40.5,
-  "Base": 100.0,
+  "Jaw": 154.5,
+  "Core": 38.9,
+  "Base": 118.0,
   "Forehead": 167.5,
   "Eye": 4.6,
   "EyeCap": 2.0,
@@ -11,7 +11,7 @@
   "LipCLever": 82.7,
   "SmileUp": 10.9,
   "SmileLow": 82.9,
-  "Gum": 28.3,
+  "Gum": 28.9,
   "GumUpper": 81.0,
   "GumArm": 1.2,
   "SmileDrive": 3.6,
@@ -28,7 +28,24 @@
   "SmileArm": 2.6,
   "NoseTip": 49.5,
   "NoseBridge": 18.8,
-  "Cortex": 1217.1
+  "Cortex": 1217.1,
+  "JawCrank": 1.5,
+  "JawLink": 0.5,
+  "JawCrank2": 1.4,
+  "JawLink2": 0.8,
+  "EyeFrame": 192.5,
+  "Servo_lid_up": 0.8,
+  "LidUp": 4.4,
+  "LidLow": 3.5,
+  "LidUpRod": 1.0,
+  "LidLowRod": 1.1,
+  "LidUpArm": 2.4,
+  "HW_Pins_Jaw": 0.9,
+  "HW_Pins_LidUp": 0.3,
+  "HW_Pins_LidLow": 0.3,
+  "HW_Pins_LidUpArm": 0.4,
+  "HW_Pins_JawCrank": 0.1,
+  "HW_Pins_JawCrank2": 0.2
  },
  "plain": {}
 }

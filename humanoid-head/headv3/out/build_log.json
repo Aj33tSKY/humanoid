@@ -101,21 +101,21 @@
  "Jaw": {
   "bodies": 1,
   "blend": [
-   62,
+   61,
    2,
-   0
+   1
   ],
   "brk": [
    0,
-   96,
-   241
+   144,
+   192
   ],
   "tiny": 4,
-  "faces": 275,
+  "faces": 274,
   "bodies_final": 1,
   "safe": false
  },
- "Jaw#s": 149.2,
+ "Jaw#s": 154.5,
  "JawCrank": {
   "bodies": 1,
   "blend": [
@@ -133,7 +133,7 @@
   "bodies_final": 1,
   "safe": false
  },
- "JawCrank#s": 0.3,
+ "JawCrank#s": 1.5,
  "JawLink": {
   "bodies": 1,
   "blend": [
@@ -151,7 +151,7 @@
   "bodies_final": 1,
   "safe": false
  },
- "JawLink#s": 0.2,
+ "JawLink#s": 0.5,
  "JawCrank2": {
   "bodies": 1,
   "blend": [
@@ -169,7 +169,7 @@
   "bodies_final": 1,
   "safe": false
  },
- "JawCrank2#s": 0.2,
+ "JawCrank2#s": 1.4,
  "JawLink2": {
   "bodies": 1,
   "blend": [
@@ -187,7 +187,7 @@
   "bodies_final": 1,
   "safe": false
  },
- "JawLink2#s": 0.1,
+ "JawLink2#s": 0.8,
  "Core": {
   "bodies": 2,
   "blend": [
@@ -205,25 +205,25 @@
   "bodies_final": 1,
   "safe": false
  },
- "Core#s": 40.5,
+ "Core#s": 38.9,
  "Base": {
   "bodies": 1,
   "blend": [
-   101,
+   103,
    0,
    0
   ],
   "brk": [
    24,
    48,
-   397
+   399
   ],
   "tiny": 7,
-  "faces": 382,
+  "faces": 392,
   "bodies_final": 1,
   "safe": false
  },
- "Base#s": 100.0,
+ "Base#s": 118.0,
  "Forehead": {
   "bodies": 1,
   "blend": [
@@ -245,38 +245,38 @@
  "EyeFrame_L": {
   "bodies": 1,
   "blend": [
-   43,
+   58,
    0,
    0
   ],
   "brk": [
-   66,
+   0,
    48,
-   12
+   130
   ],
-  "tiny": 19,
-  "faces": 254,
-  "bodies_final": 3,
+  "tiny": 2,
+  "faces": 173,
+  "bodies_final": 1,
   "safe": false
  },
  "EyeFrame_R": {
   "bodies": 1,
   "blend": [
-   43,
+   58,
    0,
    0
   ],
   "brk": [
-   86,
-   16,
-   12
+   76,
+   0,
+   82
   ],
-  "tiny": 20,
-  "faces": 279,
-  "bodies_final": 3,
+  "tiny": 17,
+  "faces": 267,
+  "bodies_final": 1,
   "safe": false
  },
- "EyeFrame#s": 155.7,
+ "EyeFrame#s": 192.5,
  "GuideRods": {
   "bodies_final": 8,
   "safe": false
@@ -300,7 +300,7 @@
   "bodies_final": 1,
   "safe": false
  },
- "Servo_lid_up#s": 0.3,
+ "Servo_lid_up#s": 0.8,
  "Servo_lid_low_L": {
   "bodies_final": 1,
   "safe": false
@@ -595,42 +595,42 @@
   "bodies_final": 1,
   "safe": false
  },
- "LidUp#s": 2.8,
+ "LidUp#s": 4.4,
  "LidLow_L": {
   "bodies": 1,
   "blend": [
-   2,
    1,
+   0,
    0
   ],
   "brk": [
-   13,
+   10,
    0,
    0
   ],
   "tiny": 0,
-  "faces": 30,
+  "faces": 26,
   "bodies_final": 1,
   "safe": false
  },
  "LidLow_R": {
   "bodies": 1,
   "blend": [
-   3,
+   1,
    0,
    0
   ],
   "brk": [
-   14,
+   10,
    0,
    0
   ],
-  "tiny": 1,
-  "faces": 32,
+  "tiny": 0,
+  "faces": 26,
   "bodies_final": 1,
   "safe": false
  },
- "LidLow#s": 3.1,
+ "LidLow#s": 3.5,
  "LidUpRod_L": {
   "bodies": 1,
   "blend": [
@@ -665,7 +665,7 @@
   "bodies_final": 1,
   "safe": false
  },
- "LidUpRod#s": 0.5,
+ "LidUpRod#s": 1.0,
  "LidLowRod_L": {
   "bodies": 1,
   "blend": [
@@ -700,42 +700,42 @@
   "bodies_final": 1,
   "safe": false
  },
- "LidLowRod#s": 0.6,
+ "LidLowRod#s": 1.1,
  "LidUpArm_L": {
   "bodies": 1,
   "blend": [
-   0,
+   2,
    0,
    0
   ],
   "brk": [
-   8,
+   24,
    0,
    0
   ],
   "tiny": 0,
-  "faces": 14,
+  "faces": 34,
   "bodies_final": 1,
   "safe": false
  },
  "LidUpArm_R": {
   "bodies": 1,
   "blend": [
-   0,
+   2,
    0,
    0
   ],
   "brk": [
-   8,
+   17,
    0,
    0
   ],
   "tiny": 0,
-  "faces": 14,
+  "faces": 27,
   "bodies_final": 1,
   "safe": false
  },
- "LidUpArm#s": 0.6,
+ "LidUpArm#s": 2.4,
  "LidLowArm_L": {
   "bodies": 1,
   "blend": [
@@ -996,8 +996,8 @@
    0,
    0
   ],
-  "tiny": 4,
-  "faces": 27,
+  "tiny": 3,
+  "faces": 26,
   "bodies_final": 1,
   "safe": false
  },
@@ -1013,12 +1013,12 @@
    0,
    0
   ],
-  "tiny": 4,
-  "faces": 27,
+  "tiny": 3,
+  "faces": 26,
   "bodies_final": 1,
   "safe": false
  },
- "Gum#s": 28.3,
+ "Gum#s": 28.9,
  "GumUpper_L": {
   "bodies": 1,
   "blend": [
@@ -1231,31 +1231,31 @@
  "BrowSlider#s": 27.9,
  "_fp": {
   "Jaw": [
-   "08cfd595849d1066",
+   "354ac4a639a931a7",
    true
   ],
   "JawCrank": [
-   "0b6cd3fb80d8ca7f",
+   "ff019829cb2d4340",
    true
   ],
   "JawLink": [
-   "4d753cd38d56eed4",
+   "50d794dff4502515",
    true
   ],
   "JawCrank2": [
-   "8f825829fe6c7ece",
+   "0e84083bebbdbde4",
    true
   ],
   "JawLink2": [
-   "a8594453aeefa492",
+   "dba43b392d3e41e2",
    true
   ],
   "Core": [
-   "1aa04cce1dc4956e",
+   "e12466e1247d44f5",
    true
   ],
   "Base": [
-   "044ae4075d284eb6",
+   "d9fe0b5df4b69bf2",
    true
   ],
   "Forehead": [
@@ -1263,7 +1263,7 @@
    true
   ],
   "EyeFrame": [
-   "04bbe054c0eb5531",
+   "66912da82ea94e50",
    true
   ],
   "GuideRods": [
@@ -1279,11 +1279,7 @@
    true
   ],
   "Servo_lid_up": [
-   "57f909b7db4b56ec",
-   true
-  ],
-  "Servo_lid_low": [
-   "47ce3a019a416e27",
+   "ee156116462c5620",
    true
   ],
   "Servo_lip_up": [
@@ -1351,27 +1347,23 @@
    true
   ],
   "LidUp": [
-   "33175e6ae892fae3",
+   "34efba49ba20f7be",
    true
   ],
   "LidLow": [
-   "ed06c1488135c8f9",
+   "9ea598ba5601a140",
    true
   ],
   "LidUpRod": [
-   "9b8b4d5f05ab69fe",
+   "288dd3687ae8d555",
    true
   ],
   "LidLowRod": [
-   "a9a4b791c3ca021c",
+   "27f6f3a9c8e64372",
    true
   ],
   "LidUpArm": [
-   "37b13058ecb5d42f",
-   true
-  ],
-  "LidLowArm": [
-   "77d64364fd1d318f",
+   "9a1c270d8c0d1f58",
    true
   ],
   "Cheek": [
@@ -1411,7 +1403,7 @@
    true
   ],
   "Gum": [
-   "e76fd36b1a7e7ff1",
+   "3fc0d575cf829320",
    true
   ],
   "GumUpper": [
@@ -1491,7 +1483,7 @@
    true
   ],
   "HW_Pins_Jaw": [
-   "ca901d6906968a06",
+   "fa25662b7851bd77",
    true
   ],
   "HW_Pins_EyeFrame": [
@@ -1507,19 +1499,15 @@
    true
   ],
   "HW_Pins_LidUp": [
-   "4236b076a4825fad",
+   "46deed5b8ee00e43",
    true
   ],
   "HW_Pins_LidLow": [
-   "a50fc092a10b00be",
+   "075a1cceca38d436",
    true
   ],
   "HW_Pins_LidUpArm": [
-   "02bf52ed953ae9b8",
-   true
-  ],
-  "HW_Pins_LidLowArm": [
-   "1131d29a6504ceae",
+   "c25bedc6c06115b3",
    true
   ],
   "HW_Pins_LipUpArm": [
@@ -1539,11 +1527,11 @@
    true
   ],
   "HW_Pins_JawCrank": [
-   "5dd3c4b5e6609046",
+   "af729bf2e8d2bba8",
    true
   ],
   "HW_Pins_JawCrank2": [
-   "50443ba4a2f597ea",
+   "cfaa00b23a93d2a5",
    true
   ],
   "HW_Pins_SmileUp": [
@@ -1918,10 +1906,10 @@
  "HW_Pins_Base#s": 1.2,
  "HW_Pins_Base#pol": true,
  "HW_Pins_Jaw": {
-  "bodies_final": 5,
+  "bodies_final": 3,
   "safe": false
  },
- "HW_Pins_Jaw#s": 0.6,
+ "HW_Pins_Jaw#s": 0.9,
  "HW_Pins_Jaw#pol": true,
  "HW_Pins_EyeFrame_L": {
   "bodies_final": 3,
@@ -1957,7 +1945,7 @@
   "bodies_final": 1,
   "safe": false
  },
- "HW_Pins_LidUp#s": 0.7,
+ "HW_Pins_LidUp#s": 0.3,
  "HW_Pins_LidUp#pol": true,
  "HW_Pins_LidLow_L": {
   "bodies_final": 1,
@@ -1967,17 +1955,17 @@
   "bodies_final": 1,
   "safe": false
  },
- "HW_Pins_LidLow#s": 0.7,
+ "HW_Pins_LidLow#s": 0.3,
  "HW_Pins_LidLow#pol": true,
  "HW_Pins_LidUpArm_L": {
-  "bodies_final": 1,
+  "bodies_final": 2,
   "safe": false
  },
  "HW_Pins_LidUpArm_R": {
-  "bodies_final": 1,
+  "bodies_final": 2,
   "safe": false
  },
- "HW_Pins_LidUpArm#s": 0.7,
+ "HW_Pins_LidUpArm#s": 0.4,
  "HW_Pins_LidUpArm#pol": true,
  "HW_Pins_LidLowArm_L": {
   "bodies_final": 1,
@@ -2017,13 +2005,13 @@
   "bodies_final": 1,
   "safe": false
  },
- "HW_Pins_JawCrank#s": 0.4,
+ "HW_Pins_JawCrank#s": 0.1,
  "HW_Pins_JawCrank#pol": true,
  "HW_Pins_JawCrank2": {
   "bodies_final": 1,
   "safe": false
  },
- "HW_Pins_JawCrank2#s": 0.3,
+ "HW_Pins_JawCrank2#s": 0.2,
  "HW_Pins_JawCrank2#pol": true,
  "HW_Pins_SmileUp_L": {
   "bodies_final": 1,
@@ -2196,5 +2184,16 @@
  "SmileDrive#pol": true,
  "_failed": {
   "NoseTip": "Traceback (most recent call last):\n  File \"<string>\", line 76, in rebuild_changed\n  File \"<string>\", line 107, in build_next\n  File \"<string>\", line 337, in build_part\n  File \"<string>\", line 316, in _post_solids\n  File \"<string>\", line 122, in run_op\nValueError: max() iterable argument is empty\n"
- }
+ },
+ "JawCrank#pol": true,
+ "JawLink#pol": true,
+ "JawCrank2#pol": true,
+ "JawLink2#pol": true,
+ "EyeFrame#pol": true,
+ "Servo_lid_up#pol": true,
+ "LidUp#pol": true,
+ "LidLow#pol": true,
+ "LidUpRod#pol": true,
+ "LidLowRod#pol": true,
+ "LidUpArm#pol": true
 }

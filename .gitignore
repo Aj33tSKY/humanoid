@@ -43,3 +43,9 @@ humanoid-head/headv3/out/gen/gen_plates.blend
 humanoid-head/headv3/out/blender/fit_map.blend
 humanoid-head/headv3/out/*_done.txt
 humanoid-head/headv3/out/nt_dbg.json
+
+# print files sorted by order (hard links of out/print/skeleton + plates)
+humanoid-head/headv3/out/print/by_order/
+# lid search caches (regenerate with blender/lid_cache.py)
+humanoid-head/headv3/out/gen/lid_tris.npz
+humanoid-head/headv3/out/gen/lid_vox.npz

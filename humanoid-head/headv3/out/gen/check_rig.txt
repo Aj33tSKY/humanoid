@@ -1,11 +1,10 @@
-CLEARANCE pairs under 1.0 mm: 9
+CLEARANCE pairs under 1.0 mm: 8
    ['GP_BrowC', 'BrowSlider_L', 0.53, 'angry', [45.2, 67.2, 42.5, 2.1]]
    ['GP_BrowC', 'BrowSlider_R', 0.53, 'rest', [-47.0, 73.4, -42.5, -0.3]]
    ['GP_LipLow_L', 'GP_LipUp_L', 0.76, 'lip_up_lo', [15.9, -95.3, 20.4, 31.6]]
    ['GP_LipUp_L', 'GP_SmileLow_L', 0.33, 'angry', [13.3, -75.7, 18.7, 39.2]]
-   ['GP_NoseBridge', 'GP_SmileUp_L', 0.31, 'grid4', [10.4, -30.1, 14.9, 40.8]]
+   ['GP_NoseBridge', 'GP_SmileUp_L', 0.42, 'grid4', [10.2, -28.9, 14.6, 40.8]]
    ['GP_SmileUp_L', 'GP_Zygoma_L', 0.49, 'grid4', [75.8, -69.2, 78.1, -20.2]]
-   ['GP_UnderEye_L', 'LidLowRod_L', 0.9, 'grid8', [30.3, -24.2, 32.8, 16.0]]
    ['GP_Zygoma_L', 'Cheek_L', 0.63, 'rest', [71.8, -25.5, 74.1, -15.7]]
    ['GP_Zygoma_L', 'Cortex', 0.84, 'angry', [87.4, -9.9, 84.9, -36.2]]
 Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:30:48)

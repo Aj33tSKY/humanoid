@@ -329,16 +329,16 @@
   "node": 49,
   "part": "NoseTip",
   "plate": "NoseTip",
-  "back": -0.0,
+  "back": 0.1,
   "front": 4.0,
-  "nearest": 0.0
+  "nearest": 0.1
  },
  {
   "node": 50,
   "part": "NoseBridge",
   "plate": "NoseBridge",
-  "back": 0.0,
+  "back": 0.4,
   "front": 4.0,
-  "nearest": 0.0
+  "nearest": 0.4
  }
 ]

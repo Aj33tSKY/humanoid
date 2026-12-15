@@ -28,7 +28,7 @@ def variants():
 
 KINDS = [(hw.PIN_FIX, 'pin-glue'), (hw.PIN_RUN, 'pin-run'), (hw.M2_PILOT, 'm2-pilot'), (hw.M3_CLR, 'm3-clr'), (hw.INS_D, 'insert'),
          (hw.M3_CB_D, 'm3-cb'), (hw.ROD_PRESS, 'rod-press'), (hw.ROD_SLIDE, 'rod-slide'), (hw.M3_TF_PILOT, 'm3-tf'), (3.15, 'bushing(old)'), (1.5, 'horn-screw'),
-         (2.6, 'horn-centre'), (4.5, 'horn-driver'), (6.0, 'driver'), (8.0, 'tool'), (2.2, 'm2-clr')]
+         (2.6, 'horn-centre'), (4.5, 'horn-driver'), (6.0, 'driver'), (8.0, 'tool'), (2.2, 'm2-clr'), (hw.BRG_OD, 'bearing')]
 def kind(d, node=False):
     if node: return 'node'
     for v, k in KINDS:
@@ -42,7 +42,8 @@ def hole_list(ops):
         w = unit(cross(o['u'], o['v']))
         for a, b, d in o['pts']:
             c = add(o['o'], add(mul(o['u'], a), mul(o['v'], b)))
-            out.append(dict(p0=add(c, mul(w, o['t'][0])), p1=add(c, mul(w, o['t'][1])), w=w, d=d, k=kind(d, o.get('node', False)), tag=o.get('pin')))
+            k_ = ('pin-glue' if abs(d - hw.PIN3_FIX) < 0.03 else 'pin-run') if o.get('pin') == 'p3' else kind(d, o.get('node', False))      # 3 mm heavy pivots: by tag (3.0 is also the guide-rod press bore)
+            out.append(dict(p0=add(c, mul(w, o['t'][0])), p1=add(c, mul(w, o['t'][1])), w=w, d=d, k=k_, tag=o.get('pin')))
     return out
 
 def nodes(ops):
@@ -355,7 +356,7 @@ if __name__ == '__main__':
                 if end == 'lo': a_ = tip if dot(sub(a_, tip), dd) > 0 else a_
                 else: b_ = tip if dot(sub(tip, b_), dd) > 0 else b_
                 WASH[g].append([w0, w1, 0.3, 'washer'])
-        by[g].append([a_, b_, round(norm(sub(b_, a_)), 1)])
+        by[g].append([a_, b_, round(norm(sub(b_, a_)), 1)] + (['p3'] if p.get('tag') == 'p3' else []))
     for g, L in WASH.items(): by[g] += L
     json.dump(by, open(os.path.join(HERE, 'out', 'pins.json'), 'w'), indent=1)
     json.dump(dict(findings=F, pins=pins), open(os.path.join(HERE, 'out', 'drc.json'), 'w'), indent=1)

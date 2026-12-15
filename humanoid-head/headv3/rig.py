@@ -22,12 +22,13 @@ HW = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(HW)      # fre
 # number (servo bodies + horns, pins, rods, screws, inserts, tool holes) is divided by SC here and comes out real.
 SC = 1.2
 def hwu(x): return x / SC
-for _k in ('INS_D', 'INS_L', 'INS_BOSS', 'M3_CLR', 'M3_CB_D', 'M3_CB_H', 'M2_PILOT', 'M2_CLR', 'BUSH_D', 'PIN_D', 'PIN_FIX', 'PIN_RUN',
+for _k in ('PIN3_FIX', 'PIN3_RUN', 'BRG_OD', 'BRG_W', 'BRG_SEAT', 'INS_D', 'INS_L', 'INS_BOSS', 'M3_CLR', 'M3_CB_D', 'M3_CB_H', 'M2_PILOT', 'M2_CLR', 'BUSH_D', 'PIN_D', 'PIN_FIX', 'PIN_RUN',
            'PIN_EYE_OD', 'SERVO_PILOT', 'HORN_PILOT', 'HORN_DRIVER', 'ROD_PRESS', 'ROD_SLIDE', 'WALL', 'WALL_MIN', 'MG996R_HOLES_V',
            'MG996R_HORN_PILOT', 'M3_TF_PILOT'):
     setattr(HW, _k, getattr(HW, _k) / SC)
 HW.M3_HEAD = tuple(x / SC for x in HW.M3_HEAD); HW.MG996R_HORN_R = tuple(x / SC for x in HW.MG996R_HORN_R)
 HW.TIE_SLOT = tuple(x / SC for x in HW.TIE_SLOT); HW.ARM_T = {k: v / SC for k, v in HW.ARM_T.items()}
+BUSH3, TAP3 = HW.PIN3_RUN, HW.PIN3_FIX         # heavy pivots (jaw drive): 3 mm dowel; their bores carry the pin tag 'p3'
 BUSH, TAP = HW.PIN_RUN, HW.PIN_FIX           # PIVOT STANDARD: 2 mm dowel pin. TAP = glue bore (pin fixed in this part), BUSH = running bore
 EX = L.EYE_SPACING / 2                         # 37.455
 E = (EX, 0.0, 0.0)                             # left eye centre
@@ -213,8 +214,7 @@ SERVOS = {
     'eye_pan':   ((0.0, -8.0, 3.0), (0, 0, 1), (0, -1, 0), 'core', [], []),     # pan deck plate back to the spine (core_ops)
     'eye_tilt':  ((14.0, -45.0, -26.0), (1, 0, 0), (0, -1, 0), 'core', [], [(26.0, 33.0, -8.6, 8.6)]),
     # lid servos sit behind each eye, inboard; pushrods run forward beside the eye to levers on the lids' inner ears
-    'lid_up':    ((EX - 12.5 + 5.7, -50.0, 34.0), (-1, 0, 0), (0, -1, 0), 'core', [], []),          # carried by the Core side wall (lid_wall_ops)
-    'lid_low':   ((EX - 10.0 + 4.4, -62.0, -34.0), (-1, 0, 0), (0, -1, 0), 'core', [], []),          # low: its rod passes under the tilt crossbar
+    'lid_up':    ((EX - 6.0 + 25.0 / 12.0, -60.0, 9.0), (-1, 0, 0), (0, -1, 0), 'core', [], []),          # ONE servo per eye for both lids (2026-12-15, blender/lid_fast.py): behind the eye, above the gusset
     'lip_up':    (chain_servo('lip_up'), (1, 0, 0), (0, 0, -1), 'bridge', [], [(17.0, 25.0, 0.5, 14.0)]),   # v3x: arm 6 back with the lever post   # central; bracket arm carries the lever post
     'lip_c':     (chain_servo('lip_c'), (1, 0, 0), (0, -1, 0), 'jaw', [], []),
     'gum':       ((25.0, -45.5, -110.5), (1, 0, 0), (0, -1, 0), 'jaw', [], []),          # gum servo on the jaw floor (drives the crescent foot)
@@ -327,16 +327,21 @@ UL_R, LL_R = (14.6, 15.8), (16.4, 17.6)                 # 1.5 / 3.6 off the R15.
 UL_OPEN, LL_OPEN = (50.0, 115.0), (-95.0, -45.0)
 UL_CLOSE, LL_CLOSE = -55.0, 40.0
 LID_LEVER = {'UL': 18.0, 'LL': 22.0}          # lever is part of the lid's INNER ear (between the eyes)
-UL_LEVER0, LL_LEVER0 = 130.0, -105.0          # UL lever points back, LL lever points down
+UL_LEVER0, LL_LEVER0 = 125.0, 195.0           # UL lever points up-back (outside its own shell), LL lever points back: its rod passes over the tilt crossbar
 X_UL_EAR, X_LL_EAR = (14.3, 15.8), (16.2, 17.7)        # v4: UL ear inside the LL band's pole (1.5 clear), LL ear merges with its band
-X_UL_ROD, X_LL_ROD = (17.1 - 5.7, 19.6 - 5.7), (15.0 - 4.4, 17.5 - 4.4)   # v4: moved with the ears   # |dx| inboard of the eye centre; servo arms sit just inside these
-LID_ARM = {'UL': 16.0, 'LL': 16.0}
-LID_ARM_DIR = {'UL': 240.0, 'LL': 120.0}
+X_UL_ROD, X_LL_ROD = (11.4, 13.9), (8.5, 11.0)         # |dx| inboard of the eye centre: horn arm 6.0-8.1, LL rod next to it, UL rod outside that
+LID_STROKE = -60.0                            # horn travel open -> closed; both lids close together (within 2 %)
+LID_ARM_DIR = {'UL': 120.0, 'LL': 90.0}       # the two horn pins at rest
+LID_ROD_HW, LID_LEV_HW, LID_PIN_R = 2.1, 3.0, 1.7      # half widths checked in lid_fast.py (5 mm rods, 4 mm pin spacers)
 
 def lid_geom(which):
-    S = SERVOS['lid_up' if which == 'UL' else 'lid_low'][0]
-    O2 = (S[1], S[2]); T0 = pol(O2, LID_ARM[which], LID_ARM_DIR[which])
-    P0 = pol((0, 0), LID_LEVER[which], UL_LEVER0 if which == 'UL' else LL_LEVER0)
+    """one horn, two pins: the pin radius follows from 'lever fully closed at the end of the horn stroke' (closed form)"""
+    S = SERVOS['lid_up'][0]; O2 = (S[1], S[2]); R = LID_LEVER[which]; a0 = UL_LEVER0 if which == 'UL' else LL_LEVER0
+    P0 = pol((0, 0), R, a0); P1 = pol((0, 0), R, a0 + (UL_CLOSE if which == 'UL' else LL_CLOSE))
+    e0, e1 = pol((0, 0), 1.0, LID_ARM_DIR[which]), pol((0, 0), 1.0, LID_ARM_DIR[which] + LID_STROKE)
+    A0, A1 = (O2[0] - P0[0], O2[1] - P0[1]), (O2[0] - P1[0], O2[1] - P1[1])
+    r = (A1[0] ** 2 + A1[1] ** 2 - A0[0] ** 2 - A0[1] ** 2) / (2 * (A0[0] * e0[0] + A0[1] * e0[1] - A1[0] * e1[0] - A1[1] * e1[1]))
+    T0 = (O2[0] + r * e0[0], O2[1] + r * e0[1])
     return O2, T0, P0, d2(T0, P0)
 
 # jaw four-bar (from layout)
@@ -345,10 +350,11 @@ J_S, J_A0, J_B0, J_R = L.JAW_SERVO_SHAFT, L.JAW_CRANK_PIN, L.JAW_LINK_JAW_PIN, L
 
 # ================================================================ kinematics
 def solve_lid(which, close_frac):
-    O2, T0, P0, Lr = lid_geom(which)
-    rot = math.radians((UL_CLOSE if which == 'UL' else LL_CLOSE) * close_frac)
-    P = rot2(P0, rot); T = circ_int(O2, LID_ARM[which], P, Lr, T0)
-    return rot, ang2(T, O2) - ang2(T0, O2), P, T
+    """the horn is the master: horn angle = close_frac * LID_STROKE -> lever rotation, horn angle, lever pin, horn pin"""
+    O2, T0, P0, Lr = lid_geom(which); a = math.radians(LID_STROKE * close_frac); T = rot2(T0, a, O2)
+    guess = rot2(P0, math.radians((UL_CLOSE if which == 'UL' else LL_CLOSE) * close_frac))
+    P = circ_int((0.0, 0.0), LID_LEVER[which], T, Lr, guess); rot = ang2(P, (0, 0)) - ang2(P0, (0, 0))
+    return (rot + math.pi) % (2 * math.pi) - math.pi, a, P, T
 
 def eye_R(pan, tilt):
     cp, sp, ct, st = math.cos(pan), math.sin(pan), math.cos(tilt), math.sin(tilt)
@@ -485,20 +491,21 @@ def lid_wall_ops():
     x0, x1 = LID_WALL_X
     o = [plate(YZ, LID_WALL_X, seg_rect(-100.0, -37.0, -38.0, 43.0)),
          plate(XY, (-2.0, 2.0), seg_poly([(x1 - 0.5, -37.0), (EX + SIDE_BAR[1], -37.0), (EX + SIDE_BAR[1], -44.0), (x1 - 0.5, -80.0)]))]   # gusset: outer side bar
-    for n in ('lid_up', 'lid_low'):
-        S, w, u, v = servo_frame(n); k = MICRO; a0, a1 = -k['shaft_off'], k['L'] - k['shaft_off']; e = (k['ear_span'] - k['L']) / 2
-        y, z, hw_ = S[1], S[2], k['W'] / 2 + 0.3                     # YZ frame: (a, b) = (y, z), t = x; servo u = -y
-        o.append(plate(YZ, (x0 - 0.1, 38.0), seg_rect(y - a1 - 0.3, y - a0 + 0.3, z - hw_, z + hw_), cut=True))
-        xe = S[0] - k['ear_w'][1]                                    # ear plane (servo w = -x): ears must not sink into the wall
-        if xe < x1: o.append(plate(YZ, (xe, 38.0), seg_rect(y - a1 - e - 0.3, y - a0 + e + 0.3, z - hw_, z + hw_), cut=True))
-    o.append(plate(YZ, LID_WALL_X, seg_rect(-90.0, -50.0, -18.0, 18.0), cut=True))      # lightening window
-    for z in (24.0, -24.0): o += HW.tie_slots(YZ, LID_WALL_X, (-95.0, z), along=(0.0, 1.0))   # lid servo leads -> spine
+    S, w, u, v = servo_frame('lid_up'); k = MICRO; a0, a1 = -k['shaft_off'], k['L'] - k['shaft_off']; e = (k['ear_span'] - k['L']) / 2
+    y, z, hw_ = S[1], S[2], k['W'] / 2 + 0.3                         # YZ frame: (a, b) = (y, z), t = x; servo u = -y
+    # the servo's bracket plate (bracket_ops) stands outboard of the wall: two ribs tie it back
+    for ya in ((y - a0 + e + 6.0, y - a0 + e + 9.0), (y - a1 - e - 9.0, y - a1 - e - 6.0)):
+        o.append(plate(XZ, ya, seg_rect(z - hw_ - 2.2, z + hw_ + 2.2, x1 - 3.0, S[0] - k['ear_w'][1])))
+    o.append(plate(YZ, (x0 - 0.1, 38.0), seg_rect(y - a1 - 0.3, y - a0 + 0.3, z - hw_, z + hw_), cut=True))        # body + horn through the wall
+    o.append(plate(YZ, (EX - 8.6, EX - 5.5), seg_circle((y, z), 20.2), cut=True))                                   # recess: the two-pin horn arm swings inside the wall's inboard face
+    o.append(plate(YZ, LID_WALL_X, seg_rect(-90.0, -50.0, -18.0, -4.0), cut=True))      # lightening window (below the servo)
+    for zz in (24.0, -24.0): o += HW.tie_slots(YZ, LID_WALL_X, (-95.0, zz), along=(0.0, 1.0))   # servo lead -> spine
     o.append(plate(YZ, (x0 - 0.1, x1 + 0.1), seg_rect(-56.0, -36.5, -15.5, -5.5), cut=True))   # tilt crossbar + rod swing (tilt +-20)
     return o
 
 def pan_web_ops():
     """pan deck (plate under the pan servo ears) runs straight back to the spine front; a web plate carries the nose bracket"""
-    return [plate(XY, (-6.0, -2.5), seg_rect(-5.5, 5.5, -76.0, -26.2)),          # clear of the eye-frame crossbar ends; v4: 0.4 behind the pan servo ear tips
+    return [plate(XY, (-6.0, -2.5), seg_rect(-5.5, 5.5, -76.0, -27.0)),          # clear of the eye-frame crossbar ends; 1.4 mm behind the pan servo ear tips (the corner fillet there is ~0.9: at 0.4 it bit the ear)
             plate(XY, (-6.1, -5.0), seg_rect(-5.6, 5.6, -51.0, -39.0), cut=True),   # 1 mm relief over the tilt crossbar (0.9 clear at rest)
             plate(YZ, (-8.8, -5.8), seg_rect(7.0 + DFH, 15.0 + DFH, -7.3, 25.0))]
 
@@ -918,6 +925,7 @@ def gum_ops():
     M = pts[5]; xm = (M[0] - 1.25 - 2.5, M[0] - 1.25)
     # v4i: gum panel node removed (the under-jaw plate it carried is gone)
     o += [plate(YZ, (GUM_XF[1], GUM_XF[1] + 1.5), seg_circle(B, 5.0), cut=True)]   # v4: foot face flush with its boss (pin washer seats on it)
+    o += [plate(YZ, (GUM_XEC[0] - 1.5, GUM_XEC[0]), seg_circle(T, 3.2), cut=True)]   # elbow face flush with its boss: the bar's slanted tail stood 0.3 proud under the pin's push-on washer
     return o + [holes(YZ, _ho(GUM_XF), [B + (BUSH,)]), holes(YZ, (GUM_XEC[0] - 0.1, GUM_XEU[0] - 0.2), [T + (BUSH,)])]   # elbow bore runs through the bar's tail
 
 GU_DROP = 1.8
@@ -1150,11 +1158,11 @@ def lid_ops(which):
         o.append(plate(YZ, xs, seg_circle((0, 0), re)))                      # ear disc: merges with the band near its pole
     P0 = lid_geom(which)[2]; xi = (EX - xe[1], EX - xe[0])
     xr = X_UL_ROD if UL else X_LL_ROD; xg = (xi[0] - 0.1, max(xi[1], EX - xr[1] - 0.5) + 0.1)
-    o += [plate(YZ, xi, seg_stadium((0, 0), re, P0, 3.5)),                  # drive lever on the inner ear
+    o += [plate(YZ, xi, seg_stadium((0, 0), re, P0, LID_LEV_HW)),           # drive lever on the inner ear
           holes(YZ, xg, [(P0[0], P0[1], TAP)]),
           holes(YZ, (EX - xe[1] - (0.1 if UL else 0.5), EX - xe[0] + 0.1), [(0, 0, BUSH)]),          # inner ends flush: the lid pins stop short of the eye
           holes(YZ, (EX + xe[0] - 0.1, EX + xe[1] + (0.1 if UL else 0.5)), [(0, 0, BUSH)])]
-    if xg[1] > xi[1] + 0.2: o.insert(-3, plate(YZ, (xi[1] - 0.2, xg[1] - 0.1), seg_circle(P0, 3.0)))   # spacer to the rod (0.5 gap)
+    if xg[1] > xi[1] + 0.2: o.insert(-3, plate(YZ, (xi[1] - 0.2, xg[1] - 0.1), seg_circle(P0, 3.0 if UL else LID_PIN_R)))   # spacer to the rod (0.5 gap)
     if UL:                                          # spot faces: the shell stands 0.7 proud of the ear near the pole -> cut it flat
         o += [plate(YZ, (EX + xe[1], EX + xe[1] + 2.0), seg_circle((0, 0), re + 0.3), cut=True),   # so each ear seats flat
               plate(YZ, (EX - xe[1] - 2.0, EX - xe[1]), seg_circle((0, 0), re + 0.3), cut=True)]    # on the lower lid's ear
@@ -1163,13 +1171,15 @@ def lid_ops(which):
 def lid_rod_ops(which):
     O2, T0, P0, Lr = lid_geom(which); xr = X_UL_ROD if which == 'UL' else X_LL_ROD
     xs = (EX - xr[1], EX - xr[0])
-    return [plate(YZ, xs, seg_stadium(P0, 3.5, T0, 3.5)),
+    return [plate(YZ, xs, seg_stadium(P0, LID_ROD_HW, T0, LID_ROD_HW)),
             holes(YZ, (xs[0] - 0.1, xs[1] + 0.1), [(P0[0], P0[1], BUSH), (T0[0], T0[1], BUSH)])]
 
-def lid_arm_ops(which):
-    name = 'lid_up' if which == 'UL' else 'lid_low'
-    fr, t, S2 = arm_frame(name); T0 = lid_geom(which)[1]
-    return [plate(fr, t, seg_stadium(S2, HORN_R, T0, 3.5)), holes(fr, t, horn_holes(S2, T0) + [(T0[0], T0[1], TAP)])]
+def lid_arm_ops():
+    """two-pin horn arm: one lobe per lid; the UL pin carries a spacer through the LL rod's layer"""
+    fr, t, S2 = arm_frame('lid_up'); TU, TL = lid_geom('UL')[1], lid_geom('LL')[1]; xs = (EX - X_UL_ROD[0] + 0.4, t[0] + 0.1)
+    return [plate(fr, t, seg_stadium(S2, HORN_R, TU, LID_LEV_HW)), plate(fr, t, seg_stadium(S2, HORN_R, TL, LID_LEV_HW)),
+            plate(YZ, xs, seg_circle(TU, LID_PIN_R)),
+            holes(fr, t, horn_holes(S2, TU) + [(TL[0], TL[1], TAP)]), holes(YZ, (xs[0] - 0.1, t[1] + 0.1), [(TU[0], TU[1], TAP)])]
 
 def direct_arm_ops(name):
     fr, t, S2 = arm_frame(name); A = ANCHORS[name]
@@ -1208,7 +1218,9 @@ def coupon_ops():
     an MG90S window and an MG996R window. Ladders run small -> large from the notched corner (x = 0, y = 0).
     Row 1 (y 5):  1.80 .. 2.50  -> Ø2 dowel: glue bore (PIN_FIX) = snug push, running bore (PIN_RUN) = turns freely
     Row 2 (y 13): 2.80 .. 3.50  -> Ø3 rod: press seat (ROD_PRESS) and carriage bore (ROD_SLIDE)
-    Row 3 (y 22): M3 insert 3.9 .. 4.3 | M3 clearance 3.4 | horn-screw driver 4.5 | servo pilots 1.5 / 1.7 / 1.8"""
+    Row 3 (y 22): M3 insert 3.9 .. 4.3 | M3 clearance 3.4 | horn-screw driver 4.5 | servo pilots 1.5 / 1.7 / 1.8
+    Row 2 also sizes the 3 mm jaw dowels (PIN3_FIX glue / PIN3_RUN running).
+    Far strip (4.8 thick = the jaw wall): F693ZZ bearing bores 7.90 .. 8.15 in 0.05 steps -> BRG_OD = firm thumb press, flange seats flat"""
     k, B = MICRO_MM, BIG_MM; W = 80.0; y1 = 30.0; y2 = y1 + 26.0    # REAL mm: the coupon is built unscaled
     o = [plate(XY, (0.0, 5.0), seg_rect(0.0, W, 0.0, y1)),                                          # ladders, 5 thick
          plate(XY, (0.0, 3.0), seg_rect(0.0, W, y1, y2)),                                           # MG90S window, 3 thick
@@ -1221,6 +1233,8 @@ def coupon_ops():
     for xa in (W / 2 - B['L'] / 2 - e / 2, W / 2 + B['L'] / 2 + e / 2):
         for i, dy in enumerate((-5.0, 5.0)): o += [holes(XY, (-0.1, 5.1), [(xa, y2 + 13.0 + dy, (2.4, 2.5, 2.6, 2.7)[i + 2 * (xa > W / 2)])])]   # M3 thread-forming pilots
     lad = lambda a: [round(a + 0.05 * i, 2) for i in range(15)]
+    y3 = y2 + 26.0
+    o += [plate(XY, (0.0, 4.8), seg_rect(0.0, W, y3, y3 + 14.0)), holes(XY, (-0.1, 4.9), [(10.0 + 12.0 * i, y3 + 7.0, round(7.90 + 0.05 * i, 2)) for i in range(6)])]
     o += [holes(XY, (-0.1, 5.1), [(5.0 + 5.0 * i, 5.0, d) for i, d in enumerate(lad(1.80))]),
           holes(XY, (-0.1, 5.1), [(5.0 + 5.0 * i, 13.0, d) for i, d in enumerate(lad(2.80))]),
           holes(XY, (-0.1, 5.1), [(6.0 + 8.0 * i, 22.5, d) for i, d in enumerate((3.9, 4.0, 4.1, 4.2, 4.3, 3.4, 4.5, 1.5, 1.7, 1.8))])]
@@ -1236,7 +1250,7 @@ def _parts_model():
             P('TiltCrank', tilt_crank_ops(), 'C'), P('TiltRod', tilt_rod_ops(), color=(90, 90, 90)),
             P('LidUp', lid_ops('UL'), color=(230, 200, 170)), P('LidLow', lid_ops('LL'), color=(230, 200, 170)),
             P('LidUpRod', lid_rod_ops('UL')), P('LidLowRod', lid_rod_ops('LL')),
-            P('LidUpArm', lid_arm_ops('UL')), P('LidLowArm', lid_arm_ops('LL'))]
+            P('LidUpArm', lid_arm_ops())]
     for c, C in CHAINS.items():
         out += [P(C['name'] + 'Arm', chain_arm_ops(c), C['side']), P(C['name'] + 'Rod', chain_rod_ops(c), C['side']),
                 P(C['name'] + 'Lever', chain_lever_ops(c), C['side'], color=(235, 235, 230))]
@@ -1317,7 +1331,7 @@ def parts():
     if os.path.exists(pf):
         for g, L_ in json.load(open(pf)).items():
             base = g[:-2] if g[-2:] in ('_L', '_R') else g
-            out.append(P('HW_Pins_' + base, [cyl(tuple(e[0]), tuple(e[1]), 2.75 if len(e) > 3 else HW.PIN_D * SC / 2) for e in L_], 'L' if g[-2:] == '_L' else 'C', color=(160, 160, 165)))   # pins + push-on washers (OD 5.5)
+            out.append(P('HW_Pins_' + base, [cyl(tuple(e[0]), tuple(e[1]), 2.75 if e[3:] == ['washer'] else 1.5 if e[3:] == ['p3'] else HW.PIN_D * SC / 2) for e in L_], 'L' if g[-2:] == '_L' else 'C', color=(160, 160, 165)))   # pins + push-on washers (OD 5.5)
     return out
 
 def servo_frame_mm(name):
@@ -1425,8 +1439,8 @@ def jaw_ops():
     def wall(J):                                       # tall side plate: hinge at the top-back, drive lug, down to the floor and chin
         return [plate(YZ, JAW_SIDE_X, seg_hull([H, J, (-48.0, -108.0), (-44.0, -116.0), (JAW_REAR_Y[0] + 5.0, -116.0)], 6.0)),   # v4h: front corner 10 further back: the gum-arm jaw plate sweeps across here   # v4: front corner 18 back (chin narrows)
                 cyl((LUG_X[0], J[0], J[1]), (JAW_SIDE_X[0] + 0.5, J[0], J[1]), 4.5),            # lug boss: link pin glued here
-                HW.through(YZ, (LUG_X[0], JAW_SIDE_X[1]), [J + (TAP,)]),
-                HW.through(YZ, JAW_SIDE_X, [H + (TAP,)]),                                       # hinge pin glued in the wall, runs in the hanger
+                tag(HW.through(YZ, (LUG_X[0], JAW_SIDE_X[1]), [J + (TAP3,)]), 'p3'),            # 3 mm link pin glued here
+                HW.through(YZ, JAW_SIDE_X, [H + (HW.BRG_OD,)]),                                 # hinge: F693ZZ bearing pressed in from the outer face (flange outside), M3 axle into the hanger
                 HW.through(YZ, JAW_SIDE_X, [GUM_S[1:] + (hwu(6.0),)]),                          # driver access to the gum horn screw
                 *face_node((JAW_SIDE_X[1],) + JAW_SIDE_NODE, (1.0, 0.0, 0.0))]                  # jaw-side plate (mandible body)
     side = wall(JAW_J0) + [mirror_op(q) for q in wall(JAW_J0B)]
@@ -1452,20 +1466,22 @@ def jaw_crank_ops(right=False):
     G, C = (JAW_GB, JAW_C0B) if right else (JAW_G, JAW_C0); a = math.degrees(ang2(C, G))
     hs = pol(G, HW.MG996R_HORN_R[0], a + 180.0)
     o = [plate(YZ, CRANK_X, seg_circle(G, 8.0)), plate(YZ, CRANK_X, seg_stadium(hs, 4.0, C, 5.0)),
-         HW.through(YZ, CRANK_X, [G + (HW.HORN_DRIVER + 0.5,), hs + (HW.MG996R_HORN_PILOT,), C + (TAP,)])]
+         HW.through(YZ, CRANK_X, [G + (HW.HORN_DRIVER + 0.5,), hs + (HW.MG996R_HORN_PILOT,)]), tag(HW.through(YZ, CRANK_X, [C + (TAP3,)]), 'p3')]
     return [mirror_op(q) for q in o] if right else o
 
 def jaw_link_ops(right=False):
     C, J = (JAW_C0B, JAW_J0B) if right else (JAW_C0, JAW_J0)
-    o = [plate(YZ, LINK_X, seg_stadium(C, 3.5, J, 3.5)), HW.through(YZ, LINK_X, [C + (BUSH,), J + (BUSH,)])]
+    o = [plate(YZ, LINK_X, seg_stadium(C, 4.0, J, 4.0)), tag(HW.through(YZ, LINK_X, [C + (BUSH3,), J + (BUSH3,)]), 'p3')]      # 3 mm pins: 9.6 mm wide link
     return [mirror_op(q) for q in o] if right else o
 
 def jaw_hanger_ops():
     """left ground hanger from the bridge down to the hinge, bearing boss inboard (pin runs here)"""
-    H = JAW_H
+    H = JAW_H; xs = JAW_SIDE_X[1] - HW.BRG_W                  # inner face of the bearing (its outer face is flush with the wall's outside)
     return [plate(YZ, HANGER_X, seg_stadium((H[0], BRIDGE_TOP - 7.0), 7.0, H, 7.0)),
             cyl((HANGER_BOSS, H[0], H[1]), (HANGER_X[0] + 0.5, H[0], H[1]), 4.0),
-            HW.through(YZ, (HANGER_BOSS, HANGER_X[1]), [H + (BUSH,)])]
+            cyl((HANGER_X[1] - 0.5, H[0], H[1]), (xs, H[0], H[1]), HW.BRG_SEAT / 2),                 # seat ring: the M3 axle clamps the bearing's inner race onto it
+            *HW.insert((HANGER_BOSS, H[0], H[1]), (-1.0, 0.0, 0.0)),                                 # insert from the inboard boss face: the axle pulls it INTO the plastic
+            *HW.bolt((xs, H[0], H[1]), (1.0, 0.0, 0.0), xs - HANGER_BOSS - HW.INS_L, cb=False)]
 
 def jaw_mount_ops():
     """ground: bridge plate under the skull block, every bridge-mounted bracket, idler plates, the upper-lip lever post"""
@@ -1551,7 +1567,7 @@ def _poses_model(st):
         rot, a, Pp, Tt = solve_lid(w, s['blink'])
         O2, T0, P0, _ = lid_geom(w)
         both('Lid' + nm, X(rot, (0.0, 0.0)))
-        both(f'Lid{nm}Arm', X(a, O2))
+        if w == 'UL': both('LidUpArm', X(a, O2))
         both(f'Lid{nm}Rod', planar(P0, T0, Pp, Tt))
     # direct arms
     for n, nm in (('brow', 'Brow'), ('brow_c', 'BrowC'), ('nose', 'Nose')):

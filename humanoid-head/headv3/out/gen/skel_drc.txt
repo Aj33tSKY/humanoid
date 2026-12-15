@@ -1,2 +1,2 @@
-HIT PAIRS 48
+HIT PAIRS 45
 NEW vs baseline 0
