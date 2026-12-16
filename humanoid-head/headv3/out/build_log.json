@@ -1479,124 +1479,124 @@
    true
   ],
   "HW_Pins_Base": [
-   "c3b4766de24aca3c",
-   true
+   "11b8cd2082d5e627",
+   false
   ],
   "HW_Pins_Jaw": [
-   "0a0ddf3d9b191d43",
-   true
+   "3441161e26c8e211",
+   false
   ],
   "HW_Pins_EyeFrame": [
    "794909967776720f",
    true
   ],
   "HW_Pins_TieBar": [
-   "c1f98ff6a921feec",
-   true
+   "4619cc7924c7d55d",
+   false
   ],
   "HW_Pins_Eye": [
    "fe8bd8b54f6dcd2c",
    true
   ],
   "HW_Pins_LidUp": [
-   "46deed5b8ee00e43",
-   true
+   "f74f00eab6c53468",
+   false
   ],
   "HW_Pins_LidLow": [
-   "075a1cceca38d436",
-   true
+   "7991f926774837d3",
+   false
   ],
   "HW_Pins_LidUpArm": [
-   "c25bedc6c06115b3",
-   true
+   "94980fbd8d566593",
+   false
   ],
   "HW_Pins_LipUpArm": [
    "e0dc3023bc8a1aa4",
    true
   ],
   "HW_Pins_LipUpLever": [
-   "545c4333d5cc8199",
-   true
+   "c1ef090fc1d77566",
+   false
   ],
   "HW_Pins_LipCArm": [
-   "372e5d4aa1c6f290",
-   true
+   "62ab659fa738f39f",
+   false
   ],
   "HW_Pins_LipCLever": [
-   "bd0c013a8228d673",
-   true
+   "cc1cbec4e3d86f9c",
+   false
   ],
   "HW_Pins_JawCrank": [
-   "8fec54ce679b6e17",
-   true
+   "36d285304240bba5",
+   false
   ],
   "HW_Pins_JawCrank2": [
-   "fd367a261d1d2240",
-   true
+   "bc2c18ac2d27669c",
+   false
   ],
   "HW_Pins_SmileUp": [
-   "ef11985943eb4a0b",
-   true
+   "d1f32e35b09b9b9f",
+   false
   ],
   "HW_Pins_NoseSlider": [
-   "2764aecc444341c9",
-   true
+   "c61277dd662c1afd",
+   false
   ],
   "HW_Pins_SmileLow": [
-   "0e2993c4527492a5",
-   true
+   "b0564ae2e9d5a5c1",
+   false
   ],
   "HW_Pins_GumArm": [
-   "7f41599e5ee84583",
-   true
+   "0c35bd5328987dc4",
+   false
   ],
   "HW_Pins_GumUpper": [
-   "44e42fac1b98efd9",
-   true
+   "3b8bf76ef2fa11c4",
+   false
   ],
   "HW_Pins_SmileArm": [
-   "cff93f7084112f8f",
-   true
+   "a04a6ab95403ff26",
+   false
   ],
   "HW_Pins_BrowArm": [
-   "9530eb25882f7287",
-   true
+   "f5bb7bf0cd8a1336",
+   false
   ],
   "HW_Pins_BrowLink": [
-   "296906199394cd7e",
-   true
+   "6eae99f2464baeb3",
+   false
   ],
   "HW_Pins_BrowSlider": [
-   "2061f79626290a91",
-   true
+   "e6156d928021769c",
+   false
   ],
   "HW_Pins_BrowCArm": [
    "a54e9178e33c3e0d",
    true
   ],
   "HW_Pins_BrowCLink": [
-   "3f8d9069e8139c6b",
-   true
+   "0a51c1eccf9425fc",
+   false
   ],
   "HW_Pins_BrowCSlider": [
-   "3469925542a5848d",
-   true
+   "7b8497a90037ca60",
+   false
   ],
   "HW_Pins_NoseArm": [
-   "b2ab983e5836da5c",
-   true
+   "a153cdd8978650c7",
+   false
   ],
   "HW_Pins_NoseLink": [
-   "78498a4c1dab08b5",
-   true
+   "bc42819e3bf105ab",
+   false
   ],
   "HW_Pins_Eyebrow": [
    "aa7d24090d76a110",
    true
   ],
   "HW_Pins_NoseTip": [
-   "76229eb56794f481",
-   true
+   "481b98b576de4f92",
+   false
   ],
   "Cortex": [
    "befad67cab831ff1",
@@ -1903,14 +1903,14 @@
   "bodies_final": 2,
   "safe": false
  },
- "HW_Pins_Base#s": 1.2,
- "HW_Pins_Base#pol": true,
+ "HW_Pins_Base#s": 1.0,
+ "HW_Pins_Base#pol": false,
  "HW_Pins_Jaw": {
   "bodies_final": 3,
   "safe": false
  },
- "HW_Pins_Jaw#s": 0.3,
- "HW_Pins_Jaw#pol": true,
+ "HW_Pins_Jaw#s": 0.4,
+ "HW_Pins_Jaw#pol": false,
  "HW_Pins_EyeFrame_L": {
   "bodies_final": 3,
   "safe": false
@@ -1925,8 +1925,8 @@
   "bodies_final": 3,
   "safe": false
  },
- "HW_Pins_TieBar#s": 0.4,
- "HW_Pins_TieBar#pol": true,
+ "HW_Pins_TieBar#s": 0.6,
+ "HW_Pins_TieBar#pol": false,
  "HW_Pins_Eye_L": {
   "bodies_final": 4,
   "safe": false
@@ -1945,8 +1945,8 @@
   "bodies_final": 1,
   "safe": false
  },
- "HW_Pins_LidUp#s": 0.3,
- "HW_Pins_LidUp#pol": true,
+ "HW_Pins_LidUp#s": 0.4,
+ "HW_Pins_LidUp#pol": false,
  "HW_Pins_LidLow_L": {
   "bodies_final": 1,
   "safe": false
@@ -1955,8 +1955,8 @@
   "bodies_final": 1,
   "safe": false
  },
- "HW_Pins_LidLow#s": 0.3,
- "HW_Pins_LidLow#pol": true,
+ "HW_Pins_LidLow#s": 0.4,
+ "HW_Pins_LidLow#pol": false,
  "HW_Pins_LidUpArm_L": {
   "bodies_final": 2,
   "safe": false
@@ -1965,8 +1965,8 @@
   "bodies_final": 2,
   "safe": false
  },
- "HW_Pins_LidUpArm#s": 0.4,
- "HW_Pins_LidUpArm#pol": true,
+ "HW_Pins_LidUpArm#s": 0.6,
+ "HW_Pins_LidUpArm#pol": false,
  "HW_Pins_LidLowArm_L": {
   "bodies_final": 1,
   "safe": false
@@ -1987,32 +1987,32 @@
   "bodies_final": 1,
   "safe": false
  },
- "HW_Pins_LipUpLever#s": 0.3,
- "HW_Pins_LipUpLever#pol": true,
+ "HW_Pins_LipUpLever#s": 0.2,
+ "HW_Pins_LipUpLever#pol": false,
  "HW_Pins_LipCArm": {
   "bodies_final": 1,
   "safe": false
  },
- "HW_Pins_LipCArm#s": 0.4,
- "HW_Pins_LipCArm#pol": true,
+ "HW_Pins_LipCArm#s": 0.3,
+ "HW_Pins_LipCArm#pol": false,
  "HW_Pins_LipCLever": {
   "bodies_final": 1,
   "safe": false
  },
- "HW_Pins_LipCLever#s": 0.3,
- "HW_Pins_LipCLever#pol": true,
+ "HW_Pins_LipCLever#s": 0.2,
+ "HW_Pins_LipCLever#pol": false,
  "HW_Pins_JawCrank": {
   "bodies_final": 1,
   "safe": false
  },
  "HW_Pins_JawCrank#s": 0.1,
- "HW_Pins_JawCrank#pol": true,
+ "HW_Pins_JawCrank#pol": false,
  "HW_Pins_JawCrank2": {
   "bodies_final": 1,
   "safe": false
  },
- "HW_Pins_JawCrank2#s": 0.4,
- "HW_Pins_JawCrank2#pol": true,
+ "HW_Pins_JawCrank2#s": 0.2,
+ "HW_Pins_JawCrank2#pol": false,
  "HW_Pins_SmileUp_L": {
   "bodies_final": 1,
   "safe": false
@@ -2021,14 +2021,14 @@
   "bodies_final": 1,
   "safe": false
  },
- "HW_Pins_SmileUp#s": 0.7,
- "HW_Pins_SmileUp#pol": true,
+ "HW_Pins_SmileUp#s": 0.5,
+ "HW_Pins_SmileUp#pol": false,
  "HW_Pins_NoseSlider": {
   "bodies_final": 5,
   "safe": false
  },
- "HW_Pins_NoseSlider#s": 0.8,
- "HW_Pins_NoseSlider#pol": true,
+ "HW_Pins_NoseSlider#s": 0.5,
+ "HW_Pins_NoseSlider#pol": false,
  "HW_Pins_SmileLow_L": {
   "bodies_final": 1,
   "safe": false
@@ -2037,8 +2037,8 @@
   "bodies_final": 1,
   "safe": false
  },
- "HW_Pins_SmileLow#s": 0.6,
- "HW_Pins_SmileLow#pol": true,
+ "HW_Pins_SmileLow#s": 0.5,
+ "HW_Pins_SmileLow#pol": false,
  "HW_Pins_GumArm_L": {
   "bodies_final": 1,
   "safe": false
@@ -2047,8 +2047,8 @@
   "bodies_final": 1,
   "safe": false
  },
- "HW_Pins_GumArm#s": 0.7,
- "HW_Pins_GumArm#pol": true,
+ "HW_Pins_GumArm#s": 0.6,
+ "HW_Pins_GumArm#pol": false,
  "HW_Pins_GumUpper_L": {
   "bodies_final": 1,
   "safe": false
@@ -2057,8 +2057,8 @@
   "bodies_final": 1,
   "safe": false
  },
- "HW_Pins_GumUpper#s": 0.7,
- "HW_Pins_GumUpper#pol": true,
+ "HW_Pins_GumUpper#s": 0.5,
+ "HW_Pins_GumUpper#pol": false,
  "HW_Pins_SmileArm_L": {
   "bodies_final": 1,
   "safe": false
@@ -2067,8 +2067,8 @@
   "bodies_final": 1,
   "safe": false
  },
- "HW_Pins_SmileArm#s": 0.8,
- "HW_Pins_SmileArm#pol": true,
+ "HW_Pins_SmileArm#s": 0.5,
+ "HW_Pins_SmileArm#pol": false,
  "HW_Pins_BrowArm_L": {
   "bodies_final": 1,
   "safe": false
@@ -2077,8 +2077,8 @@
   "bodies_final": 1,
   "safe": false
  },
- "HW_Pins_BrowArm#s": 0.7,
- "HW_Pins_BrowArm#pol": true,
+ "HW_Pins_BrowArm#s": 0.5,
+ "HW_Pins_BrowArm#pol": false,
  "HW_Pins_BrowLink_L": {
   "bodies_final": 1,
   "safe": false
@@ -2087,8 +2087,8 @@
   "bodies_final": 1,
   "safe": false
  },
- "HW_Pins_BrowLink#s": 0.7,
- "HW_Pins_BrowLink#pol": true,
+ "HW_Pins_BrowLink#s": 0.5,
+ "HW_Pins_BrowLink#pol": false,
  "HW_Pins_BrowSlider_L": {
   "bodies_final": 1,
   "safe": false
@@ -2097,8 +2097,8 @@
   "bodies_final": 1,
   "safe": false
  },
- "HW_Pins_BrowSlider#s": 0.7,
- "HW_Pins_BrowSlider#pol": true,
+ "HW_Pins_BrowSlider#s": 0.4,
+ "HW_Pins_BrowSlider#pol": false,
  "HW_Pins_BrowCArm": {
   "bodies_final": 1,
   "safe": false
@@ -2109,26 +2109,26 @@
   "bodies_final": 1,
   "safe": false
  },
- "HW_Pins_BrowCLink#s": 0.4,
- "HW_Pins_BrowCLink#pol": true,
+ "HW_Pins_BrowCLink#s": 0.2,
+ "HW_Pins_BrowCLink#pol": false,
  "HW_Pins_BrowCSlider": {
   "bodies_final": 2,
   "safe": false
  },
- "HW_Pins_BrowCSlider#s": 0.4,
- "HW_Pins_BrowCSlider#pol": true,
+ "HW_Pins_BrowCSlider#s": 0.2,
+ "HW_Pins_BrowCSlider#pol": false,
  "HW_Pins_NoseArm": {
   "bodies_final": 1,
   "safe": false
  },
- "HW_Pins_NoseArm#s": 0.4,
- "HW_Pins_NoseArm#pol": true,
+ "HW_Pins_NoseArm#s": 0.3,
+ "HW_Pins_NoseArm#pol": false,
  "HW_Pins_NoseLink": {
   "bodies_final": 1,
   "safe": false
  },
- "HW_Pins_NoseLink#s": 0.3,
- "HW_Pins_NoseLink#pol": true,
+ "HW_Pins_NoseLink#s": 0.2,
+ "HW_Pins_NoseLink#pol": false,
  "HW_Pins_Eyebrow_L": {
   "bodies_final": 1,
   "safe": false
@@ -2144,7 +2144,7 @@
   "safe": false
  },
  "HW_Pins_NoseTip#s": 0.3,
- "HW_Pins_NoseTip#pol": true,
+ "HW_Pins_NoseTip#pol": false,
  "Cortex": {
   "bodies_final": 1,
   "safe": false

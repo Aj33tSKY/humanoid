@@ -143,6 +143,20 @@ _POSES = None
 def _inv_apply(M, p):
     q = [p[i] - M[i][3] for i in range(3)]; return tuple(sum(M[j][i] * q[j] for j in range(3)) for i in range(3))
 def _apply(M, p): return tuple(sum(M[i][j] * p[j] for j in range(3)) + M[i][3] for i in range(3))
+def seg_free(OPS_ALL, g, P, Q):
+    """a pin lengthened from P to Q (riding with part g): no part is ever inside that length (r 1.45, + 0.3 beyond the tip) over the sweep grid"""
+    global _POSES
+    L = norm(sub(Q, P))
+    if L < 1e-6: return True
+    if _POSES is None: _POSES = [rig.poses(st) for st in _states()]
+    w = unit(sub(Q, P)); a = unit(cross(w, (1.0, 0.0, 0.0) if abs(w[0]) < 0.9 else (0.0, 1.0, 0.0))); b = cross(w, a); n_ = max(2, int(L / 0.2) + 1)
+    pts = [add(add(P, mul(w, 0.05 + (L + 0.25) * i / n_)), add(mul(a, r * math.cos(k * math.pi / 4)), mul(b, r * math.sin(k * math.pi / 4)))) for i in range(n_ + 1) for r in (0.0, 1.45) for k in (range(8) if r else (0,))]
+    for T in _POSES:
+        Mg = T.get(g, rig.m_id()); W = [_apply(Mg, X) for X in pts]
+        for k, ops in OPS_ALL.items():
+            Mk = T.get(k, rig.m_id())
+            if any(solid_at(ops, _inv_apply(Mk, X)) for X in W): return False
+    return True
 def washer_blocked(OPS_ALL, n, g, o, w, face, sg):
     """pin end + Ø5.5 washer envelope (0.2..1.4 past the face): first neighbour that is ever inside it over the sweep grid"""
     global _POSES
@@ -351,7 +365,7 @@ if __name__ == '__main__':
             else: b_ = sub(b_, mul(dd, 0.9))
         # R8 axial retention: a RUNNING part at a pin end could slide off -> Ø2 push-on retaining washer (pin +1.0 past it)
         if p.get('tag') not in ('tilt', 'captive') and tuple(p['parts']) not in SELF_RETAINED:
-            dd = unit(sub(b_, a_)); iv = sorted(p['iv'])
+            dd = unit(sub(b_, a_)); iv = sorted(p['iv']); wends = []
             for end, (i0, i1, n, _) in (('lo', iv[0]), ('hi', iv[-1])):
                 if n in p['glue']: continue
                 m = material(OPS_ALL[n], p['o'], p['w'], i0, i1)
@@ -368,7 +382,21 @@ if __name__ == '__main__':
                 tip = add(p['o'], mul(p['w'], face + sg * 1.2))
                 if end == 'lo': a_ = tip if dot(sub(a_, tip), dd) > 0 else a_
                 else: b_ = tip if dot(sub(tip, b_), dd) > 0 else b_
-                WASH[g].append([w0, w1, 0.3, 'washer'])
+                w1 = add(p['o'], mul(p['w'], face + sg * 1.0))            # v4n: printed collar, OD 5.0 x 0.8, glued on the pin end (push-on washers this small are hard to buy); inside the checked envelope
+                WASH[g].append([w0, w1, 0.8, 'washer']); wends.append(end)
+        if p.get('tag') == 'p3':                                         # v4n: 3 mm heavy pins are bought as stock steel dowels (no cutting): lengthen to the next stock length where there is room
+            dd = unit(sub(b_, a_)); L0 = norm(sub(b_, a_)); L1 = min(x for x in (8.0, 10.0, 12.0, 14.0, 16.0, 18.0, 20.0) if x >= L0 - 0.05); ex = L1 - L0
+            for ea, eb in ((0.0, ex), (ex, 0.0), (ex / 2, ex / 2), (None, None)):
+                if ea is None:                                            # no room for the longer dowel: the shorter stock length, without its collar (the pin then ends about flush with the link)
+                    L2 = max(x for x in (8.0, 10.0, 12.0, 14.0, 16.0) if x <= L0); cut_ = L0 - L2
+                    if len(wends) == 1 and cut_ <= 1.0:
+                        if wends[0] == 'hi': b_ = sub(b_, mul(dd, cut_))
+                        else: a_ = add(a_, mul(dd, cut_))
+                        WASH[g].pop(); F['p3 pin: shorter stock length, no collar'].append(f"{'/'.join(p['parts'])}: {L0:.2f} -> {L2:g}")
+                    else: F['p3 pin: stock length does not fit'].append(f"{'/'.join(p['parts'])}: {L0:.2f} -> {L1:g}")
+                    break
+                if seg_free(OPS_ALL, g, sub(a_, mul(dd, ea)), a_) and seg_free(OPS_ALL, g, b_, add(b_, mul(dd, eb))):
+                    a_, b_ = sub(a_, mul(dd, ea)), add(b_, mul(dd, eb)); break
         by[g].append([a_, b_, round(norm(sub(b_, a_)), 1)] + (['p3'] if p.get('tag') == 'p3' else []))
     for g, L in WASH.items(): by[g] += L
     json.dump(by, open(os.path.join(HERE, 'out', 'pins.json'), 'w'), indent=1)

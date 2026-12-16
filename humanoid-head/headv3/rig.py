@@ -1392,7 +1392,7 @@ def parts():
     if os.path.exists(pf):
         for g, L_ in json.load(open(pf)).items():
             base = g[:-2] if g[-2:] in ('_L', '_R') else g
-            out.append(P('HW_Pins_' + base, [cyl(tuple(e[0]), tuple(e[1]), 2.75 if e[3:] == ['washer'] else 1.5 if e[3:] == ['p3'] else HW.PIN_D * SC / 2) for e in L_], 'L' if g[-2:] == '_L' else 'C', color=(160, 160, 165)))   # pins + push-on washers (OD 5.5)
+            out.append(P('HW_Pins_' + base, [cyl(tuple(e[0]), tuple(e[1]), 2.5 if e[3:] == ['washer'] else 1.5 if e[3:] == ['p3'] else HW.PIN_D * SC / 2) for e in L_], 'L' if g[-2:] == '_L' else 'C', color=(160, 160, 165)))   # pins + push-on washers (OD 5.5)
     return out
 
 def servo_frame_mm(name):

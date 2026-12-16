@@ -47,8 +47,8 @@ CUT = []                                                          # cut lengths 
 for g, L_ in json.load(open(os.path.join(OUT, 'pins.json'))).items():
     for e in L_:
         if e[3:] == ['washer']: continue
-        m_ = (Vector(e[0]) + Vector(e[1])) / 2; CUT.append((m_, math.ceil(e[2])))
-        if g.endswith('_L'): CUT.append((Vector((-m_.x, m_.y, m_.z)), math.ceil(e[2])))
+        m_ = (Vector(e[0]) + Vector(e[1])) / 2; CUT.append((m_, round(e[2] * 2) / 2))
+        if g.endswith('_L'): CUT.append((Vector((-m_.x, m_.y, m_.z)), round(e[2] * 2) / 2))
 def cut_len(mid, fallback):
     d_, L = min(((mid - m_).length, L) for m_, L in CUT); return L if d_ < 4.0 else fallback
 for p in json.load(open(os.path.join(OUT, 'drc.json')))['pins']:
@@ -115,7 +115,7 @@ for key, title, old, new in STEPS:
             elif kd == 'servo screw': off = it['d'] * 16.0; o = rod(it['a'] + off, it['b'] + off, 1.0, 'ssc', head=1.9); lab = ('M3x8 screw through the servo ear into a heat-set insert (from the body side)' if it.get('ins') else 'servo screw (from the body side)') + acc_note(it['at'])
             else:
                 sg = 1.0 if it['d'].dot(dv) >= 0 else -1.0; off = it['d'] * sg * (it['L'] + 22.0); o = rod(it['a'] + off, it['b'] + off, it['r'], 'pin')
-                lab = f"{'3' if it['r'] > 1.2 else '2'} mm pin, {it['L']} mm" + (f", glue in {it['glue'].replace('_L', '').replace('_R', '')}" if it['glue'] else '')
+                lab = f"{'3' if it['r'] > 1.2 else '2'} mm pin, {it['L']:g} mm" + (f", glue in {it['glue'].replace('_L', '').replace('_R', '')}" if it['glue'] else '')
             o.color = col + (1,); tmp.append(o)
             if lab in seen: seen[lab]['n'] += 1; seen[lab]['more'].append([uv(it['at']), uv(it['at'] + off)])
             else: seen[lab] = dict(label=lab, n=1, a=uv(it['at']), b=uv(it['at'] + off), col=col, more=[]); ann.append(seen[lab])

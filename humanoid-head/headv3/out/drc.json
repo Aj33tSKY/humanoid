@@ -38,6 +38,9 @@
    "JawCrank/JawLink hi: on JawLink, by Jaw",
    "BrowCArm/BrowCLink lo: on BrowCLink, by Forehead",
    "EyebrowArm_L/Eyebrow_L lo: on EyebrowArm_L, by Forehead"
+  ],
+  "p3 pin: shorter stock length, no collar": [
+   "JawCrank2/JawLink2: 10.80 -> 10"
   ]
  },
  "pins": [
