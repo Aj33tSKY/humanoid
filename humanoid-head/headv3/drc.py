@@ -299,12 +299,19 @@ def fasteners(pins):
         if ks <= {'m2-pilot', 'm3-tf'}:                                  # servo ear screw: tool comes down the shaft side
             s = min(srv, key=lambda k: norm(sub(srv[k][0], h['p0'])))
             if norm(sub(srv[s][0], h['p0'])) > 45: continue
-            sw = srv[s][1]; e = b if dot(sub(b, a), sw) > 0 else a
-            out.append(dict(kind='servo ear screw', p=add(e, mul(sw, 3.0)), d=sw, r=2.0, L=50.0, need=30.0, parts=parts + [s], both=False))
+            S_, sw = srv[s]; base = s[6:-2] if s[-2:] in ('_L', '_R') else s[6:]; ew = rig.SERVO_KIND.get(base, rig.MICRO)['ear_w'][0] * rig.SC
+            e = add(a, mul(sw, dot(sub(S_, a), sw) + ew))                # v4l: the bracket plate lies on the shaft side of the ears (bracket_ops), so the screw goes in through the
+            out.append(dict(kind='servo ear screw', p=e, d=mul(sw, -1.0), r=2.0, L=50.0, need=30.0, parts=parts + [s], both=False))   # ear from the BODY side: head on the ear's underside, driver alongside the body (was drawn / tested from the shaft side)
         elif 'm3-cb' in ks or 'm3-clr' in ks:
             cb = [y for _, y in grp if y['k'] == 'm3-cb']
             if cb: e = cb[0]['p1']; d = cb[0]['w']; both = False
-            else: e, d, both = b, w, True
+            else:                                                        # no counterbore: the head sits at the clearance-hole end (the end away from the insert)
+                clr = [y for _, y in grp if y['k'] == 'm3-clr']; ins = [y for _, y in grp if y['k'] == 'insert']; mid = lambda y: mul(add(y['p0'], y['p1']), 0.5)
+                if clr and ins: hb = norm(sub(b, mid(clr[0]))) < norm(sub(a, mid(clr[0]))); both = False
+                elif ins: hb = norm(sub(b, mid(ins[0]))) > norm(sub(a, mid(ins[0]))); both = False
+                else: hb, both = True, True
+                e, d = (b, w) if hb else (a, mul(w, -1.0))
+            if norm(sub(a, e)) < norm(sub(b, e)): a, b = b, a            # b = head end, a = thread end (the pictures pull the screw out from b)
             out.append(dict(kind='M3 screw', p=e, d=d, r=2.0, L=60.0, need=25.0, parts=parts, both=both, a=a, b=b))   # hex key / ball driver
     grp = {n: g for n, g in ((n, p['group']) for n, p, _ in variants())}
     for p in pins:

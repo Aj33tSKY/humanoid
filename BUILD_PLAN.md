@@ -25,7 +25,7 @@ Nothing has been printed or bench-tested yet. Every fit is nominal until the cou
 
 | Motion | Servos | Notes |
 |---|---|---|
-| Jaw | 2 x MG996R | Twin drive, bearing hinge |
+| Jaw | 2 x DS3225 (25 kg) | Twin drive, bearing hinge, geared for speech speed |
 | Eyes pan / tilt | 1 + 1 micro | Both eyes move together |
 | Eyelids | 2 micro | One per eye closes both lids; each eye can wink |
 | Brows | 3 micro | Left, right, centre |
@@ -58,12 +58,13 @@ Stages 1-3 and 5 are fully designed. Stages 4 and 6 have an outline in the refer
 
 | Item | Qty |
 |---|---|
-| MG996R servo | 2 |
+| DS3225 25 kg digital servo, with 25T metal arm | 2 |
 | Micro servo, MG90S class, metal gear | 14 |
 | M3 socket screws (skeleton) | 48 |
 | M3x8 countersunk screws (face plates) | 51 |
 | M3 heat-set inserts | about 100 |
 | F693ZZ flanged bearing, 3 x 8 x 4 mm | 2 |
+| Stick-on felt or silicone pads, 0.5 mm (closed-mouth rests) | 2 |
 | 2 mm steel dowel rod | 62 pins, 6-17 mm |
 | 3 mm steel dowel rod | 4 pins, plus the nose and brow guide rods |
 | Push-on retaining washers | 43 |

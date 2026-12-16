@@ -277,13 +277,13 @@
   "plate": "SkullSide_L",
   "gap": 1.0,
   "skin": 3.0,
-  "edge": 15.0,
+  "edge": 15.6,
   "tilt": 1,
   "recess": 1.0,
   "seat": [
-   77.071,
-   -51.059,
-   105.724
+   80.833,
+   -65.709,
+   103.898
   ],
   "engage": 5.0,
   "flags": []
@@ -292,15 +292,15 @@
   "node": 17,
   "part": "Cortex",
   "plate": "SkullSide_R",
-  "gap": 0.97,
+  "gap": 0.99,
   "skin": 3.0,
-  "edge": 15.1,
-  "tilt": 0,
-  "recess": 0.97,
+  "edge": 15.6,
+  "tilt": 1,
+  "recess": 1.0,
   "seat": [
-   -77.071,
-   -51.059,
-   105.724
+   -80.833,
+   -65.709,
+   103.898
   ],
   "engage": 5.0,
   "flags": []
@@ -345,7 +345,7 @@
   "plate": "Temple_L",
   "gap": 0.0,
   "skin": 4.0,
-  "edge": 10.3,
+  "edge": 10.7,
   "tilt": 0,
   "recess": 1.0,
   "seat": [
@@ -362,7 +362,7 @@
   "plate": "Temple_R",
   "gap": 0.0,
   "skin": 4.0,
-  "edge": 10.3,
+  "edge": 10.7,
   "tilt": 0,
   "recess": 1.0,
   "seat": [
@@ -445,15 +445,15 @@
   "node": 26,
   "part": "Cortex",
   "plate": "Zygoma_L",
-  "gap": -0.0,
+  "gap": 0.0,
   "skin": 4.0,
-  "edge": 7.5,
+  "edge": 10.4,
   "tilt": 1,
   "recess": 1.0,
   "seat": [
-   97.593,
-   -69.769,
-   -12.133
+   87.787,
+   -29.124,
+   -25.594
   ],
   "engage": 5.0,
   "flags": []
@@ -462,15 +462,15 @@
   "node": 27,
   "part": "Cortex",
   "plate": "Zygoma_R",
-  "gap": -0.0,
+  "gap": 0.0,
   "skin": 4.0,
-  "edge": 7.5,
+  "edge": 10.4,
   "tilt": 1,
   "recess": 1.0,
   "seat": [
-   -97.593,
-   -69.769,
-   -12.133
+   -87.787,
+   -29.124,
+   -25.594
   ],
   "engage": 5.0,
   "flags": []
@@ -649,15 +649,15 @@
   "node": 38,
   "part": "SmileUp_L",
   "plate": "SmileUp_L",
-  "gap": -0.0,
+  "gap": 0.0,
   "skin": 4.0,
-  "edge": 10.9,
+  "edge": 9.1,
   "tilt": 1,
   "recess": 1.0,
   "seat": [
-   52.271,
-   13.327,
-   -62.871
+   52.944,
+   12.164,
+   -65.992
   ],
   "engage": 5.0,
   "flags": []
@@ -666,15 +666,15 @@
   "node": 39,
   "part": "SmileUp_R",
   "plate": "SmileUp_R",
-  "gap": -0.0,
+  "gap": 0.0,
   "skin": 4.0,
-  "edge": 10.9,
+  "edge": 9.0,
   "tilt": 1,
   "recess": 1.0,
   "seat": [
-   -52.271,
-   13.327,
-   -62.871
+   -52.944,
+   12.164,
+   -65.992
   ],
   "engage": 5.0,
   "flags": []
@@ -685,13 +685,13 @@
   "plate": "SmileLow_L",
   "gap": 0.0,
   "skin": 4.0,
-  "edge": 8.2,
-  "tilt": 1,
-  "recess": 1.01,
+  "edge": 7.2,
+  "tilt": 2,
+  "recess": 1.0,
   "seat": [
-   42.553,
-   26.015,
-   -81.63
+   48.088,
+   23.058,
+   -82.519
   ],
   "engage": 5.0,
   "flags": []
@@ -700,15 +700,15 @@
   "node": 41,
   "part": "SmileLow_R",
   "plate": "SmileLow_R",
-  "gap": 0.0,
+  "gap": -0.0,
   "skin": 4.0,
-  "edge": 8.2,
-  "tilt": 1,
-  "recess": 1.01,
+  "edge": 7.2,
+  "tilt": 2,
+  "recess": 1.0,
   "seat": [
-   -42.553,
-   26.015,
-   -81.63
+   -48.088,
+   23.058,
+   -82.519
   ],
   "engage": 5.0,
   "flags": []

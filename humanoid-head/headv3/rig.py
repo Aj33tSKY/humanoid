@@ -195,7 +195,9 @@ SPINE['z'] = (SPINE['z'][0], ROOF_Z[0])
 # ---------------- lips: servo -> arm -> pushrod -> lip lever on a pivot post; every chain lies in a YZ plane
 # chain coords (f, h) = (y, z) relative to the lip point L; X = absolute x planes of each member.
 # Servo bodies sit inboard, horn + arm outboard; the pushrod runs back inboard over the horn to a lever beside the lip.
-BIG_MM = dict(L=40.7, W=19.7, H=36.8, tip=42.9, shaft_off=10.2, ear_span=54.0, ear_w=(-18.1, -15.6), horn_r=10.0)   # MG996R, real mm
+# DS3225 25 kg digital servo (datasheet drawing): case 40 x 20 x 40.4, ears 54.5 with holes 49.5 x 10, ear underside 27.7 above the base.
+# tip = outer-arm seat: the supplied metal arm is ~4 thick and its outer face sits ~47.9 above the base (scaled off the drawing: MEASURE)
+BIG_MM = dict(L=40.0, W=20.0, H=40.4, tip=43.9, shaft_off=10.0, ear_span=54.5, hole_span=49.5, ear_w=(-16.2, -13.7), horn_r=7.0, horn_t=4.0)   # real mm
 BIG = _hwd(BIG_MM)
 SERVO_KIND = {'jaw': BIG, 'jaw_b': BIG}
 LIP_ARM = 10.0
@@ -260,7 +262,7 @@ def servo_ops(name):
     return [plate(dict(o=add(S, mul(w, -k['tip'])), u=u, v=v), (0.0, k['H']), seg_rect(a0, a1, -k['W'] / 2, k['W'] / 2)),
             plate(dict(o=S, u=u, v=v), k['ear_w'], seg_rect(a0 - e, a1 + e, -k['W'] / 2, k['W'] / 2)),
             cyl(add(S, mul(w, -(k['tip'] - k['H']))), S, hwu(2.5)),
-            cyl(S, add(S, mul(w, HORN_T)), k.get('horn_r', HORN_R))]
+            cyl(S, add(S, mul(w, k.get('horn_t', HORN_T))), k.get('horn_r', HORN_R))]
 
 def bracket_ops(name):
     """frame plate on the ears' top side (window for the body, 2 ear screws) + strut(s) to the targets"""
@@ -276,7 +278,8 @@ def bracket_ops(name):
            plate(fr, t, seg_rect(a0 - 0.3, a1 + 0.3, -k['W'] / 2 - 0.3, k['W'] / 2 + 0.3), cut=True),
            ]
     if big:                                                     # MG996R: 4x M3x12 thread-forming screws through the ears into 2.5 pilots
-        for a in (a0 - e / 2, a1 + e / 2):                      # (no heat-set insert: the ear hole sits 3 mm from the window -> 1 mm wall)
+        eh = (k['hole_span'] - k['L']) / 2                      # ear holes 49.5 apart: 4.75 outside the case ends
+        for a in (a0 - eh, a1 + eh):
             for b in (-HW.MG996R_HOLES_V, HW.MG996R_HOLES_V):
                 ops += HW.pilot(add(add(S, mul(w, t[0])), add(mul(u, a), mul(v, b))), mul(w, -1.0), t[1] - t[0], HW.M3_TF_PILOT)
     else:                                                       # MG90S: the supplied self-tappers, 1.7 pilot through the plate
@@ -328,7 +331,7 @@ UL_OPEN, LL_OPEN = (50.0, 115.0), (-95.0, -45.0)
 UL_CLOSE, LL_CLOSE = -55.0, 40.0
 LID_LEVER = {'UL': 18.0, 'LL': 22.0}          # lever is part of the lid's INNER ear (between the eyes)
 UL_LEVER0, LL_LEVER0 = 125.0, 195.0           # UL lever points up-back (outside its own shell), LL lever points back: its rod passes over the tilt crossbar
-X_UL_EAR, X_LL_EAR = (14.3, 15.8), (16.2, 17.7)        # v4: UL ear inside the LL band's pole (1.5 clear), LL ear merges with its band
+X_UL_EAR, X_LL_EAR = (14.4, 15.8), (16.2, 17.7)        # v4: UL ear inside the LL band's pole (1.5 clear), LL ear merges with its band
 X_UL_ROD, X_LL_ROD = (11.4, 13.9), (8.5, 11.0)         # |dx| inboard of the eye centre: horn arm 6.0-8.1, LL rod next to it, UL rod outside that
 LID_STROKE = -60.0                            # horn travel open -> closed; both lids close together (within 2 %)
 LID_ARM_DIR = {'UL': 120.0, 'LL': 90.0}       # the two horn pins at rest
@@ -435,11 +438,12 @@ def cheek_ops():
     return o + [holes(YZ, (xb[0] - 0.1, xb[1] + 0.1), [(y, 0.0, HW.M3_CLR) for y in CHEEK_BOLTS])]
 
 def eye_frame_ops():
-    o = [plate(XY, (-1.75, 1.75), seg_stadium((EX, 0), 3.75, (EX, -40), 3.75)),            # v4: tongue 3.5 thick (yoke 0.5 clear)
+    o = [plate(XY, (-1.75, 1.75), seg_stadium((EX, 0), 3.3, (EX, -40), 3.3)),            # v4: tongue 3.5 thick (yoke 0.5 clear)
          plate(XY, (-2, 2), seg_stadium((EX - SIDE_BAR[0] - 1.5, -40), 4.0, (EX + SIDE_BAR[0] + 1.5, -40), 4.0))]
     for xs in ((EX + SIDE_BAR[0], EX + SIDE_BAR[1]), (EX - SIDE_BAR[1], EX - SIDE_BAR[0])):
         o.append(plate(YZ, xs, seg_stadium((0, 0), 2.4, (-40, 0), 4.0)))   # v4b: slim nose at the lid pin (outer eye corner)
     o.append(plate(YZ, (EX + SIDE_BAR[0] + 1.6, EX + SIDE_BAR[1] + 0.5), seg_rect(-8.0, 4.0, -4.0, 4.0), cut=True))   # outer face stepped in at the canthus
+    o.append(plate(YZ, (EX - X_LL_ROD[1] - 0.6, EX - X_LL_ROD[0] + 0.6), seg_poly([(-37.1, 2.1), (-35.9, 2.1), (-35.9, 0.9)]), cut=True))   # v4k: crossbar's front top edge chamfered under the lower-lid rod (0.29 -> 0.9 mm)
     o += [tag(holes(XY, (-3, 3), [(EX, 0, BUSH)]), 'captive'),                          # pan pin runs (no glue inside the eye)
           holes(YZ, (EX + SIDE_BAR[0] - 0.5, EX + SIDE_BAR[1] + 0.5), [(0, 0, TAP)]),
           holes(YZ, (EX - SIDE_BAR[1] - 0.5, EX - SIDE_BAR[0] + 0.5), [(0, 0, TAP)])]
@@ -454,7 +458,7 @@ def spine_ops():
     for xs in ((6.0, 22.0), (-22.0, -6.0)):                                     # front windows, centre post stays
         o.append(plate(XZ, SPINE['front'], seg_rect(-20.0, 60.0, xs[0], xs[1]), cut=True))
     for xs in ((X0, X1), (-X1, -X0)):                                            # side wall windows
-        o.append(plate(YZ, xs, seg_rect(-106.0, -84.0, -10.0, 60.0), cut=True))
+        o.append(plate(YZ, xs, seg_rect(-106.0, -87.0, -10.0, 60.0), cut=True))   # v4l: front edge -87 (was -84): the eye-frame bolts at y -82.5 keep 1.9 of wall round their counterbores
     # electronics deck: sloped plate off the back wall, 8 standoffs (M2.5)
     v = unit((0.0, -0.5, -0.866)); fr = dict(o=(0.0, y0, 72.0), u=(1.0, 0.0, 0.0), v=v)
     o += [plate(fr, (0.0, 4.0), seg_rect(-40.0, 40.0, 0.0, 32.0))]
@@ -507,9 +511,10 @@ def pan_web_ops():
     """pan deck (plate under the pan servo ears) runs straight back to the spine front; a web plate carries the nose bracket"""
     return [plate(XY, (-6.0, -2.5), seg_rect(-5.5, 5.5, -76.0, -27.0)),          # clear of the eye-frame crossbar ends; 1.4 mm behind the pan servo ear tips (the corner fillet there is ~0.9: at 0.4 it bit the ear)
             plate(XY, (-6.1, -5.0), seg_rect(-5.6, 5.6, -51.0, -39.0), cut=True),   # 1 mm relief over the tilt crossbar (0.9 clear at rest)
-            plate(YZ, (-8.8, -5.8), seg_rect(7.0 + DFH, 15.0 + DFH, -7.3, 25.0))]
+            plate(YZ, (-8.8, -5.8), seg_rect(7.0 + DFH, 14.6 + DFH, -7.3, 25.0))]   # v4k: front edge 0.5 mm behind the nose slider's back face (the two faces lay in one plane)
 
-EYE_BOLTS = [(-79.0, 35.0), (-79.0, -22.0), (-95.0, -16.0), (-95.0, -33.0)]   # (y, z): EyeFrame lid wall -> spine side wall
+EYE_BOLTS = [(-82.5, 35.0), (-82.5, -22.0), (-95.0, -16.0), (-95.0, -33.0)]   # v4l: front pair at y -82.5 (was -79: the screw head, r 2.75 mm, met the spine front wall 1.5 mm from its axis)
+#   # (y, z): EyeFrame lid wall -> spine side wall
 
 def core_ops():
     """spine box + central servo brackets (pan, tilt, nose); the eye frames are separate modules bolted to the side walls"""
@@ -525,7 +530,7 @@ def eyeframe_ops():
     o = eye_frame_ops() + lid_wall_ops()
     for n in SERVOS:
         if SERVOS[n][3] == 'core' and n not in CENTRAL: o += bracket_ops(n)
-    for y, z in EYE_BOLTS: o += HW.insert((LID_WALL_X[0], y, z), (-1.0, 0.0, 0.0))
+    for y, z in EYE_BOLTS: o += HW.insert((LID_WALL_X[0], y, z), (-1.0, 0.0, 0.0), depth=LID_WALL_X[1] - LID_WALL_X[0] + 0.2)   # THROUGH the wall: the blind hole left a 0.24 mm skin on the outer face
     return o
 
 ROOF_BOLTS = [(sx * 23.5, y) for sx in (1.0, -1.0) for y in (-109.5, -80.5)]   # spine corner bosses -> Forehead roof (4x M3 from above)
@@ -541,7 +546,35 @@ def base_ops():
     return o
 
 # hardware joints that touch by design (ball in socket, stud in its threaded hole): skipped by the interference sweep
-JOINED = {frozenset(p) for p in (('SmileArm', 'SmileDrive'), ('SmileUp', 'SmileDrive'), ('TiltRod', 'Eye'), ('TiltRod', 'TiltCrank'))}   # ball in socket (by design)
+JOINED = {frozenset(p) for p in (('SmileArm', 'SmileDrive'), ('SmileUp', 'SmileDrive'), ('TiltRod', 'Eye'), ('TiltRod', 'TiltCrank'))}   # ball in socket (by design): the preview-mesh sweep skips them, blender/joined_check.py tests them with the real cavities
+def clear_need(loss):
+    """real-world clearance (mm) two moving parts need at their nearest spot: 0.4 for two printed faces and pin play + what the gap
+    loses when every servo sits 5 % of its stroke off (clear_check measures that loss), at most 1.5"""
+    return min(1.5, 0.4 + loss)
+_RS = {}
+def range_states(n=32, seed=7):
+    """poses that cover the FULL range of motion without every combination (2^11 corners alone would be 2048):
+      rest + each axis alone at both ends                                  (23)
+      corner poses, every axis at an end, picked so that EVERY combination of three axes' ends occurs at least once  (about 30)
+      n Latin-hypercube samples of all axes together (each axis cut into n bands, every band used once): the middle of the range"""
+    if (n, seed) in _RS: return _RS[(n, seed)]
+    import random, itertools
+    ax = sorted(RANGE); rnd = random.Random(seed); m = len(ax)
+    S = [{}] + [{k: RANGE[k][i]} for k in ax for i in (0, 1)]
+    need = {(c, b) for c in itertools.combinations(range(m), 3) for b in itertools.product((0, 1), repeat=3)}; rows = []
+    while need:                                                           # greedy covering array: best of 40 random corners each round
+        best = max((tuple(rnd.randint(0, 1) for _ in range(m)) for _ in range(40)), key=lambda r: sum(1 for c, b in need if (r[c[0]], r[c[1]], r[c[2]]) == b))
+        got = {(c, b) for c, b in need if (best[c[0]], best[c[1]], best[c[2]]) == b}
+        if got: need -= got; rows.append(best)
+    S += [{k: RANGE[k][r[i]] for i, k in enumerate(ax)} for r in rows]
+    col = {k: rnd.sample(range(n), n) for k in ax}
+    S += [{k: RANGE[k][0] + (RANGE[k][1] - RANGE[k][0]) * (col[k][i] + 0.5) / n for k in ax} for i in range(n)]
+    _RS[(n, seed)] = S; return S
+BALL_SWING_MAX = 31.0                                              # neck meets the socket rim here
+def balls():
+    """every ball joint (left side, rest pose, model units): link, ball part, centre, neck axis (ball -> its part), socket axis"""
+    return [('SmileDrive', 'SmileArm', SL_K0, SL_KN, SL_KAX), ('SmileDrive', 'SmileUp', SL_P0, SL_PAX, SL_PAX),
+            ('TiltRod', 'TiltCrank', TILT_A0, (-1.0, 0.0, 0.0), (-1.0, 0.0, 0.0)), ('TiltRod', 'Eye', TILT_LUGB, (0.0, 0.0, -1.0), (0.0, 0.0, -1.0))]
 
 def neck_block_ops():
     x1, y0, y1, z0, z1 = 28.0, -116.0, -84.0, -90.0, BRIDGE_TOP - 4.0          # front clears the MG996R ears/tabs
@@ -619,7 +652,7 @@ def forehead_ops():
          holes(FH_TF, (RAIL_S[0] - ROD_BOSS - 0.1, RAIL_S[1] + 0.1), [(x, b, ROD_D) for x, b in rods_xb]),
          holes(FHN_TF, (RAIL_S[0] - 0.6, RAIL_S[1] + 0.6), [(x, 0.0, hwu(3.45)) for x in NOSE_RODS]),     # steady only (Ø3.4): the Base anchor owns the rods (review H4)
 ]
-    for x, y in ((-36.5, -20.0 + DFH), (36.5, -20.0 + DFH), (-50.0, -36.0), (50.0, -36.0)):          # cortex: short M3 inserts (4 mm roof)
+    for x, y in CAGE_ROOF_SCREWS:                                                                    # cortex: short M3 inserts (4 mm roof). v4l: were at (36.5, -26) = in the arm slot and (50, -36) = behind the roof edge
         o += HW.insert((x, y, ROOF_Z[1]), (0.0, 0.0, 1.0), depth=hwu(4.0))   # M3 x 4 short insert in the 4.8 roof (review M11)
     for n in SERVOS:
         if SERVOS[n][3] == 'forehead':
@@ -702,8 +735,8 @@ def eyebrow_arm_ops():
     round pad with both faces square to its pin (spot-faced), so the arm seats flat on the carriage boss and the brow knuckle"""
     q, p = EB_Q0, EB_P0; th = EB_LB[1] - EB_LB[0]; bq = bp = sum(EB_LB) / 2   # v4c: flat, vertical (Q straight above P)
     padq = (bq - th / 2, bq + th / 2); padp = (bp - th / 2, bp + th / 2)     # p pad up to 0.5 under the brow
-    o = [_fh_strip(fh3(q[0], q[1], bq), fh3(p[0], p[1], bp), 3.0, th),
-         _fh_disc(q[0], q[1], padq[0], padq[1], 3.2), _fh_disc(p[0], p[1], padp[0], padp[1], 3.2)]
+    o = [_fh_strip(fh3(q[0], q[1], bq), fh3(p[0], p[1], bp), 2.6, th),   # v4k: strip + brow pad r 2.6 (were 3.0 / 3.2): 0.36 -> 0.6 mm off the brow rail at the bottom of the travel
+         _fh_disc(q[0], q[1], padq[0], padq[1], 3.2), _fh_disc(p[0], p[1], padp[0], padp[1], 2.6)]   # v4k: brow pad r 2.95: 0.36 -> 0.66 mm off the brow rail at the bottom of the travel
     for (x, sv), (b0, b1) in ((q, padq), (p, padp)):
         for c0, c1 in ((b1, b1 + 4.0), (b0 - 4.0, b0)):
             d = _fh_disc(x, sv, c0, c1, 3.6); d['cut'] = True; o.append(d)
@@ -809,11 +842,15 @@ def _tq(p): d = sub(p, SM_O); return (dot(d, SM_E1), dot(d, SM_E2), dot(d, SM_NR
 # smile-line drive: short flat link with ball ends from the upper servo arm tip (outboard, on the gum-arm pin) to the
 # smile lines' lower joint B2 (pin layer SL_T). A smile turns the arm tip back + up and pulls B2 out / up.
 SL_R, SL_A = 19.0, 34.0                                                              # smile link pick-up radius on the upper servo arm (the gum arm takes the tip)
-SL_K0 = (UP_S[0] + HORN_T - 3.0, UP_S[1] + SL_R * math.cos(math.radians(SL_A)), UP_S[2] + SL_R * math.sin(math.radians(SL_A)))                 # ball stud on the arm's outer face
+SL_K0 = (UP_S[0] + HORN_T + ARM_T / 2, UP_S[1] + SL_R * math.cos(math.radians(SL_A)), UP_S[2] + SL_R * math.sin(math.radians(SL_A)))            # ball at the arm lobe's TIP, in the arm's own plane (on the inner face it swung into the SmileUp bar)
+SL_KN = (0.0, -math.cos(math.radians(SL_A)), -math.sin(math.radians(SL_A)))                                                         # its neck points back along the lobe to the hub: the link leaves square to it
 SM_LG = (SM_B1[0] + 12.0 * (SM_N1[0] - SM_B1[0]) / SM_L1, SM_B1[1] + 12.0 * (SM_N1[1] - SM_B1[1]) / SM_L1)   # ball stud on SmileUp, 12 mm up from its lower end
 SL_T = -10.0                                                       # ball stud stands back from SmileUp, behind the coupler layer
 SL_P0 = add(sm3(*SM_LG), mul(SM_NRM, SL_T))
 SL_L = norm(sub(SL_K0, SL_P0))
+_sb = unit((SM_N1[0] - SM_B1[0], SM_N1[1] - SM_B1[1])); SL_PAX = add(mul(SM_E1, _sb[0]), mul(SM_E2, _sb[1]))   # SmileUp ball neck: IN the bar plane, up the bar (the drive link arrives across it, >= 96 deg: bar and neck never meet)
+SL_PD = 5.6                                                        # neck root post stands this far up the bar from the ball
+SL_KAX = SL_KN                                                    # arm-end socket axis (link frame, rest)
 SERVOS['smile'] = (UP_S, (1.0, 0.0, 0.0), (0.0, 0.0, -1.0), 'bridge', [], [])   # web plate to the bridge edge (jaw_mount_ops)
 SM_Q = (SM_N2[0] - 5.0, SM_N2[1])                                # short lever on the lower bar, down along the nose (face side): its small link pitches the tip
 # nose tip: block hinged under the nose bar (axis x), sticks out a little; side lugs take the small links from the bars
@@ -889,22 +926,22 @@ def smile_ops(name):
         o += [plate(SM_F, (t[1] - 0.1, tf[1]), seg_circle(N, 3.5))]           # pin boss: one piece, OD 7 round the bushing
         return o + [holes(SM_F, (t[0] - 0.1, tf[1] + 0.1), [N + (BUSH,)])]
     G3 = sm3(*SM_LG)                                                     # SmileUp: ball-stud stand-off for the drive link (ball in the link eye)
-    o += [cyl(add(G3, mul(SM_NRM, t[0] + 0.2)), add(G3, mul(SM_NRM, SL_T + 3.4)), 2.5)]                 # stand-off for the printed ball
-    o += ball_ops(SL_P0, SM_NRM, add(G3, mul(SM_NRM, SL_T + 3.6)))
+    Gp = add(G3, mul(SL_PAX, SL_PD))                                     # post behind the bar, SL_PD up the bar from the ball; the ball
+    o += [cyl(add(Gp, mul(SM_NRM, t[0] + 0.2)), add(Gp, mul(SM_NRM, SL_T - 2.5)), 2.5)]   # sits on a short neck pointing back DOWN the bar from the post's foot
+    o += ball_ops(SL_P0, SL_PAX, add(SL_P0, mul(SL_PAX, SL_PD - 1.0)))
     return o + [holes(SM_F, (t[0] - 0.1, t[1] + 3.1), hs)]
 
 def smile_link_ops():
     t = SM_T['link']
-    return [plate(SM_F, t, seg_stadium(SM_B1, 3.5, SM_B2, 3.5)), holes(SM_F, (t[0] - 0.1, t[1] + 0.1), [SM_B1 + (BUSH,), SM_B2 + (BUSH,)])]
+    return [plate(SM_F, t, seg_stadium(SM_B1, 2.9, SM_B2, 2.9)), holes(SM_F, (t[0] - 0.1, t[1] + 0.1), [SM_B1 + (BUSH,), SM_B2 + (BUSH,)])]   # v4k: r 2.9 (was 3.5): the upper gum arm's top boss and the smile arm pass it at smile 30
 
 def smile_arm_ops():
     """upper servo arm (YZ plane)"""
     S2 = UP_S[1:]; t = (UP_S[0] + HORN_T, UP_S[0] + HORN_T + ARM_T)
     return [                                           # v4i: side-cheek plate is static now: no plate node on this arm
-            plate(YZ, t, seg_stadium(S2, HORN_R, UP_T0, 3.0)), plate(YZ, t, seg_stadium(S2, HORN_R, SL_K0[1:], 2.6)),     # 2-lobe horn arm
+            plate(YZ, t, seg_stadium(S2, HORN_R, UP_T0, 3.0)), plate(YZ, t, seg_stadium(S2, HORN_R, (SL_K0[1] + SL_KN[1] * 6.2, SL_K0[2] + SL_KN[2] * 6.2), 2.6)),     # 2-lobe horn arm; this lobe stops 6.2 short of its ball
             plate(YZ, (GUM_XT[1] + 2.0, t[0]), seg_circle(UP_T0, 3.0)),   # spacer to the gum arm (2 mm washer gap: the slanted arm edge)
-            holes(YZ, (GUM_XT[1] + 0.1, t[1] + 0.1), [UP_T0 + (TAP,)]), holes(YZ, _ho(t), horn_holes(S2, UP_T0))] + ball_ops(SL_K0, (1.0, 0.0, 0.0), (t[0] + 0.5, SL_K0[1], SL_K0[2])) + \
-           [cyl((t[0] + 0.2,) + SL_K0[1:], (t[0] - 1.0,) + SL_K0[1:], 2.4)]       # neck root boss
+            holes(YZ, (GUM_XT[1] + 0.1, t[1] + 0.1), [UP_T0 + (TAP,)]), holes(YZ, _ho(t), horn_holes(S2, UP_T0))] + ball_ops(SL_K0, SL_KN, add(SL_K0, mul(SL_KN, 5.6)))       # ball on a short neck off the lobe's end
 
 def _slope_strip(p, q, w, th=2.5):
     """flat strip between 3D points p, q, broad face toward x (pins stay x-axis)"""
@@ -938,10 +975,19 @@ def gum_upper_ops():
     u = unit(sub(q, p)); n = unit(sub((1.0, 0.0, 0.0), mul(u, u[0]))); off = mul(cross(n, u), -GU_DROP)
     p2, q2 = add(p, off), add(q, off)                                  # strip runs a little low across the pin line: clears the smile bar ends
     def bow(f): k = min(1.0, f / 0.25); return GU_BOW * (k * k * (3 - 2 * k) if f < 0.25 else (1.0 - f) / 0.75)     # v4g: steps inboard right under the top boss, eases back to the elbow
-    def at(f): c = add(p2, mul(sub(q2, p2), f)); return (c[0] - bow(f),) + c[1:]
-    P = at(GU_NODE_F)
-    return bar([at(0.92 * i / 10) for i in range(11)], 7.0, 2.4, (1.0, 0.0, 0.0), caps=(False, False)) + face_node((P[0] + 0.6,) + P[1:], GU_NODE_N) + \
-           [plate(YZ, GUM_XT, seg_circle(UP_T0, 3.8)), plate(YZ, GUM_XEU, seg_circle(GUM_E0, 4.0)),
+    def sm(k): k = max(0.0, min(1.0, k)); return k * k * (3 - 2 * k)
+    def mid(f): c = add(p2, mul(sub(q2, p2), f)); return (c[0] - bow(f),) + c[1:]
+    # the bar leaves BOTH bosses flat and on the pin centre (it used to start as a square stub beside the top boss and cut
+    # through both bosses at ~25 deg): the drop eases in over the first / last 30 %, a small bump cancels the x slope at each end
+    EA, ED = 0.2, 0.3; ph = lambda t: t * (1 - t) ** 2 if t < 1 else 0.0
+    c0 = -(mid(1e-4)[0] - mid(0.0)[0]) / 1e-4; c1 = (mid(1.0)[0] - mid(1 - 1e-4)[0]) / 1e-4
+    def at(f):
+        c = add(p, mul(sub(q, p), f)); k = sm(f / ED) * sm((1 - f) / ED)
+        return (c[0] - bow(f) + c0 * EA * ph(f / EA) + c1 * EA * ph((1 - f) / EA), c[1] + off[1] * k, c[2] + off[2] * k)
+    P = mid(GU_NODE_F)
+    FS = [0.0, 0.04, 0.08, 0.12, 0.16, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.7, 0.76, 0.82, 0.88, 0.92, 0.96, 1.0]
+    return bar([at(f) for f in FS], 7.0, 2.4, (1.0, 0.0, 0.0), caps=(False, False)) + face_node((P[0] + 0.6,) + P[1:], GU_NODE_N) + \
+           [plate(YZ, GUM_XT, seg_circle(UP_T0, 3.6)), plate(YZ, GUM_XEU, seg_circle(GUM_E0, 4.0)),
             plate(YZ, (GUM_XT[0] - 1.3, GUM_XT[0]), seg_circle(UP_T0, 2.9), cut=True),      # v4j: washer pocket in the strip under the top boss: the smile-arm pin's tip + push-on washer sat 1 mm inside the strip
             holes(YZ, (GUM_XT[0] - 0.1, GUM_XT[1] + 2.0), [UP_T0 + (BUSH,)]), holes(YZ, _ho(GUM_XEU), [GUM_E0 + (TAP,)])]
 
@@ -949,27 +995,29 @@ def gum_upper_ops():
 # neck; the link's slotted socket snaps over it. Socket face sits 1.5 past the ball centre on the neck side: the opening is
 # the sphere section there (r 2.66 < ball 3.0: 0.34 snap per side), the neck can swing ~31 deg before touching the rim.
 BALL_R, BALL_NECK_R = 3.0, 1.5
-SOCK_R, SOCK_CAV, SOCK_FACE, SOCK_CAP, SOCK_SLOT = 4.6, 3.05, 1.5, 3.4, 0.8
+SOCK_R, SOCK_CAV, SOCK_FACE, SOCK_CAP, SOCK_SLOT = 4.2, 3.05, 1.5, 3.4, 0.8   # housing r 4.2 (1.4 mm wall at the equator): 4.6 came within 0.4 mm of the eye's inner wall and the SmileUp skin
 def ball_ops(c, ax, base):
     """ball centred at c on a neck along unit ax (ax points from the ball toward the part it grows from), neck from c to base"""
     return [dict(op='sphere', c=c, r=BALL_R), cyl(c, base, BALL_NECK_R)]
-def socket_ops(c, ax, along):
+def socket_ops(c, ax, along, r=None):
     """socket housing round a ball at c; ax = neck direction (open side), along = link direction (slots run across it)"""
     ax = unit(ax); f = perp_frame(c, ax); s_ = unit(cross(ax, unit(sub(along, mul(ax, dot(along, ax))))))
     sa, sb_ = dot(s_, f['u']), dot(s_, f['v'])
     slot = [(sa * k * 6 + (-sb_) * w, sb_ * k * 6 + sa * w) for k, w in ((-1, -SOCK_SLOT / 2), (1, -SOCK_SLOT / 2), (1, SOCK_SLOT / 2), (-1, SOCK_SLOT / 2))]
     sl = plate(f, (-0.8, SOCK_FACE + 0.1), seg_poly(slot), cut=True); sl['late'] = True       # 2 snap slots: open face -> just past the centre
     cv = dict(op='cavity', c=c, r=SOCK_CAV); cv['late'] = True
-    return [cyl(sub(c, mul(ax, SOCK_CAP)), add(c, mul(ax, SOCK_FACE)), SOCK_R), cv, sl]
+    en = plate(f, (SOCK_FACE, SOCK_FACE + 2 * BALL_R + 2.0), seg_circle((0.0, 0.0), BALL_R + 0.25), cut=True); en['late'] = True   # v4l: the ball's way in is cut clear last: a bar joined to the housing can't stand in it (void_check)
+    return [cyl(sub(c, mul(ax, SOCK_CAP)), add(c, mul(ax, SOCK_FACE)), r or SOCK_R), cv, sl, en]
 
+SL_BAR = (1.5, 3.0, 1.9)                                           # bar: ends sit off the ball centres (1.5 toward the cap at the arm: clear of that ball's neck; 3 behind the SmileUp ball: clear of the bar's edge), radius 1.9 (0.45 clear at the tightest pose)
 def smile_drive_ops():
-    """printed link: snap socket on the servo-arm ball (neck +x) and on the SmileUp ball (neck +SM_NRM), round bar between"""
+    """printed link: snap socket on the servo-arm ball (neck along the arm lobe) and on the SmileUp ball (neck up the bar, in its plane), round bar between"""
     a, b = SL_K0, SL_P0; u = unit(sub(b, a))
-    return [cyl(a, b, 2.2)] + socket_ops(a, (1.0, 0.0, 0.0), u) + socket_ops(b, SM_NRM, u)
+    return [cyl(sub(a, mul(SL_KAX, SL_BAR[0])), sub(b, mul(SM_NRM, SL_BAR[1])), SL_BAR[2])] + socket_ops(a, SL_KAX, u) + socket_ops(b, SL_PAX, u)
 
 def gum_arm_ops():
     S2 = GUM_S[1:]; t = (GUM_S[0] + HORN_T, GUM_S[0] + HORN_T + ARM_T)
-    return [plate(YZ, t, seg_stadium(S2, HORN_R, GUM_B0, 3.5)), holes(YZ, _ho(t), horn_holes(S2, GUM_B0) + [GUM_B0 + (TAP,)])]
+    return [plate(YZ, t, seg_stadium(S2, HORN_R, GUM_B0, 3.1)), holes(YZ, _ho(t), horn_holes(S2, GUM_B0) + [GUM_B0 + (TAP,)])]   # v4k: tip r 3.1 (was 3.5): 0.87 -> 1.3 mm off the second jaw crank at gum 25
 
 def face_solve(s):
     """nose + upper servo + jaw + gum servo -> smile-line + gum poses (left side)"""
@@ -1031,7 +1079,8 @@ def nose_bar_ops():
         tq = dot(sub(P3, fr['o']), Na); c = dot(SM_NRM, Na)               # pin axis is 30 deg off the arm normal
         Lf = (ta[1] + 1.5 - tq) / c                                       # boss runs out through the front face: trimmed flush below
         back, front = ab(add(P3, mul(SM_NRM, (ta[0] - tq) / c))), ab(add(P3, mul(SM_NRM, (ta[1] - tq) / c)))
-        o += [plate(FHN_NF, ta, seg_stadium((-front[0], front[1]), 4.4, (front[0], front[1]), 4.4))]   # one outline: arm + end pads (covers the boss where it crosses)
+        ra = 4.2 if k == 'SmileLow' else 4.9                              # v4k: upper arm wide (closes the 0.24 mm slit between the two arms), lower slim (0.7 mm over the nose tip at nose -12)
+        o += [plate(FHN_NF, ta, seg_stadium((-front[0], front[1]), ra, (front[0], front[1]), ra))]   # one outline: arm + end pads (covers the boss where it crosses)
         for sx in (1, -1):
             Q = (sx * P3[0], P3[1], P3[2]); nrm = SM_NRM if sx > 0 else (-SM_NRM[0], SM_NRM[1], SM_NRM[2])
             o += [cyl(add(Q, mul(nrm, t0)), add(Q, mul(nrm, Lf)), 3.75)]
@@ -1067,17 +1116,20 @@ CAGE_N = dict(A1=(38.0, -40.0, 96.0),   # v4: front/top nodes pulled inside the 
 CAGE_E = [('S5', 'E1'), ('A1', 'T0'), ('A2', 'T0'), ('A1', 'A2'), ('A1', 'S1'), ('A2', 'S3'), ('A2', 'S2'), ('S1', 'S2'), ('S1', 'Z1'),
           ('Z1', 'S2'), ('Z1', 'S5'), ('S2', 'S3'), ('S2', 'S5'), ('S5', 'L1'), ('S3', 'O1'), ('O1', 'L1'), ('S2', 'O1'),
           ('A1', "A1'"), ('L1', "L1'")]
+BOSS_AF = 11.0                          # v4l: leg boss on a tab (was the 16 mm hub hex, centred ON the screw)
 def cage_tabs():
-    """(face frame, t range, outline, holes (a, b), legs [(node, leg end)])"""
-    W, yb = FH_W, SPINE['y'][0]
-    return [('L', XY, (ROOF_Z[1], ROOF_Z[1] + 4.0), seg_rect(32.0, 41.0, -26.0 + DFH, -14.0 + DFH), [(36.5, -20.0 + DFH)], [('A1', (36.5, -20.0 + DFH, ROOF_Z[1] + 3.5))]),
-            ('L', XY, (ROOF_Z[1], ROOF_Z[1] + 4.0), seg_rect(44.0, 56.0, -42.0, -30.0), [(50.0, -36.0)], [('S1', (50.0, -36.0, ROOF_Z[1] + 3.5))]),
-            ('L', YZ, (EX + SIDE_BAR[1], EX + SIDE_BAR[1] + 4.0), seg_rect(-36.0, -24.0, -5.0, 5.0), [(-30.0, 0.0)],      # cheekbone: eye frame
-             [('Z1', (EX + SIDE_BAR[1] + 8.0, -30.0, 0.0))]),
+    """(face frame, t range, outline, holes (a, b), legs [(node, leg end)])
+    v4l (void_check): every leg lands in a boss BESIDE the screw, >= 4 mm clear of its head; before, the legs / bosses stood on the screw holes
+    (cheekbone, lower back, front roof), the front roof tab sat over the arm slot and the rear one behind the roof edge (nothing to screw into)"""
+    W, yb = FH_W, SPINE['y'][0]; xs = EX + SIDE_BAR[1]
+    return [('L', XY, (ROOF_Z[1], ROOF_Z[1] + 4.0), seg_rect(18.0, 32.0, -40.5, -16.0), [(25.0, -22.0)], [('A1', (25.0, -33.0, ROOF_Z[1] + 8.0))]),   # roof: inboard of the arm slot, on solid roof
+            ('L', YZ, (xs, xs + 4.0), seg_rect(-35.0, -24.0, -5.0, 18.0), [(-30.0, 0.0)],      # cheekbone: eye frame (boss straight above the screw: the eye frame's gusset is behind the tab, the cheek plate in front; rear edge -35: at -36 the sharp corner met the gusset fillet)
+             [('Z1', (xs + 8.0, -29.5, 11.0))]),
             ('C', XZ, (yb - 4.0, yb), seg_rect(-6.0, 46.0, -26.0, 26.0), [(z, x) for z in (0.0, 40.0) for x in (-20.0, 20.0)],
-             [('O1', (20.0, yb - 8.0, 10.0))]),
-            ('C', XZ, (yb - 4.0, yb), seg_rect(-74.0, -58.0, -18.0, 18.0), [(-66.0, x) for x in (-12.0, 12.0)],
-             [('L1', (12.0, yb - 8.0, -64.0))])]
+             [('O1', (20.0, yb - 8.0, 20.0))]),
+            ('C', XZ, (yb - 4.0, yb), seg_rect(-74.0, -47.0, -18.0, 18.0), [(-66.0, x) for x in (-12.0, 12.0)],
+             [('L1', (12.0, yb - 8.0, -55.0))])]
+CAGE_ROOF_SCREWS = [(sx * 25.0, -22.0) for sx in (1.0, -1.0)]            # Forehead roof inserts under the roof tabs
 
 def cage_ops():
     N = dict(CAGE_N); N.update({k + "'": mir(v) for k, v in CAGE_N.items()})
@@ -1105,16 +1157,16 @@ def cage_ops():
         k = {id(YZ): 0, id(XZ): 1, id(XY): 2}[id(fr)]
         for nd, end in legs:                                           # leg lands in a hex boss on the tab's outer face
             left.append(hexbar(N[nd], end, CAGE_AF))
-            if k == 2: continue                                        # roof tab: the leg comes straight down
-            tb = (t[1], t[1] + 8.0) if k == 0 else (t[0] - 8.0, t[0])
-            ab = (end[1], end[2]) if k == 0 else (end[2], end[0])
-            left += [plate(fr, tb, seg_hex(ab, HUB_AF / math.sqrt(3), 0.0))]
-    return centre + left + [mirror_op(o) for o in left]
+            tb = (t[0] - 8.0, t[0]) if k == 1 else (t[1], t[1] + 8.0)
+            ab = (end[1], end[2]) if k == 0 else (end[2], end[0]) if k == 1 else (end[0], end[1])
+            left += [plate(fr, tb, seg_hex(ab, BOSS_AF / math.sqrt(3), 30.0 if k == 0 else 0.0))]   # cheekbone boss: flats across the 12 mm tab
+    ops = centre + left + [mirror_op(o) for o in left]
+    return [o for o in ops if o['op'] != 'holes'] + [o for o in ops if o['op'] == 'holes']     # v4l: every bore drilled last (bars added after a hub / tab hole had filled it again)
 
 def yoke_ops():
     y0 = (EX, 0)
     return [plate(XY, (2.25, 4.0), seg_stadium((EX - 5.5, 0), 3.5, (EX + 5.5, 0), 3.5)),          # v4 R15 eye: ends at the tilt plates (+-9)
-            plate(XY, (2.25, 4.0), seg_stadium((EX, 0), 4.5, (EX, -PAN_LEVER), 3.5)),          # pan lever (narrow: exits the eye's rear cone)
+            plate(XY, (2.25, 4.0), seg_stadium((EX, 0), 4.5, (EX, -PAN_LEVER), 2.8)),          # pan lever (narrow: exits the eye's rear cone)
             plate(XY, (-4.0, -2.25), seg_stadium((EX - 5.5, 0), 3.5, (EX + 5.5, 0), 3.5)),
             plate(YZ, (EX + 6.5, EX + 9.0), seg_rect(-3.5, 3.5, -4.0, 4.0)),
             plate(YZ, (EX - 9.0, EX - 6.5), seg_rect(-3.5, 3.5, -4.0, 4.0)),
@@ -1132,7 +1184,8 @@ def eye_ops():
     return [dict(op='sphere', c=E, r=EYE_R), dict(op='cavity', c=E, r=CAV_R),
             dict(op='cone', c=E, d=(0.0, -1.0, 0.0), h=EYE_R + 4, half=CONE_HALF),
             plate(XZ, (EYE_SPLIT, EYE_R + 2.0), seg_circle((0.0, EX), EYE_R + 2.0), cut=True),          # front cap is its own part
-            *ball_ops(TILT_LUGB, (0.0, 0.0, -1.0), (EX, 0.0, -CAV_R - 0.5)),                             # tilt ball: neck down into the shell
+            plate(XY, (-EYE_R - 1.0, -6.0), seg_poly([(EX - 4.0, -0.7), (EX + 5.4, -0.7), (EX + 9.4, -11.0), (EX + 9.4, -15.0), (EX - 7.3, -15.0), (EX - 7.3, -11.0)]), cut=True),   # rod slot in the ring's floor: the tilt rod sweeps here (pan +-25 x tilt +-20, 0.6 clear); it used to cut through the shell edge
+            *ball_ops(TILT_LUGB, (0.0, 0.0, -1.0), (EX, 0.0, -CAV_R - 0.5)),                             # tilt ball: neck down into the shell (added after the slot: the neck stays whole)
             *_cap_boss(EYE_SPLIT - 4.5, EYE_SPLIT + 0.0),
             plate(YZ, (EX + 9.5, EX + CAV_R + 0.5), seg_circle((0.0, 0.0), 3.0)),                     # tilt-pin bosses inside the shell
             plate(YZ, (EX - CAV_R - 0.5, EX - 9.5), seg_circle((0.0, 0.0), 3.0)),                     # (0.5 from the yoke plates)
@@ -1154,6 +1207,7 @@ def lid_ops(which):
     o = [dict(op='band', c=E, r0=r0, r1=r1, th0=th0, th1=th1)]
     o += [plate(YZ, xs, seg_rect(-40.0, 40.0, -40.0, 40.0), cut=True) for xs in ((EX + xe[1], EX + 30.0), (EX - 30.0, EX - xe[1]))]   # v4b: band ends at its ears (no pole caps past them)
     re = 3.0 if UL else 3.3                                                # v4b: small ears (outer eye corner)
+    if not UL: o += [plate(YZ, xs, seg_circle((0, 0), 3.8), cut=True) for xs in ((EX + 15.0, EX + xe[0]), (EX - xe[0], EX - 15.0))]   # v4k: band relieved round its pole inboard of the ear: the upper lid's ear turns there (was 0.34 mm from the band, now the 0.48 between the ears)
     for xs in ((EX + xe[0], EX + xe[1]), (EX - xe[1], EX - xe[0])):
         o.append(plate(YZ, xs, seg_circle((0, 0), re)))                      # ear disc: merges with the band near its pole
     P0 = lid_geom(which)[2]; xi = (EX - xe[1], EX - xe[0])
@@ -1208,14 +1262,15 @@ def tilt_crank_ops():
             holes(fr, t, horn_holes(S2, TILT_T0))] + ball_ops(TILT_A0, (-1.0, 0.0, 0.0), (EX + 0.5,) + TILT_T0) + \
            [mirror_op(o) for o in ball_ops(TILT_A0, (-1.0, 0.0, 0.0), (EX + 0.5,) + TILT_T0)]
 
+TILT_BAR_UP = 1.0                                                  # the bar meets the eye-end socket 1 above the ball centre: at full tilt it ran into the ball's neck
 def tilt_rod_ops():
     """printed link: snap socket on the crank ball (neck -x) and on the eye's pan-axis ball (neck -z), through the rear cone"""
     a, b = TILT_A0, TILT_LUGB; u = unit(sub(b, a))
-    return [cyl(a, b, 2.2)] + socket_ops(a, (-1.0, 0.0, 0.0), u) + socket_ops(b, (0.0, 0.0, -1.0), u)
+    return [cyl(a, add(b, (0.0, 0.0, TILT_BAR_UP)), 2.2)] + socket_ops(a, (-1.0, 0.0, 0.0), u) + socket_ops(b, (0.0, 0.0, -1.0), u, r=4.05)
 
 def coupon_ops():
     """fit coupon (print FIRST, flat, profile A): hole ladders in 0.05 steps round every bore size of the build, insert holes,
-    an MG90S window and an MG996R window. Ladders run small -> large from the notched corner (x = 0, y = 0).
+    an MG90S window and a DS3225 (25 kg jaw servo) window. Ladders run small -> large from the notched corner (x = 0, y = 0).
     Row 1 (y 5):  1.80 .. 2.50  -> Ø2 dowel: glue bore (PIN_FIX) = snug push, running bore (PIN_RUN) = turns freely
     Row 2 (y 13): 2.80 .. 3.50  -> Ø3 rod: press seat (ROD_PRESS) and carriage bore (ROD_SLIDE)
     Row 3 (y 22): M3 insert 3.9 .. 4.3 | M3 clearance 3.4 | horn-screw driver 4.5 | servo pilots 1.5 / 1.7 / 1.8
@@ -1224,13 +1279,12 @@ def coupon_ops():
     k, B = MICRO_MM, BIG_MM; W = 80.0; y1 = 30.0; y2 = y1 + 26.0    # REAL mm: the coupon is built unscaled
     o = [plate(XY, (0.0, 5.0), seg_rect(0.0, W, 0.0, y1)),                                          # ladders, 5 thick
          plate(XY, (0.0, 3.0), seg_rect(0.0, W, y1, y2)),                                           # MG90S window, 3 thick
-         plate(XY, (0.0, 5.0), seg_rect(0.0, W, y2, y2 + 26.0)),                                    # MG996R window, 5 thick
+         plate(XY, (0.0, 5.0), seg_rect(0.0, W, y2, y2 + 26.0)),                                    # DS3225 window, 5 thick
          plate(XY, (-0.1, 5.1), seg_rect(-0.1, 2.5, -0.1, 2.5), cut=True),                          # orientation notch
          plate(XY, (-0.1, 3.1), seg_rect(W / 2 - k['L'] / 2 - 0.3, W / 2 + k['L'] / 2 + 0.3, y1 + 13.0 - k['W'] / 2 - 0.3, y1 + 13.0 + k['W'] / 2 + 0.3), cut=True),
          plate(XY, (-0.1, 5.1), seg_rect(W / 2 - B['L'] / 2 - 0.3, W / 2 + B['L'] / 2 + 0.3, y2 + 13.0 - B['W'] / 2 - 0.3, y2 + 13.0 + B['W'] / 2 + 0.3), cut=True),
          holes(XY, (-0.1, 3.1), [(W / 2 + sx * (k['ear_span'] / 2 - (k['ear_span'] - k['L']) / 4), y1 + 13.0, 1.7) for sx in (-1, 1)])]
-    e = (B['ear_span'] - B['L']) / 2
-    for xa in (W / 2 - B['L'] / 2 - e / 2, W / 2 + B['L'] / 2 + e / 2):
+    for xa in (W / 2 - B['hole_span'] / 2, W / 2 + B['hole_span'] / 2):                              # DS3225 ear holes 49.5 x 10
         for i, dy in enumerate((-5.0, 5.0)): o += [holes(XY, (-0.1, 5.1), [(xa, y2 + 13.0 + dy, (2.4, 2.5, 2.6, 2.7)[i + 2 * (xa > W / 2)])])]   # M3 thread-forming pilots
     lad = lambda a: [round(a + 0.05 * i, 2) for i in range(15)]
     y3 = y2 + 26.0
@@ -1284,8 +1338,13 @@ def scale_op(o, s=None):
 
 # ---- mask seat (v4f): face nodes relocated under the mask plates. node_moves.py is generated by blender/gen_assign.py from the
 # approved mask (mm; sided parts: the _L node). Each moved node is the standard face_node at its new place on a strut from the old seat.
-try: from node_moves import MOVES
-except ImportError: MOVES = []
+def _node_moves():
+    # read the FILE every time: a plain `from node_moves import MOVES` is cached by a long-lived interpreter (Fusion kept building
+    # with the moves from its first import, or none at all: nodes off their plates, Cheek / NoseBridge in two pieces)
+    f = os.path.join(_HERE, 'node_moves.py')
+    if not os.path.exists(f): return []
+    sp = importlib.util.spec_from_file_location('node_moves_fresh', f); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m.MOVES
+MOVES = _node_moves()
 NODE_RAW = [False]; NODE_POST_AF = 7.0        # stand-off post: a hex column from the part to its node (reads as one boss, prints without support along its axis)
 try: STATIC_NODES = json.load(open(os.path.join(_HERE, 'out', 'gen', 'static_nodes.json')))
 except Exception: STATIC_NODES = []
@@ -1307,7 +1366,8 @@ def _moved_ops0(p):
     ops, out, i = p['ops'], [], 0
     def seat(m, back_old, n_old):
         n = unit(tuple(m['normal'])); back = sub(tuple(x / SC for x in m['new']), mul(n, FACE_NODE['t'])); a = tuple(x / SC for x in m['from']) if m.get('from') else sub(back_old, mul(n_old, 1.5))
-        return face_node(back, n) + ([hexbar(a, add(back, mul(n, 1.0)), NODE_POST_AF)] if math.dist(a, back) > 1.0 else [])
+        posts = [a] + ([(-a[0], a[1], a[2])] if abs(back[0]) < 1e-6 and abs(a[0]) > 0.5 and p['side'] == 'C' else [])     # centre-line node of a symmetric part: a post from BOTH sides (NoseBridge's node used to tie its two cheeks; on one post the other cheek was a loose piece)
+        return face_node(back, n) + ([hexbar(a_, add(back, mul(n, 1.0)), NODE_POST_AF) for a_ in posts] if math.dist(a, back) > 1.0 else [])
     late, drop = [], []
     for o in ops:                                   # P() sorts a node's late cuts to the end of the part: match them by the node frame
         if not (o.get('node') and o['op'] == 'plate'): continue
@@ -1410,16 +1470,24 @@ JAW_H = (-78.0, -75.0)                                    # hinge (y, z): high a
 JAW_G, JAW_GB = (-56.0, -84.0), (-56.0, -66.0)            # MG996R shafts: lower (left linkage), upper (right linkage)
 JAW_AL = ang2(JAW_GB, JAW_H) - ang2(JAW_G, JAW_H)         # the right linkage is the left one turned 44.5 deg about the hinge:
                                                           # same crank, same link, identical motion (no fighting between the servos)
-JAW_C0 = pol(JAW_G, 10.0, 0.0)                            # 10 mm crank straight forward: 79 deg servo for 23.8 deg jaw (3.2x leverage)
-JAW_J0 = (-55.0, -97.5)                                   # jaw lug right under the lower horn
+JAW_CR, JAW_A0, JAW_ARM_OFF = 20.0, -100.0, -40.0             # crank pin radius / rest angle; angle from the pin line to the servo's metal arm
+JAW_C0 = pol(JAW_G, JAW_CR, JAW_A0)
+JAW_J0 = (-86.0, -100.0)                                 # jaw lug: on a ramus lobe of the wall BEHIND and below the hinge (the only free sweep for the 24 mm arm)
 JAW_C0B, JAW_J0B = rot2(JAW_C0, JAW_AL, JAW_H), rot2(JAW_J0, JAW_AL, JAW_H)
 JAW_SIDE_X = (36.5, 40.5)                                 # jaw walls (outermost)
 HANGER_X, HANGER_BOSS = (31.5, 36.0), 29.5                # ground hanger inside the wall (0.5 washer gap) + bearing boss inward
 JAW_S = (SERVOS['jaw'][0][0],) + JAW_G                    # horn seat x 20.4: servo case x -15.3..15.3
-CRANK_X = (JAW_S[0] + HORN_T, JAW_S[0] + HORN_T + 5.0)
+CRANK_X = (JAW_S[0] + BIG['horn_t'], JAW_S[0] + BIG['horn_t'] + 5.0)
 LINK_X = (CRANK_X[1] + 0.5, CRANK_X[1] + 3.0)
 LUG_X = (LINK_X[1] + 0.5, JAW_SIDE_X[0] + 0.5)            # lug boss off the wall
 FLOOR_Z = (-122.0, -118.0)
+# closed-mouth rest: a pad on each jaw wall meets a foot on each ground hanger when the mouth is shut. With the head standing on its
+# jaw the upper head's weight goes through these (about 10 N each, 39 mm from the hinge) and the servos carry nothing.
+JAW_STOP_P, JAW_STOP_GAP = (-52.0, -95.0), hwu(0.5)        # pad centre on the jaw (y, z); gap = stick-on felt pad (also keeps the CAD touch-free)
+def jaw_stop_geo():
+    r = (JAW_STOP_P[0] - JAW_H[0], JAW_STOP_P[1] - JAW_H[1]); L_ = math.hypot(*r); t = (r[0] / L_, r[1] / L_); d = (-t[1], t[0])   # d = closing direction
+    F = (JAW_STOP_P[0] + d[0] * (6.0 + JAW_STOP_GAP), JAW_STOP_P[1] + d[1] * (6.0 + JAW_STOP_GAP)); e = lambda c, k: (c[0] + t[0] * k, c[1] + t[1] * k)
+    return dict(pad=(e(JAW_STOP_P, -4.0), e(JAW_STOP_P, 4.0)), foot=(e(F, -4.0), e(F, 4.0)), arm=(F[0] + 3.0 * d[0], F[1] + 3.0 * d[1]))
 JAW_REAR_Y = (-72.0, -68.0)                               # low rear wall: ties the two walls (gum servos sit just ahead)
 
 def solve_jaw4(deg):
@@ -1437,7 +1505,9 @@ CHIN_NODE_X = 13.0
 def jaw_ops():
     H = JAW_H
     def wall(J):                                       # tall side plate: hinge at the top-back, drive lug, down to the floor and chin
-        return [plate(YZ, JAW_SIDE_X, seg_hull([H, J, (-48.0, -108.0), (-44.0, -116.0), (JAW_REAR_Y[0] + 5.0, -116.0)], 6.0)),   # v4h: front corner 10 further back: the gum-arm jaw plate sweeps across here   # v4: front corner 18 back (chin narrows)
+        sg = jaw_stop_geo()
+        return [plate(YZ, JAW_SIDE_X, seg_hull([H, J, JAW_STOP_P, (-49.0, -108.0), (-46.0, -116.0), (JAW_REAR_Y[0] + 5.0, -116.0)], 6.0)),
+                plate(YZ, (HANGER_X[0], JAW_SIDE_X[0] + 0.5), seg_stadium(sg['pad'][0], 3.0, sg['pad'][1], 3.0)),      # closed-mouth rest pad (flat side up-forward)   # v4h: front corner 10 further back: the gum-arm jaw plate sweeps across here   # v4: front corner 18 back (chin narrows)
                 cyl((LUG_X[0], J[0], J[1]), (JAW_SIDE_X[0] + 0.5, J[0], J[1]), 4.5),            # lug boss: link pin glued here
                 tag(HW.through(YZ, (LUG_X[0], JAW_SIDE_X[1]), [J + (TAP3,)]), 'p3'),            # 3 mm link pin glued here
                 HW.through(YZ, JAW_SIDE_X, [H + (HW.BRG_OD,)]),                                 # hinge: F693ZZ bearing pressed in from the outer face (flange outside), M3 axle into the hanger
@@ -1445,7 +1515,7 @@ def jaw_ops():
                 *face_node((JAW_SIDE_X[1],) + JAW_SIDE_NODE, (1.0, 0.0, 0.0))]                  # jaw-side plate (mandible body)
     side = wall(JAW_J0) + [mirror_op(q) for q in wall(JAW_J0B)]
     lug = []
-    pts = [(40.5, JAW_REAR_Y[0]), (40.5, -38.0), (22.0, -10.0), (19.5, 8.0), (16.0, 19.0), (8.0, 27.0)]   # v4h: floor edge 6 mm inboard at mid-jaw (the gum-arm jaw plate sweeps past it) # v4g: chin 11.5 forward again (mask chin), carries the chin nodes directly
+    pts = [(40.5, JAW_REAR_Y[0]), (40.5, -38.0), (22.0, -10.0), (19.5, 8.0), (16.0, 19.0), (8.0, 27.0)]   # v4h: floor edge 6 mm inboard at mid-jaw (the gum-arm jaw plate sweeps past it)
     #pts = [(40.5, JAW_REAR_Y[0]), (40.5, -38.0), (30.0, -10.0), (19.0, 8.0), (5.0, 15.5)]   # v4: chin 20 back (target face)     # back to the hinge box; narrows to a pointed chin
     pts = pts + [(-x, y) for x, y in pts]
     zc = FLOOR_Z[0] + FACE_NODE['af'] / math.sqrt(3)                                         # chin node sits ON the floor plane (prints floor down)
@@ -1459,14 +1529,18 @@ def jaw_ops():
     for sx in (1.0, -1.0): o += HW.tie_slots(XY, FLOOR_Z, (sx * 14.0, -65.5), along=(1.0, 0.0))   # jaw servo leads: tie at the hinge (least motion)
     k = math.sqrt(85.0); ch = dict(o=(35.3, 0.0, -122.0), u=(0.0, 1.0, 0.0), v=(7.0 / k, 0.0, 6.0 / k))   # v4c: 40 deg chamfer along the jaw's
     cut = plate(ch, (0.0, 20.0), seg_rect(-80.0, -15.0, -10.0, 8.4), cut=True)                      # lower outer edge (mandible angle), below the side node
-    return o + [cut, mirror_op(cut)]
+    fc = plate(XY, (FLOOR_Z[0] - 0.1, FLOOR_Z[1] + 0.1), seg_poly([(42.5, -41.0), (30.0, -41.0), (26.0, -24.0), (24.0, -12.0), (24.0, 5.0), (42.5, 5.0)]), cut=True)   # v4k: floor edge notched in front of the side wall: the under-jaw plate on the gum arm rises through here with the gum raised and the smile on (was 2.4 mm INTO the floor)
+    return o + [cut, mirror_op(cut), fc, mirror_op(fc)]
 
 def jaw_crank_ops(right=False):
-    """MG996R horn crank (one part, used twice): hub on the horn, link pin glued 10 mm out, horn screw on the back lobe"""
+    """jaw crank (one part, used twice): a plate on the outer face of the DS3225's metal arm, 2x M3 into the arm's own holes
+    (20 and 24 mm), link pin glued 31 mm out on the same line"""
     G, C = (JAW_GB, JAW_C0B) if right else (JAW_G, JAW_C0); a = math.degrees(ang2(C, G))
-    hs = pol(G, HW.MG996R_HORN_R[0], a + 180.0)
-    o = [plate(YZ, CRANK_X, seg_circle(G, 8.0)), plate(YZ, CRANK_X, seg_stadium(hs, 4.0, C, 5.0)),
-         HW.through(YZ, CRANK_X, [G + (HW.HORN_DRIVER + 0.5,), hs + (HW.MG996R_HORN_PILOT,)]), tag(HW.through(YZ, CRANK_X, [C + (TAP3,)]), 'p3')]
+    hs = [pol(G, rr, a + JAW_ARM_OFF) for rr in HW.MG996R_HORN_R]
+    o = [plate(YZ, CRANK_X, seg_circle(G, 8.0)), plate(YZ, CRANK_X, seg_stadium(G, 6.0, C, 5.0)), plate(YZ, CRANK_X, seg_stadium(G, 6.0, hs[1], 5.2)),
+         HW.through(YZ, CRANK_X, [G + (hwu(7.5),)]), tag(HW.through(YZ, CRANK_X, [C + (TAP3,)]), 'p3')]     # centre: the arm's M3 screw head
+    o += [plate(YZ, (CRANK_X[0] - 0.1, CRANK_X[1] + 0.1), seg_stadium(hs[0], HW.M3_CLR / 2, hs[1], HW.M3_CLR / 2), cut=True),     # one slot for both arm screws
+          plate(YZ, (CRANK_X[1] - HW.M3_CB_H, CRANK_X[1] + 0.1), seg_stadium(hs[0], HW.M3_CB_D / 2, hs[1], HW.M3_CB_D / 2), cut=True)]   # heads sunk: the link sweeps over them
     return [mirror_op(q) for q in o] if right else o
 
 def jaw_link_ops(right=False):
@@ -1474,10 +1548,13 @@ def jaw_link_ops(right=False):
     o = [plate(YZ, LINK_X, seg_stadium(C, 4.0, J, 4.0)), tag(HW.through(YZ, LINK_X, [C + (BUSH3,), J + (BUSH3,)]), 'p3')]      # 3 mm pins: 9.6 mm wide link
     return [mirror_op(q) for q in o] if right else o
 
+STOP_X = (HANGER_X[0] + 1.4, HANGER_X[1])                  # rest arm + foot: inboard face 1.2 back from the hanger's, the gum crescent's foot sweeps past it (was 0.1 mm INTO it at gum 25, jaw part open)
 def jaw_hanger_ops():
     """left ground hanger from the bridge down to the hinge, bearing boss inboard (pin runs here)"""
     H = JAW_H; xs = JAW_SIDE_X[1] - HW.BRG_W                  # inner face of the bearing (its outer face is flush with the wall's outside)
+    sg = jaw_stop_geo()
     return [plate(YZ, HANGER_X, seg_stadium((H[0], BRIDGE_TOP - 7.0), 7.0, H, 7.0)),
+            plate(YZ, STOP_X, seg_stadium(H, 5.0, sg['arm'], 3.5)), plate(YZ, STOP_X, seg_stadium(sg['foot'][0], 3.0, sg['foot'][1], 3.0)),   # rest arm + foot over the jaw's pad
             cyl((HANGER_BOSS, H[0], H[1]), (HANGER_X[0] + 0.5, H[0], H[1]), 4.0),
             cyl((HANGER_X[1] - 0.5, H[0], H[1]), (xs, H[0], H[1]), HW.BRG_SEAT / 2),                 # seat ring: the M3 axle clamps the bearing's inner race onto it
             *HW.insert((HANGER_BOSS, H[0], H[1]), (-1.0, 0.0, 0.0)),                                 # insert from the inboard boss face: the axle pulls it INTO the plastic
@@ -1502,9 +1579,10 @@ def jaw_mount_ops():
     xs = (43.5, _earx('smile')[1])                                       # ear plane back to the bridge edge (x 44)
     sw = plate(YZ, tuple(sorted(xs)), seg_poly([(-43.5, -47.5), (-30.0, -47.5), (-24.0, -41.0), (-24.0, -31.2), (-43.5, -38.0)]))   # v4g: rear edge 0.6 mm clear of the eye frame's side bar (servo moved inboard)
     o += [sw, mirror_op(sw)]                                                   # smile bracket -> bridge edge
-    sr = plate(YZ, (36.3, 39.7), seg_rect(-14.7, -12.2, -54.5, -41.9), cut=True)      # v4j: relief in the smile bracket's front rim: the smile link swung 1.2 mm into it (smile 30 with gum -10, and at nose low)
+    sr = plate(YZ, (36.3, 39.7), seg_rect(-14.7, -12.2, -67.0, -41.9), cut=True)      # v4j: relief in the smile bracket's front rim: the smile link swung 1.2 mm into it (smile 30 with gum -10, and at nose low)
     sr2 = plate(YZ, (36.3, 39.7), seg_rect(-16.0, -12.2, -48.4, -41.9), cut=True)      # deeper over the end tab (link comes 2.4 in there); 2.9 wall left to the ear screw
-    o += [sr, mirror_op(sr), sr2, mirror_op(sr2)]
+    sr3 = plate(YZ, (36.3, 39.7), seg_poly([(-12.0, -72.0), (-17.0, -72.0), (-12.0, -61.0)]), cut=True)   # v4k: bracket plate's lower front corner cut off (4.3 mm left to the ear screw): the upper gum arm sweeps across it with the jaw open and the gum raised (was 0.4 mm INTO it)
+    o += [sr, mirror_op(sr), sr2, mirror_op(sr2), sr3, mirror_op(sr3)]
     _LUB = SERVOS['lip_up'][0][1] - MICRO['W'] / 2 - 0.3                    # v4: web stops 0.3 behind the lip servo body
     o += [plate(YZ, _earx('lip_up'), seg_poly([(-41.0, -48.0), (_LUB, -48.0), (_LUB, -33.3), (18.6 + DFH, -33.3), (18.6 + DFH, -30.0),   # v3x: top 1.8 lower (nose carriage at the bottom of its travel)
                                                           
@@ -1514,7 +1592,7 @@ def jaw_mount_ops():
 
 # ================================================================ poses
 REST = dict(jaw=0.0, pan=0.0, tilt=0.0, blink=0.0, brow=0.0, brow_c=0.0, nose=0.0, smile=0.0, lip_up=0.0, lip_c=0.0, gum=0.0)
-RANGE = dict(jaw=(0, 79), pan=(-25, 25), tilt=(-20, 20), blink=(0, 1), brow=(-12, 12), brow_c=(-18, 25), nose=(-12, 8), smile=(-8, 30),
+RANGE = dict(jaw=(0, 30.6), pan=(-25, 25), tilt=(-20, 20), blink=(0, 1), brow=(-12, 12), brow_c=(-18, 25), nose=(-12, 8), smile=(-8, 30),
              lip_up=(-2, 14), lip_c=(0, 15), gum=(-10, 25))   # lips press together at lip_up -18 + lip_c -10 (0.7 mm left)
 
 def poses(st):
@@ -1619,7 +1697,7 @@ if __name__ == '__main__':
     for pan in (-25, 0, 25):
         print('pan', pan, 'tilt crank deg', [round(math.degrees(solve_eyes(math.radians(pan), math.radians(t))[1]), 1) for t in (-20, 0, 20)])
     print('jaw4', [(d, round(math.degrees(solve_jaw4(d)[0]), 1)) for d in range(0, 61, 10)])
-    print('face', sum(face_solve(dict(REST, nose=n, smile=a, jaw=jw, gum=g)) is None for n in RANGE['nose'] for a in RANGE['smile'] for jw in (0, 40, 79) for g in RANGE['gum']), 'unsolved')
+    print('face', sum(face_solve(dict(REST, nose=n, smile=a, jaw=jw, gum=g)) is None for n in RANGE['nose'] for a in RANGE['smile'] for jw in (0, 15.3, 30.6) for g in RANGE['gum']), 'unsolved')
     print('parts', len(parts()), 'ops', sum(len(p['ops']) for p in parts()))
     for n in ('brow',):
         print(n, 'link', round(slider_link_geom(n)[3], 1), 'slide mm at -/+:', [round(solve_slider(n, RANGE[n][i])[2], 1) for i in (0, 1)])

@@ -28,7 +28,19 @@ Files are also sorted into `out/print/by_order/` (0_coupon ... 9_face_plates). A
 
 **cortex** (1 parts, 291 cm3): Cortex
 
-Skeleton total 940 cm3 solid (about 1165 g of PLA at 100%; far less at normal infill).
+Skeleton total about 940 cm3 solid (about 1165 g of PLA at 100%; far less at the infill below).
+
+### Print settings by part
+
+The jaw servos lift everything above the hinge when the head stands on its jaw, so the upper head is printed light.
+
+| Parts | Walls | Infill |
+|---|---|---|
+| Jaw, Base, JawCrank, JawLink (carry the jaw loads) | 4 | 30% gyroid |
+| Core, EyeFrames, Forehead, Cheeks, Cortex and every small lever | 4 | 15% gyroid |
+| Face plates | 3 | 15% gyroid |
+
+Keep 4 walls on skeleton parts: the heat-set inserts and pin holes sit in the walls, not the infill.
 
 ## Face plates (`out/print/plates/`)
 
@@ -90,7 +102,7 @@ Skeleton screw lengths are an estimate from each joint's grip length plus a 4 mm
 | M3 heat-set insert (skeleton joints) | 46 |
 | servo ear screw | 40 |
 | horn screw | 18 |
-| MG996R servo (jaw) | 2 |
+| DS3225 25 kg servo (jaw), with metal arm | 2 |
 | micro servo (MG90S class) | 16 |
 | 2 mm dowel pin, 7 mm | 9 |
 | 2 mm dowel pin, 8 mm | 21 |

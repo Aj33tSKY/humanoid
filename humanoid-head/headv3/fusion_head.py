@@ -331,7 +331,10 @@ POLISH_LOG = {}
 def build_part(root, name, ops, polish=True, safe=False):
     occ = root.occurrences.addNewComponent(adsk.core.Matrix3D.create()); comp = occ.component; comp.name = name
     if name.startswith(NO_POLISH):
-        for op in ops: run_op(comp, op)
+        for op in ops:
+            try: run_op(comp, op)
+            except RuntimeError as ex:                           # as below: a cut whose region is already empty (node spot-face over free air) removes nothing
+                if 'No target body' not in str(ex) and 'extrudes.empty' not in str(ex): raise
         _join_all(comp)
     else:                                                       # solids -> one body -> fillets -> every cut / pocket / late op in order
         post = _post_solids(root, name, ops)                     # solids built over an earlier cut keep their place after it
@@ -507,8 +510,7 @@ def sweep_bb(states, names=None, minv=0.15):
         for x in des.analyzeInterference(ii):
             a, b = _nm(x.entityOne), _nm(x.entityTwo); v = x.interferenceBody.volume * 1000
             if v < minv or (names and not any(n in a or n in b for n in names)): continue
-            if frozenset(_base(n) for n in (a, b)) in RIG.JOINED and (a[-2:] == b[-2:] or a[-2:] not in ('_L', '_R') or b[-2:] not in ('_L', '_R')): continue
-            bb = x.interferenceBody.boundingBox
+            bb = x.interferenceBody.boundingBox                # ball joints are NOT skipped any more: the real ball sits clear inside its socket cavity
             out.append((a, b, round(v, 1), [round(c * 10) for c in (bb.minPoint.x, bb.minPoint.y, bb.minPoint.z, bb.maxPoint.x, bb.maxPoint.y, bb.maxPoint.z)]))
     set_pose({})
     return out
@@ -519,7 +521,7 @@ def sweep_bb(states, names=None, minv=0.15):
 def _talk():
     k, t = [(0.0, {})], 0.0
     for jf, lu, lc in ((22, -8, 8), (8, 10, -6), (30, -12, 12), (12, 6, -4), (26, -6, 10), (6, 12, -8), (18, 0, 4)):
-        t += 0.28; k.append((t, dict(jaw=jf * 1.75, lip_up=lu, lip_c=lc, gum=-jf * 0.4, smile=jf * 0.4)))
+        t += 0.28; k.append((t, dict(jaw=jf * 0.68, lip_up=lu, lip_c=lc, gum=-jf * 0.4, smile=jf * 0.4)))
     return k + [(t + 0.35, {})]
 
 def _each_servo():
@@ -532,14 +534,14 @@ def _smile():
     """eyes lead (squint + soft brow lift), smile lines + gums pull up/out, open into a grin with a little laugh, ease off"""
     eyes = dict(blink=0.3, brow=10, brow_c=12)
     closed = dict(eyes, smile=30, gum=-18, nose=8, lip_up=8)
-    grin = dict(closed, gum=-24, lip_up=14, lip_c=-10, jaw=28, blink=0.4, nose=12)
+    grin = dict(closed, gum=-24, lip_up=14, lip_c=-10, jaw=10.8, blink=0.4, nose=12)
     return [(0.0, {}),
             (0.35, dict(blink=0.15, brow=5, brow_c=6)),                                  # eyes start to smile
             (0.9, dict(closed, smile=18, gum=-10)),                                      # smile builds
             (1.3, closed), (2.1, closed),                                                # closed-mouth smile, hold
             (2.6, grin),                                                                 # opens into a grin
-            (2.8, dict(grin, jaw=18, blink=0.45)), (3.0, dict(grin, jaw=33)),         # little laugh
-            (3.2, dict(grin, jaw=19, blink=0.45)), (3.45, grin),
+            (2.8, dict(grin, jaw=7.0, blink=0.45)), (3.0, dict(grin, jaw=12.8)),         # little laugh
+            (3.2, dict(grin, jaw=7.4, blink=0.45)), (3.45, grin),
             (4.3, grin),
             (4.9, dict(closed, smile=24, gum=-14)),                                      # settles back to a soft smile
             (5.5, dict(closed, smile=24, gum=-14)),
@@ -555,15 +557,15 @@ SEQS = {
     'sad':     [(0.0, {}), (0.9, dict(brow_c=35, brow=-30, smile=-8, gum=25, lip_c=15, blink=0.25, tilt=-10)),
                 (2.4, dict(brow_c=35, brow=-30, smile=-8, gum=25, lip_c=15, blink=0.3, tilt=-12)), (3.2, {})],
     'angry':   [(0.0, {}), (0.6, dict(brow_c=-35, brow=30, nose=15, lip_up=18, gum=20, blink=0.35)),
-                (1.8, dict(brow_c=-35, brow=30, nose=18, lip_up=22, gum=22, blink=0.4, jaw=10)), (2.6, {})],
+                (1.8, dict(brow_c=-35, brow=30, nose=18, lip_up=22, gum=22, blink=0.4, jaw=3.9)), (2.6, {})],
     'sneer':   [(0.0, {}), (0.6, dict(nose=20, lip_up=25, brow_c=-20, smile=20)), (1.6, dict(nose=20, lip_up=25, brow_c=-20, smile=20)), (2.2, {})],
     'brows':   [(0.0, {}), (0.8, dict(brow=35)), (1.4, dict(brow=35)), (2.2, dict(brow=-35)), (2.8, dict(brow=-35)), (3.6, {}),
                 (4.4, dict(brow_c=35)), (5.0, dict(brow_c=35)), (5.8, dict(brow_c=-35)), (6.4, dict(brow_c=-35)),
                 (7.2, dict(brow=35, brow_c=-35)), (7.8, dict(brow=35, brow_c=-35)), (8.6, dict(brow=-30, brow_c=35)), (9.2, dict(brow=-30, brow_c=35)), (10.0, {})],
     'nose':    [(0.0, {}), (1.0, dict(nose=-20)), (1.6, dict(nose=-20)), (3.0, dict(nose=20)), (3.6, dict(nose=20)),
                 (4.6, dict(nose=-20)), (5.6, dict(nose=20)), (6.6, {})],
-    'surprise':[(0.0, {}), (0.5, dict(brow=35, brow_c=35, jaw=70, lip_up=-15, lip_c=12)), (1.8, dict(brow=35, brow_c=35, jaw=70, lip_up=-15, lip_c=12)), (2.6, {})],
-    'jaw':     [(0.0, {}), (1.0, dict(jaw=79)), (1.8, dict(jaw=79)), (3.0, {})],
+    'surprise':[(0.0, {}), (0.5, dict(brow=35, brow_c=35, jaw=27.1, lip_up=-15, lip_c=12)), (1.8, dict(brow=35, brow_c=35, jaw=27.1, lip_up=-15, lip_c=12)), (2.6, {})],
+    'jaw':     [(0.0, {}), (1.0, dict(jaw=30.6)), (1.8, dict(jaw=30.6)), (3.0, {})],
     'servos':  _each_servo(),
 }
 

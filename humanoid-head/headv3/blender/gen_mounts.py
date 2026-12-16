@@ -30,22 +30,38 @@ def prism(name, c0, c1, r0, r1, n=32, spin=None):
     o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); return o
 def vol(o):
     bm = bmesh.new(); bm.from_mesh(o.data); v = abs(bm.calc_volume()); bm.free(); return v
-FAIL = []; RETRY = []
+FAIL = []; RETRY = []; LEAK = []
+def nopen(me):
+    """edges of a mesh that do not join exactly two faces (0 on a closed solid)"""
+    bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4); k = sum(1 for e in bm.edges if len(e.link_faces) != 2); bm.free(); return k
+def turned(tool):
+    """the same tool turned 5.6 deg about its own axis and 0.3 % larger: a cut whose faces coincide with an earlier cut upsets the exact solver"""
+    V = [v.co.copy() for v in tool.data.vertices]; h = len(V) // 2; c0 = sum(V[:h], Vector()) / h; c1 = sum(V[h:], Vector()) / h; c = (c0 + c1) / 2
+    M = Matrix.Translation(c) @ Matrix.Rotation(math.radians(5.6), 4, (c1 - c0).normalized()) @ Matrix.Scale(1.003, 4) @ Matrix.Translation(-c)
+    t2 = bpy.data.objects.new(tool.name + '2', tool.data.copy()); t2.data.transform(M); bpy.context.scene.collection.objects.link(t2); return t2
 def boolean(target, tool, op, clean=False, check=None):
-    """guarded: a boolean that changes the plate's volume by more than the tool could is undone and reported (open or self-crossing plate mesh)"""
-    keep = target.data.copy(); v0 = vol(target); vt = vol(tool); v1 = 0.0
-    for solver in ('EXACT', 'MANIFOLD', 'FLOAT', 'FAST'):                    # a plate with a tight fold can upset one solver: try the next before giving up
-        target.data = keep.copy(); m = target.modifiers.new('b', 'BOOLEAN'); m.operation = op; m.object = tool
-        try: m.solver = solver
-        except TypeError: target.modifiers.remove(m); continue
-        bpy.context.view_layer.objects.active = target
-        try: bpy.ops.object.modifier_apply(modifier=m.name)
-        except RuntimeError: target.modifiers.clear(); continue
-        v1 = vol(target)
-        if not (v1 < 0.6 * v0 - vt or v1 > 1.4 * v0 + vt or len(target.data.polygons) == 0) and (check is None or check(target, v0, v1)):      # check: the cut / add really happened (a solver can return the plate unchanged)
-            if solver != 'EXACT': RETRY.append((target.name[3:], op, solver))
-            bpy.data.objects.remove(tool); bpy.data.meshes.remove(keep); return True
-    bpy.data.objects.remove(tool); FAIL.append((target.name[3:], op, round(v0), round(vt), round(v1))); target.data = keep; return False
+    """guarded: a boolean that changes the plate's volume by more than the tool could is undone and reported (open or self-crossing plate mesh).
+    v4l: the result must also stay a closed solid. The fallback solvers could leave the rim of a hole open; the print export then capped that hole."""
+    keep = target.data.copy(); v0 = vol(target); vt = vol(tool); v1 = 0.0; n0 = nopen(keep); t2 = turned(tool) if op == 'DIFFERENCE' else None
+    tries = [(sv, tl) for sv in ('EXACT', 'MANIFOLD', 'FLOAT', 'FAST') for tl in ((tool, t2) if t2 else (tool,))]
+    def done(ok):
+        bpy.data.objects.remove(tool)
+        if t2: bpy.data.objects.remove(t2)
+        return ok
+    for closed in (True, False):                                             # first a result that is a closed solid; only if no solver gives one, the old rule (and it is reported)
+        for solver, tl in tries:
+            target.data = keep.copy(); m = target.modifiers.new('b', 'BOOLEAN'); m.operation = op; m.object = tl
+            try: m.solver = solver
+            except TypeError: target.modifiers.remove(m); continue
+            bpy.context.view_layer.objects.active = target
+            try: bpy.ops.object.modifier_apply(modifier=m.name)
+            except RuntimeError: target.modifiers.clear(); continue
+            v1 = vol(target)
+            if not (v1 < 0.6 * v0 - vt or v1 > 1.4 * v0 + vt or len(target.data.polygons) == 0) and (check is None or check(target, v0, v1)) and (not closed or nopen(target.data) <= n0):
+                if solver != 'EXACT' or tl is t2: RETRY.append((target.name[3:], op, solver + ('' if tl is tool else ' turned')))
+                if not closed: LEAK.append((target.name[3:], op, solver, nopen(target.data) - n0))
+                bpy.data.meshes.remove(keep); return done(True)
+    FAIL.append((target.name[3:], op, round(v0), round(vt), round(v1))); target.data = keep; return done(False)
 for p in plates:                                                # weld the centre seam of mirrored plates so the booleans see closed solids
     bm = bmesh.new(); bm.from_mesh(p.data); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.02); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(p.data); bm.free(); p.data.update()
     ec = {}
@@ -122,6 +138,7 @@ for r in rep:
     if r.get('flags') and not r['part'].endswith('_R'): print('MOUNTS FLAG', r['node'], r['part'], '->', r['plate'], r['flags'])
 print('MOUNTS ok', sum(1 for r in rep if r['plate'] and not r['flags']), 'flagged', sum(1 for r in rep if r.get('flags')), '| edge mm min', min(r['edge'] for r in rep if r['plate']), '| engagement mm', sorted({r['engage'] for r in rep if r['plate']}))
 print('MOUNTS failed booleans (undone):', FAIL, '| done with a fallback solver:', RETRY)
+print('MOUNTS cuts that left open edges (must be none):', LEAK, '| open edges per plate:', {p_.name[3:]: nopen(p_.data) for p_ in plates if nopen(p_.data)})
 print('MOUNTS nodes without a plate:', [(r['node'], r['part']) for r in rep if not r['plate']])
 print('MOUNTS screw holes NOT cut:', NOHOLE)
 print('MOUNTS countersinks NOT cut:', NOSINK)

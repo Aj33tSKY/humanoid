@@ -1,0 +1,753 @@
+{
+ "Base": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 16.6,
+  "thin_box": [
+   -47.7,
+   -131.6,
+   -103.1,
+   47.7,
+   19.1,
+   -36.6
+  ],
+  "gap_mm2": 1.4,
+  "gap_box": [
+   -47.7,
+   -33.3,
+   -54.1,
+   47.7,
+   -29.7,
+   -50.2
+  ]
+ },
+ "BrowArm_L": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": null,
+  "gap_mm2": 0.0,
+  "gap_box": null
+ },
+ "BrowCArm": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": null,
+  "gap_mm2": 0.0,
+  "gap_box": null
+ },
+ "BrowCLink": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": null,
+  "gap_mm2": 0.0,
+  "gap_box": null
+ },
+ "BrowCSlider": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 3.1,
+  "thin_box": [
+   -14.7,
+   9.3,
+   33.4,
+   14.7,
+   21.0,
+   69.2
+  ],
+  "gap_mm2": 0.0,
+  "gap_box": [
+   3.5,
+   10.5,
+   69.2,
+   3.5,
+   10.5,
+   69.2
+  ]
+ },
+ "BrowLink_L": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": null,
+  "gap_mm2": 0.0,
+  "gap_box": null
+ },
+ "BrowSlider_L": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": null,
+  "gap_mm2": 15.8,
+  "gap_box": [
+   54.1,
+   -6.1,
+   69.0,
+   54.1,
+   -6.1,
+   69.0
+  ]
+ },
+ "Cheek_L": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.4,
+  "thin_box": [
+   42.3,
+   2.6,
+   -30.8,
+   42.7,
+   2.8,
+   -30.1
+  ],
+  "gap_mm2": 1.7,
+  "gap_box": [
+   38.3,
+   3.6,
+   -33.2,
+   42.9,
+   5.9,
+   -27.0
+  ]
+ },
+ "Core": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 5.8,
+  "thin_box": [
+   -36.5,
+   -139.4,
+   -8.1,
+   36.5,
+   -88.8,
+   77.0
+  ],
+  "gap_mm2": 0.0,
+  "gap_box": [
+   -6.6,
+   -43.2,
+   -7.2,
+   -6.6,
+   -42.4,
+   -3.0
+  ]
+ },
+ "Cortex": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 11.6,
+  "thin_box": [
+   -84.1,
+   -160.0,
+   -78.2,
+   84.1,
+   -45.9,
+   115.6
+  ],
+  "gap_mm2": 29.6,
+  "gap_box": [
+   -86.8,
+   -144.0,
+   -78.9,
+   86.8,
+   -32.9,
+   118.3
+  ]
+ },
+ "EyeCap_L": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": null,
+  "gap_mm2": 0.0,
+  "gap_box": null
+ },
+ "EyeFrame_L": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": [
+   66.6,
+   -33.3,
+   -4.2,
+   66.6,
+   -33.3,
+   4.2
+  ],
+  "gap_mm2": 1.0,
+  "gap_box": [
+   46.7,
+   -88.3,
+   1.6,
+   46.9,
+   -87.8,
+   2.5
+  ]
+ },
+ "Eye_L": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": [
+   31.2,
+   -9.6,
+   -13.8,
+   58.9,
+   4.2,
+   3.2
+  ],
+  "gap_mm2": 3.2,
+  "gap_box": [
+   32.8,
+   -1.0,
+   -10.6,
+   57.2,
+   2.8,
+   10.5
+  ]
+ },
+ "EyebrowArm_L": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": null,
+  "gap_mm2": 0.0,
+  "gap_box": null
+ },
+ "Eyebrow_L": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.5,
+  "thin_box": [
+   13.3,
+   12.9,
+   36.3,
+   48.0,
+   26.6,
+   40.4
+  ],
+  "gap_mm2": 3.7,
+  "gap_box": [
+   44.7,
+   12.8,
+   35.4,
+   45.8,
+   15.0,
+   40.5
+  ]
+ },
+ "Forehead": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 17.2,
+  "thin_box": [
+   -73.9,
+   -32.4,
+   17.1,
+   71.9,
+   15.8,
+   98.9
+  ],
+  "gap_mm2": 4.1,
+  "gap_box": [
+   -74.7,
+   -33.5,
+   33.5,
+   73.8,
+   -12.5,
+   92.7
+  ]
+ },
+ "GumArm_L": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": null,
+  "gap_mm2": 0.0,
+  "gap_box": null
+ },
+ "GumUpper_L": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 3,
+  "thin_mm2": 2.6,
+  "thin_box": [
+   30.7,
+   -18.4,
+   -125.8,
+   49.1,
+   4.9,
+   -85.6
+  ],
+  "gap_mm2": 0.0,
+  "gap_box": null
+ },
+ "Gum_L": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 1.0,
+  "thin_box": [
+   22.8,
+   -33.0,
+   -126.4,
+   38.2,
+   5.3,
+   -111.2
+  ],
+  "gap_mm2": 0.0,
+  "gap_box": [
+   35.5,
+   -29.8,
+   -111.0,
+   35.5,
+   -29.8,
+   -111.0
+  ]
+ },
+ "Jaw": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.9,
+  "thin_box": [
+   -49.2,
+   -77.7,
+   -141.5,
+   20.8,
+   -51.7,
+   -115.9
+  ],
+  "gap_mm2": 0.8,
+  "gap_box": [
+   -48.7,
+   -88.8,
+   -141.6,
+   51.9,
+   -51.8,
+   -119.9
+  ]
+ },
+ "JawCrank": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": null,
+  "gap_mm2": 0.0,
+  "gap_box": null
+ },
+ "JawCrank2": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": null,
+  "gap_mm2": 0.0,
+  "gap_box": null
+ },
+ "JawLink": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": null,
+  "gap_mm2": 0.0,
+  "gap_box": null
+ },
+ "JawLink2": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": null,
+  "gap_mm2": 0.0,
+  "gap_box": null
+ },
+ "LidLowRod_L": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": null,
+  "gap_mm2": 0.0,
+  "gap_box": null
+ },
+ "LidLow_L": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": null,
+  "gap_mm2": 0.0,
+  "gap_box": null
+ },
+ "LidUpArm_L": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": null,
+  "gap_mm2": 0.0,
+  "gap_box": null
+ },
+ "LidUpRod_L": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": null,
+  "gap_mm2": 0.0,
+  "gap_box": null
+ },
+ "LidUp_L": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.1,
+  "thin_box": [
+   27.7,
+   -4.0,
+   6.7,
+   28.0,
+   -3.7,
+   7.6
+  ],
+  "gap_mm2": 1.0,
+  "gap_box": [
+   27.6,
+   -4.0,
+   6.7,
+   27.9,
+   -1.3,
+   8.0
+  ]
+ },
+ "LipCArm": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": null,
+  "gap_mm2": 0.0,
+  "gap_box": null
+ },
+ "LipCLever": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": [
+   14.6,
+   23.5,
+   -105.6,
+   15.3,
+   23.6,
+   -105.4
+  ],
+  "gap_mm2": 6.4,
+  "gap_box": [
+   -11.8,
+   28.4,
+   -103.5,
+   12.6,
+   29.3,
+   -99.6
+  ]
+ },
+ "LipCRod": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": null,
+  "gap_mm2": 0.0,
+  "gap_box": null
+ },
+ "LipUpArm": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": null,
+  "gap_mm2": 0.0,
+  "gap_box": null
+ },
+ "LipUpLever": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 6,
+  "thin_mm2": 0.0,
+  "thin_box": [
+   -14.2,
+   30.3,
+   -88.2,
+   -6.9,
+   35.1,
+   -88.0
+  ],
+  "gap_mm2": 3.2,
+  "gap_box": [
+   -15.4,
+   30.0,
+   -86.4,
+   7.3,
+   34.9,
+   -78.9
+  ]
+ },
+ "LipUpRod": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": null,
+  "gap_mm2": 0.0,
+  "gap_box": null
+ },
+ "NoseArm": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": null,
+  "gap_mm2": 0.0,
+  "gap_box": null
+ },
+ "NoseBridge": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": null,
+  "gap_mm2": 1.1,
+  "gap_box": [
+   6.1,
+   34.3,
+   -19.8,
+   6.3,
+   34.7,
+   -19.5
+  ]
+ },
+ "NoseLink": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": null,
+  "gap_mm2": 0.0,
+  "gap_box": null
+ },
+ "NoseSlider": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 3.5,
+  "thin_box": [
+   -20.6,
+   22.4,
+   -47.2,
+   20.4,
+   24.6,
+   -26.2
+  ],
+  "gap_mm2": 2.0,
+  "gap_box": [
+   -16.6,
+   26.3,
+   -37.6,
+   15.2,
+   26.3,
+   -37.5
+  ]
+ },
+ "NoseTip": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.1,
+  "thin_box": [
+   -0.9,
+   60.5,
+   -54.6,
+   0.9,
+   60.5,
+   -54.6
+  ],
+  "gap_mm2": 0.7,
+  "gap_box": [
+   -3.6,
+   60.6,
+   -54.7,
+   3.5,
+   60.7,
+   -54.5
+  ]
+ },
+ "PanArm": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": null,
+  "gap_mm2": 0.0,
+  "gap_box": null
+ },
+ "SmileArm_L": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": [
+   56.6,
+   -7.8,
+   -55.4,
+   56.6,
+   -7.8,
+   -55.4
+  ],
+  "gap_mm2": 0.0,
+  "gap_box": null
+ },
+ "SmileDrive_L": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.6,
+  "thin_box": [
+   36.8,
+   -11.5,
+   -60.9,
+   61.1,
+   -1.9,
+   -49.9
+  ],
+  "gap_mm2": 0.0,
+  "gap_box": null
+ },
+ "SmileLink_L": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": null,
+  "gap_mm2": 0.0,
+  "gap_box": null
+ },
+ "SmileLow_L": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 3,
+  "thin_mm2": 0.7,
+  "thin_box": [
+   38.7,
+   4.6,
+   -82.8,
+   40.8,
+   19.5,
+   -78.0
+  ],
+  "gap_mm2": 2.5,
+  "gap_box": [
+   38.5,
+   18.2,
+   -86.8,
+   41.1,
+   19.9,
+   -82.6
+  ]
+ },
+ "SmileUp_L": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": null,
+  "gap_mm2": 0.0,
+  "gap_box": [
+   49.0,
+   -0.1,
+   -69.4,
+   49.5,
+   2.5,
+   -66.2
+  ]
+ },
+ "TieBar": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": [
+   -44.0,
+   -35.2,
+   9.1,
+   -44.0,
+   -27.2,
+   9.1
+  ],
+  "gap_mm2": 0.0,
+  "gap_box": [
+   -44.0,
+   -35.2,
+   9.1,
+   -44.0,
+   -27.2,
+   9.1
+  ]
+ },
+ "TiltCrank": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": null,
+  "gap_mm2": 0.0,
+  "gap_box": null
+ },
+ "TiltRod_L": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.8,
+  "thin_box": [
+   44.6,
+   -57.0,
+   -17.7,
+   54.1,
+   0.4,
+   -6.8
+  ],
+  "gap_mm2": 0.0,
+  "gap_box": null
+ },
+ "Yoke_L": {
+  "shells": 1,
+  "small_shells": [],
+  "bad_edges": 0,
+  "thin_mm2": 0.0,
+  "thin_box": null,
+  "gap_mm2": 0.0,
+  "gap_box": null
+ }
+}

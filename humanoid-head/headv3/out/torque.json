@@ -2,122 +2,122 @@
 {
 "servo": "jaw x2",
 "kind": "BIG",
-"moved_g": 339.9,
-"need_Nm": 0.0831,
-"grav_Nm": 0.0279,
-"inertia_Nm": 0.0276,
-"at": 39.5,
-"stall_Nm": 0.92,
-"margin": 11.1
+"moved_g": 172.3,
+"need_Nm": 0.1328,
+"grav_Nm": 0.0347,
+"inertia_Nm": 0.0538,
+"at": 2.6,
+"stall_Nm": 2.06,
+"margin": 15.5
 },
 {
 "servo": "eye_pan",
 "kind": "MICRO",
-"moved_g": 30.1,
-"need_Nm": 0.0025,
+"moved_g": 16.9,
+"need_Nm": 0.001,
 "grav_Nm": 0.0,
-"inertia_Nm": 0.0017,
+"inertia_Nm": 0.0007,
 "at": -25.0,
 "stall_Nm": 0.196,
-"margin": 78.2
+"margin": 191.2
 },
 {
 "servo": "eye_tilt",
 "kind": "MICRO",
-"moved_g": 31.0,
-"need_Nm": 0.0041,
-"grav_Nm": 0.0015,
-"inertia_Nm": 0.0012,
-"at": 6.7,
+"moved_g": 17.1,
+"need_Nm": 0.0015,
+"grav_Nm": 0.0004,
+"inertia_Nm": 0.0006,
+"at": -13.3,
 "stall_Nm": 0.196,
-"margin": 47.5
+"margin": 126.6
 },
 {
 "servo": "lid_L (both lids)",
 "kind": "MICRO",
-"moved_g": 10.4,
-"need_Nm": 0.0013,
-"grav_Nm": 0.0004,
-"inertia_Nm": 0.0005,
+"moved_g": 6.0,
+"need_Nm": 0.0007,
+"grav_Nm": 0.0003,
+"inertia_Nm": 0.0002,
 "at": 1.0,
 "stall_Nm": 0.196,
-"margin": 149.3
+"margin": 295.0
 },
 {
 "servo": "brow_L",
 "kind": "MICRO",
-"moved_g": 45.9,
-"need_Nm": 0.0199,
-"grav_Nm": 0.0088,
-"inertia_Nm": 0.0045,
+"moved_g": 16.4,
+"need_Nm": 0.0066,
+"grav_Nm": 0.003,
+"inertia_Nm": 0.0014,
 "at": 12.0,
 "stall_Nm": 0.196,
-"margin": 9.8
+"margin": 29.7
 },
 {
 "servo": "brow_c",
 "kind": "MICRO",
-"moved_g": 67.8,
-"need_Nm": 0.0132,
-"grav_Nm": 0.0057,
-"inertia_Nm": 0.0031,
-"at": 17.8,
+"moved_g": 23.9,
+"need_Nm": 0.0054,
+"grav_Nm": 0.0025,
+"inertia_Nm": 0.0011,
+"at": 10.7,
 "stall_Nm": 0.196,
-"margin": 14.9
+"margin": 36.1
 },
 {
 "servo": "nose",
 "kind": "MICRO",
-"moved_g": 139.7,
-"need_Nm": 0.0549,
-"grav_Nm": 0.0243,
-"inertia_Nm": 0.0123,
+"moved_g": 50.5,
+"need_Nm": 0.0197,
+"grav_Nm": 0.0091,
+"inertia_Nm": 0.004,
 "at": 8.0,
 "stall_Nm": 0.196,
-"margin": 3.6
+"margin": 10.0
 },
 {
 "servo": "smile_L",
 "kind": "MICRO",
-"moved_g": 64.4,
-"need_Nm": 0.0137,
-"grav_Nm": 0.0067,
-"inertia_Nm": 0.0025,
+"moved_g": 21.8,
+"need_Nm": 0.0039,
+"grav_Nm": 0.0019,
+"inertia_Nm": 0.0007,
 "at": 30.0,
 "stall_Nm": 0.196,
-"margin": 14.3
+"margin": 50.4
 },
 {
 "servo": "lip_up",
 "kind": "MICRO",
-"moved_g": 52.5,
-"need_Nm": 0.0294,
-"grav_Nm": 0.0122,
-"inertia_Nm": 0.0074,
+"moved_g": 15.1,
+"need_Nm": 0.0063,
+"grav_Nm": 0.0028,
+"inertia_Nm": 0.0014,
 "at": 14.0,
 "stall_Nm": 0.196,
-"margin": 6.7
+"margin": 31.3
 },
 {
 "servo": "lip_c",
 "kind": "MICRO",
-"moved_g": 51.0,
-"need_Nm": 0.0177,
-"grav_Nm": 0.008,
-"inertia_Nm": 0.0037,
+"moved_g": 14.2,
+"need_Nm": 0.0044,
+"grav_Nm": 0.002,
+"inertia_Nm": 0.0009,
 "at": 15.0,
 "stall_Nm": 0.196,
-"margin": 11.1
+"margin": 44.9
 },
 {
 "servo": "gum_L",
 "kind": "MICRO",
-"moved_g": 22.3,
-"need_Nm": 0.0195,
-"grav_Nm": 0.0031,
-"inertia_Nm": 0.0099,
-"at": 7.5,
+"moved_g": 7.8,
+"need_Nm": 0.0042,
+"grav_Nm": 0.0007,
+"inertia_Nm": 0.0021,
+"at": 10.4,
 "stall_Nm": 0.196,
-"margin": 10.0
+"margin": 46.7
 }
 ]

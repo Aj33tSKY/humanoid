@@ -1,57 +1,96 @@
 {
- "GP_BrowC": {
-  "max_need": 0.06,
-  "relieved": 0.06,
-  "verts": 18
+ "GP_Eyebrow_L": {
+  "max_need": 7.39,
+  "relieved": 2.5,
+  "verts": 76
  },
  "GP_Eyebrow_R": {
-  "max_need": 5.68,
+  "max_need": 6.91,
   "relieved": 2.5,
-  "verts": 18
+  "verts": 99
+ },
+ "GP_LipLow_L": {
+  "max_need": 0.74,
+  "relieved": 0.74,
+  "verts": 23
+ },
+ "GP_LipLow_R": {
+  "max_need": 0.74,
+  "relieved": 0.74,
+  "verts": 23
+ },
+ "GP_NoseTip": {
+  "max_need": 0.11,
+  "relieved": 0.11,
+  "verts": 16
+ },
+ "GP_SkullSide_L": {
+  "max_need": 4.24,
+  "relieved": 2.5,
+  "verts": 16
  },
  "GP_SmileLow_L": {
-  "max_need": 0.32,
-  "relieved": 0.32,
-  "verts": 26
+  "max_need": 0.03,
+  "relieved": 0.03,
+  "verts": 18
  },
  "GP_SmileLow_R": {
-  "max_need": 0.32,
-  "relieved": 0.32,
-  "verts": 26
+  "max_need": 0.03,
+  "relieved": 0.03,
+  "verts": 18
  },
  "GP_SmileUp_L": {
-  "max_need": 0.68,
-  "relieved": 0.68,
-  "verts": 86
+  "max_need": 4.54,
+  "relieved": 2.5,
+  "verts": 65,
+  "trim": {
+   "max": 0.53,
+   "verts": 2
+  }
  },
  "GP_SmileUp_R": {
-  "max_need": 0.68,
-  "relieved": 0.68,
-  "verts": 86
+  "max_need": 0.23,
+  "relieved": 0.23,
+  "verts": 37,
+  "trim": {
+   "max": 0.53,
+   "verts": 3
+  }
  },
  "GP_Temple_L": {
-  "max_need": 5.89,
-  "relieved": 2.5,
-  "verts": 37
+  "max_need": 0.66,
+  "relieved": 0.66,
+  "verts": 21
  },
  "GP_Temple_R": {
-  "max_need": 5.89,
-  "relieved": 2.5,
-  "verts": 37
+  "max_need": 0.66,
+  "relieved": 0.66,
+  "verts": 21
  },
  "GP_UnderEye_L": {
-  "max_need": 5.88,
+  "max_need": 5.77,
   "relieved": 2.5,
-  "verts": 37
+  "verts": 43
+ },
+ "GP_UnderEye_R": {
+  "max_need": 5.85,
+  "relieved": 2.5,
+  "verts": 34
  },
  "GP_Zygoma_L": {
-  "max_need": 0.56,
-  "relieved": 0.56,
-  "verts": 63
+  "max_need": 0.51,
+  "relieved": 0.51,
+  "verts": 56
  },
  "GP_Zygoma_R": {
-  "max_need": 0.56,
-  "relieved": 0.56,
-  "verts": 63
+  "max_need": 0.51,
+  "relieved": 0.51,
+  "verts": 56
+ },
+ "GP_BrowC": {
+  "trim": {
+   "max": 0.82,
+   "verts": 10
+  }
  }
 }

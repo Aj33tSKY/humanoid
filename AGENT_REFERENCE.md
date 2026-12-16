@@ -7,7 +7,7 @@ Sections 1-5 describe the current design and are authoritative. Sections 6-11 ar
 - Working tree: `humanoid-head/headv3/`. Older trees (`headv2/`, `_archive_v3/`, `humanoid-head/docs/`, `cad/`, `sim/`, `hh/`) are history; do not build on them.
 - Source of truth: `rig.py` (geometry as ops lists) + `hw.py` (hardware sizes, one constant per fit) + `layout.py`. Everything else is generated.
 - Frame: x lateral (+x = head's left), y forward, z up; eye centre at y = 0, z = 0. Model units x `SC` (1.2) = mm. Hardware never scales: `hw.py` is in mm and `rig.py` divides by `SC` on import.
-- Servos: 2 x MG996R (jaw, twin) + 14 micro: eye pan, eye tilt, lid L/R, brow L/R/centre, nose, upper lip, centre lip, smile L/R, gum L/R.
+- Servos: 2 x DS3225 25 kg (jaw, twin; changed from MG996R on 2026-12-15 for speech speed and table-top talking) + 14 micro: eye pan, eye tilt, lid L/R, brow L/R/centre, nose, upper lip, centre lip, smile L/R, gum L/R.
 - Pivots: 2 mm dowel glued in one part (`PIN_FIX`), running in the other (`PIN_RUN`), push-on washer where DRC rule R8 asks. Jaw crank/link pins are 3 mm (holes tagged `'p3'`). Jaw hinge: F693ZZ bearing + M3x12 axle into an insert.
 - Module joints: M3 into heat-set inserts, 3.4 clearance, 3.2 deep counterbore in ~4.8 mm walls (no room for a recess around the screw: a locating ring there breaks through).
 - Face plates: generated in Blender from an AI-made master head mesh (git-ignored), each on hex-boss nodes with one countersunk M3x8.
@@ -26,6 +26,7 @@ Blender = `/Applications/Blender.app/Contents/MacOS/Blender`; venv python = `hea
 | Plate STLs | `Blender -b out/gen/plates_tripo_rig.blend --python blender/print_export.py` | ~1 min |
 | Animation file | `Blender -b out/gen/plates_tripo_rig.blend --python blender/gen_anim.py` | ~5 s |
 | Fit coupon STL | `Blender -b --python blender/coupon_export.py` | ~5 s |
+| Tool room at every fastener | `python3 drc.py` then `Blender -b out/gen/plates_tripo_rig.blend --python blender/access_check.py` -> `out/access.json` (STLs + servos; own part counts as an obstacle); pictures `blender/access_views.py` + `exploded_label.py accessv` | ~10 s |
 | Assembly pictures | `blender/assembly_shots.py`, `blender/exploded_views.py`, `blender/detail_views.py` (close-ups with hardware from `fasteners.json` + `drc.json`), then `blender/exploded_label.py` and `blender/exploded_label.py detail` | ~20 s |
 | Lid layout search | `blender/lid_cache.py` (once per skeleton change), `lid_fast.py`, `lid_verify.py` | ~15 s each |
 
@@ -72,7 +73,7 @@ Fusion (via MCP): calls time out at ~60 s but Fusion keeps working; scripts writ
 Servo speed, not torque, may limit the jaw and the blink: check loaded speed on the bench before trusting these.
 
 ## 7. Electronics outline (not designed; all 16 servos are now PWM)
-- One controller (ESP32-S3 class) driving a 16-channel PWM board (PCA9685). The 9 Dec plan assumed bus servos for the jaw; the built design uses MG996R, so no servo bus is needed.
+- One controller (ESP32-S3 class) driving a 16-channel PWM board (PCA9685). The 9 Dec plan assumed bus servos for the jaw; the built design uses DS3225 PWM servos, so no servo bus is needed. Run the jaw pair from its own 6.8 V rail (micro servos stay at 5-6 V).
 - Separate rails: servo power (about 6 V) and logic 5 V, common ground at one point. Size the servo rail for the stall current of every servo that can move at once, and fuse it in groups of four or fewer.
 - Bulk capacitor (about 2200 uF) per servo group. 18 AWG trunks, 22-24 AWG branches, strain relief.
 - The Mac is the host: it owns audio, vision and the dialogue system and sends targets over USB.
@@ -115,3 +116,23 @@ Servo speed, not torque, may limit the jaw and the blink: check loaded speed on 
 - Printer: Bambu Lab X2D, 256 x 256 x 260 mm single nozzle, 235.5 x 256 x 256 mm dual nozzle (from published specs, checked 9 Dec).
 - User decisions of 9 Dec that still hold: scale is proportionate rather than human-exact; PLA and PETG only, no resin service; the Mac is the host; demo duty.
 - Dropped from the old plan because the design moved on: the 22 + 3 channel map, bus-servo jaw and neck, the Build123d / YAML pipeline, the source audit and drawing-dimension tables, phases P0-P7 and gates G0-G8. All are in git history (`BUILD_PLAN.md` before 15 Dec 2026).
+
+## Construction checks added 2026-12-16 (ball joints, loose pieces, rough parts)
+- `blender/joined_check.py` (in `fast_check.sh`, ~8 s): the four ball-joint pairs with their real socket cavities in 118 poses. Wants 0 hits and neck swing under 28 deg (rim at 31). The preview sweep still skips these pairs; the Fusion sweep no longer does.
+- `blender/pieces_check.py` (in `fast_check.sh`, ~3 s): every printed part must be one piece.
+- `blender/rough_check.py` (run after a Fusion export, ~5 s): loose shells, walls under 0.45 mm and slits under 0.3 mm in the exported STLs.
+- `fusion_export.py` (`go(msg)`): re-exports every STL, lists any part with more than one body, writes the f3d and saves. `fusion_sweep_extra.py` (`go(0, True)`): Fusion sweep of the animation's extreme poses.
+- rig.py reads `node_moves.py` from the file on every load. Fusion's interpreter caches a plain import, which had left five parts built with old node seats.
+- Ball joints: necks lie in the plane of the part that carries them and the link meets them square (smile arm tip, SmileUp post). Socket housing r 4.2.
+
+## Real-world clearance (2026-12-16)
+- `blender/clear_check.py` (last step of `fast_check.sh`; skeleton-only without a blend file, ~30 s): every pair, static and moving, over `rig.range_states()` (axis ends, corner poses covering every three-axis combination, 32 mixed samples) + the animation keys. Rule `rig.clear_need`: moving pair 0.4 mm + the gap lost when each servo sits 5 % of its stroke off, cap 1.5; static pair touching or >= 0.2 mm. `NP` env = processes (default 2). `ONLY=a,b` limits pairs.
+- `blender/pair_scan.py` (gap over a two-axis grid) and `blender/sweep_zone.py` (where a plate enters a part); `+Name` rebuilds that part from rig.py to try a change without the pipeline.
+- `gen_relief.py` uses the same pose set, never digs within 8 mm of a plate's own screw seat, and eases hidden plate rims up to 1.2 mm away from skeleton parts.
+- `pieces_check.py` can miss a thin loose sliver; Fusion's export `split` list is the authority.
+
+## Assembly-path check (2026-12-16)
+- `blender/void_check.py` (~10 s, run AFTER a Fusion export: it reads `out/print/skeleton/*.stl`): parts are unions of solids, so a bar or strut can be joined straight through a space that assembly needs and no collision check sees it. It tests (1) every cut of every part is still empty in the STL (`REFILLED`; `by order` = a later solid fills it on purpose), (2) every ball socket: ball space, the ball's way in above the open face, the neck's swing cone, (3) every bore has a free end: screws (M3 clearance / counterbore) need head room r 3.0 mm for 6 mm past every printed part, pins / inserts / pilots past their own part. It also shows a stale STL (rig changed, part not rebuilt).
+- Rules that came out of it: `socket_ops` cuts the ball's entry cylinder last; `cage_ops` drills every bore last and lands each leg in a boss beside the screw (`cage_tabs`), never on it; a screw near a wall needs its head radius (2.75 mm) + clearance to that wall.
+- `fusion_head.build_part`: the NO_POLISH path (Cortex) now skips cuts that find nothing to cut, like the polished path.
+- `drc.fasteners` (2026-12-16): M3 screws record the head end (`b`, `p`, `d` point out of the head); servo ear screws go in from the servo-BODY side (the bracket plate is on the shaft side of the ears). The old Fusion access test (`drc_fusion`) ignored the fastener's own parts and tested ear screws from the shaft side.

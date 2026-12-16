@@ -7,6 +7,7 @@ from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
 from common import *
 SK = {o.name: o for o in bpy.data.collections['Skeleton'].objects if o.type == 'MESH' and not o.name.startswith('_')}
+print_meshes(SK); detailed_servos(SK)
 PL = {o.name: o for o in bpy.data.collections['Plates'].objects if o.type == 'MESH'}
 def pick(*pre): return [n for n in SK if any(n == p or n.startswith(p) for p in pre)]
 X, Y, Z = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
@@ -20,7 +21,7 @@ FORE = pick('Forehead', 'Servo_brow', 'Brow', 'Eyebrow', 'GuideRods')
 STEPS = [
  ('1 Jaw sub-assembly', ['Jaw'], [('lip servo', ['Servo_lip_c'], Z, 70), ('LipCArm + LipCRod', ['LipCArm', 'LipCRod'], Y + Z * 0.5, 80), ('LipCLever', ['LipCLever'], Y - Z * 0.3, 90),
     ('gum servo L', ['Servo_gum_L'], Z + X * 0.3, 80), ('GumArm L', ['GumArm_L'], None, 80), ('gum servo R', ['Servo_gum_R'], Z - X * 0.3, 80), ('GumArm R', ['GumArm_R'], None, 80)], (0.7, 1.0, 0.6)),
- ('2 Base sub-assembly', ['Base'], [('MG996R rear', ['Servo_jaw'], -Z - Y * 0.7, 90), ('MG996R front', ['Servo_jaw_b'], -Z + Y * 0.7, 90), ('JawCrank', ['JawCrank'], None, 95), ('JawLink', ['JawLink'], None, 125),
+ ('2 Base sub-assembly', ['Base'], [('DS3225 rear', ['Servo_jaw'], -Z - Y * 0.7, 90), ('DS3225 front', ['Servo_jaw_b'], -Z + Y * 0.7, 90), ('JawCrank', ['JawCrank'], None, 95), ('JawLink', ['JawLink'], None, 125),
     ('JawCrank2', ['JawCrank2'], None, 95), ('JawLink2', ['JawLink2'], None, 125)], (1.0, 0.7, 0.45)),
  ('3 Jaw onto Base', BASESUB, [('jaw sub-assembly', JAWSUB, -Z, 70)], (1.0, 0.7, 0.3)),
  ('4a Upper lip', ['Base'], [('lip servo', ['Servo_lip_up'], Y + Z * 0.8, 60), ('LipUpArm + LipUpRod', ['LipUpArm', 'LipUpRod'], Y + X * 0.8, 100), ('LipUpLever', ['LipUpLever'], Y - Z * 0.6, 110)], (0.7, 1.0, 0.4)),

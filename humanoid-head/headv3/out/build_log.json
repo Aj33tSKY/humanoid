@@ -101,39 +101,39 @@
  "Jaw": {
   "bodies": 1,
   "blend": [
-   61,
-   2,
-   1
-  ],
-  "brk": [
-   0,
-   144,
-   192
-  ],
-  "tiny": 4,
-  "faces": 274,
-  "bodies_final": 1,
-  "safe": false
- },
- "Jaw#s": 154.5,
- "JawCrank": {
-  "bodies": 1,
-  "blend": [
-   4,
+   65,
    0,
    0
   ],
   "brk": [
    24,
+   71,
+   271
+  ],
+  "tiny": 7,
+  "faces": 324,
+  "bodies_final": 1,
+  "safe": false
+ },
+ "Jaw#s": 153.4,
+ "JawCrank": {
+  "bodies": 1,
+  "blend": [
+   3,
+   0,
+   0
+  ],
+  "brk": [
+   20,
    0,
    0
   ],
   "tiny": 0,
-  "faces": 29,
+  "faces": 33,
   "bodies_final": 1,
   "safe": false
  },
- "JawCrank#s": 1.5,
+ "JawCrank#s": 2.1,
  "JawLink": {
   "bodies": 1,
   "blend": [
@@ -151,25 +151,25 @@
   "bodies_final": 1,
   "safe": false
  },
- "JawLink#s": 0.5,
+ "JawLink#s": 1.7,
  "JawCrank2": {
   "bodies": 1,
   "blend": [
-   4,
+   3,
    0,
    0
   ],
   "brk": [
-   24,
+   20,
    0,
    0
   ],
   "tiny": 0,
-  "faces": 29,
+  "faces": 33,
   "bodies_final": 1,
   "safe": false
  },
- "JawCrank2#s": 1.4,
+ "JawCrank2#s": 2.1,
  "JawLink2": {
   "bodies": 1,
   "blend": [
@@ -187,7 +187,7 @@
   "bodies_final": 1,
   "safe": false
  },
- "JawLink2#s": 0.8,
+ "JawLink2#s": 1.8,
  "Core": {
   "bodies": 2,
   "blend": [
@@ -201,29 +201,29 @@
    140
   ],
   "tiny": 14,
-  "faces": 347,
+  "faces": 343,
   "bodies_final": 1,
   "safe": false
  },
- "Core#s": 38.9,
+ "Core#s": 41.2,
  "Base": {
   "bodies": 1,
   "blend": [
-   103,
+   115,
    0,
    0
   ],
   "brk": [
-   24,
+   0,
    48,
-   399
+   487
   ],
-  "tiny": 7,
-  "faces": 392,
+  "tiny": 3,
+  "faces": 394,
   "bodies_final": 1,
   "safe": false
  },
- "Base#s": 118.0,
+ "Base#s": 126.7,
  "Forehead": {
   "bodies": 1,
   "blend": [
@@ -237,11 +237,11 @@
    248
   ],
   "tiny": 41,
-  "faces": 432,
+  "faces": 436,
   "bodies_final": 1,
   "safe": false
  },
- "Forehead#s": 167.5,
+ "Forehead#s": 169.5,
  "EyeFrame_L": {
   "bodies": 1,
   "blend": [
@@ -267,16 +267,16 @@
    0
   ],
   "brk": [
-   76,
+   42,
    0,
-   82
+   130
   ],
-  "tiny": 17,
-  "faces": 267,
+  "tiny": 8,
+  "faces": 220,
   "bodies_final": 1,
   "safe": false
  },
- "EyeFrame#s": 192.5,
+ "EyeFrame#s": 232.2,
  "GuideRods": {
   "bodies_final": 8,
   "safe": false
@@ -333,12 +333,12 @@
   "bodies_final": 1,
   "safe": false
  },
- "Servo_jaw#s": 0.2,
+ "Servo_jaw#s": 0.8,
  "Servo_jaw_b": {
   "bodies_final": 1,
   "safe": false
  },
- "Servo_jaw_b#s": 0.1,
+ "Servo_jaw_b#s": 0.4,
  "Servo_brow_L": {
   "bodies_final": 1,
   "safe": false
@@ -379,7 +379,7 @@
    0,
    0
   ],
-  "tiny": 48,
+  "tiny": 44,
   "faces": 164,
   "bodies_final": 1,
   "safe": false
@@ -396,12 +396,12 @@
    0,
    0
   ],
-  "tiny": 48,
+  "tiny": 44,
   "faces": 164,
   "bodies_final": 1,
   "safe": false
  },
- "Yoke#s": 4.7,
+ "Yoke#s": 12.0,
  "Eye_L": {
   "bodies": 1,
   "blend": [
@@ -415,7 +415,7 @@
    0
   ],
   "tiny": 0,
-  "faces": 21,
+  "faces": 25,
   "bodies_final": 1,
   "safe": false
  },
@@ -432,11 +432,11 @@
    0
   ],
   "tiny": 0,
-  "faces": 21,
+  "faces": 25,
   "bodies_final": 1,
   "safe": false
  },
- "Eye#s": 4.6,
+ "Eye#s": 6.9,
  "EyeCap_L": {
   "bodies": 1,
   "blend": [
@@ -529,7 +529,7 @@
  "TiltRod_L": {
   "bodies": 1,
   "blend": [
-   8,
+   6,
    0,
    0
   ],
@@ -538,15 +538,15 @@
    0,
    0
   ],
-  "tiny": 4,
-  "faces": 46,
+  "tiny": 5,
+  "faces": 47,
   "bodies_final": 1,
   "safe": false
  },
  "TiltRod_R": {
   "bodies": 1,
   "blend": [
-   8,
+   6,
    0,
    0
   ],
@@ -555,12 +555,12 @@
    0,
    0
   ],
-  "tiny": 4,
-  "faces": 46,
+  "tiny": 5,
+  "faces": 47,
   "bodies_final": 1,
   "safe": false
  },
- "TiltRod#s": 4.7,
+ "TiltRod#s": 7.2,
  "LidUp_L": {
   "bodies": 1,
   "blend": [
@@ -595,7 +595,7 @@
   "bodies_final": 1,
   "safe": false
  },
- "LidUp#s": 4.4,
+ "LidUp#s": 6.8,
  "LidLow_L": {
   "bodies": 1,
   "blend": [
@@ -609,7 +609,7 @@
    0
   ],
   "tiny": 0,
-  "faces": 26,
+  "faces": 28,
   "bodies_final": 1,
   "safe": false
  },
@@ -626,11 +626,11 @@
    0
   ],
   "tiny": 0,
-  "faces": 26,
+  "faces": 28,
   "bodies_final": 1,
   "safe": false
  },
- "LidLow#s": 3.5,
+ "LidLow#s": 6.6,
  "LidUpRod_L": {
   "bodies": 1,
   "blend": [
@@ -772,40 +772,40 @@
  },
  "LidLowArm#s": 0.6,
  "Cheek_L": {
-  "bodies": 2,
+  "bodies": 1,
   "blend": [
-   6,
+   8,
    0,
    0
   ],
   "brk": [
-   44,
-   0,
-   0
+   5,
+   7,
+   36
   ],
-  "tiny": 23,
-  "faces": 113,
-  "bodies_final": 2,
+  "tiny": 9,
+  "faces": 63,
+  "bodies_final": 1,
   "safe": false
  },
  "Cheek_R": {
-  "bodies": 2,
+  "bodies": 1,
   "blend": [
-   6,
+   8,
    0,
    0
   ],
   "brk": [
-   44,
-   0,
-   0
+   28,
+   6,
+   11
   ],
-  "tiny": 23,
-  "faces": 113,
-  "bodies_final": 2,
+  "tiny": 11,
+  "faces": 85,
+  "bodies_final": 1,
   "safe": false
  },
- "Cheek#s": 10.8,
+ "Cheek#s": 137.0,
  "LipUpArm": {
   "bodies": 1,
   "blend": [
@@ -917,73 +917,73 @@
  "SmileUp_L": {
   "bodies": 1,
   "blend": [
-   13,
+   12,
    0,
    0
   ],
   "brk": [
-   43,
-   0,
+   25,
+   3,
    0
   ],
-  "tiny": 17,
-  "faces": 107,
+  "tiny": 9,
+  "faces": 95,
   "bodies_final": 1,
   "safe": false
  },
  "SmileUp_R": {
   "bodies": 1,
   "blend": [
-   13,
+   12,
    0,
    0
   ],
   "brk": [
-   57,
-   0,
+   16,
+   9,
    0
   ],
-  "tiny": 25,
-  "faces": 126,
+  "tiny": 24,
+  "faces": 115,
   "bodies_final": 1,
   "safe": false
  },
- "SmileUp#s": 10.9,
+ "SmileUp#s": 73.8,
  "SmileLow_L": {
   "bodies": 1,
   "blend": [
-   11,
+   15,
    0,
    0
   ],
   "brk": [
-   14,
-   8,
+   55,
+   0,
    0
   ],
-  "tiny": 15,
-  "faces": 90,
+  "tiny": 32,
+  "faces": 128,
   "bodies_final": 1,
   "safe": false
  },
  "SmileLow_R": {
   "bodies": 1,
   "blend": [
-   11,
+   15,
    0,
    0
   ],
   "brk": [
-   23,
-   5,
+   55,
+   0,
    0
   ],
-  "tiny": 14,
-  "faces": 94,
+  "tiny": 32,
+  "faces": 128,
   "bodies_final": 1,
   "safe": false
  },
- "SmileLow#s": 82.9,
+ "SmileLow#s": 20.1,
  "Gum_L": {
   "bodies": 1,
   "blend": [
@@ -1022,38 +1022,38 @@
  "GumUpper_L": {
   "bodies": 1,
   "blend": [
-   11,
+   32,
    0,
    0
   ],
   "brk": [
-   48,
+   41,
    0,
    0
   ],
-  "tiny": 32,
-  "faces": 148,
+  "tiny": 47,
+  "faces": 169,
   "bodies_final": 1,
   "safe": false
  },
  "GumUpper_R": {
   "bodies": 1,
   "blend": [
-   8,
+   32,
    0,
    0
   ],
   "brk": [
-   33,
-   1,
-   4
+   7,
+   2,
+   24
   ],
-  "tiny": 19,
-  "faces": 122,
+  "tiny": 14,
+  "faces": 99,
   "bodies_final": 1,
   "safe": false
  },
- "GumUpper#s": 81.0,
+ "GumUpper#s": 87.5,
  "GumArm_L": {
   "bodies": 1,
   "blend": [
@@ -1088,42 +1088,42 @@
   "bodies_final": 1,
   "safe": false
  },
- "GumArm#s": 1.2,
+ "GumArm#s": 1.4,
  "SmileDrive_L": {
   "bodies": 1,
   "blend": [
-   1,
+   8,
    0,
    0
   ],
   "brk": [
-   3,
+   4,
    0,
    0
   ],
-  "tiny": 0,
-  "faces": 29,
+  "tiny": 9,
+  "faces": 54,
   "bodies_final": 1,
   "safe": false
  },
  "SmileDrive_R": {
   "bodies": 1,
   "blend": [
-   1,
+   8,
    0,
    0
   ],
   "brk": [
-   3,
+   4,
    0,
    0
   ],
-  "tiny": 0,
-  "faces": 29,
+  "tiny": 8,
+  "faces": 53,
   "bodies_final": 1,
   "safe": false
  },
- "SmileDrive#s": 3.6,
+ "SmileDrive#s": 7.9,
  "BrowArm_L": {
   "bodies": 1,
   "blend": [
@@ -1231,39 +1231,39 @@
  "BrowSlider#s": 27.9,
  "_fp": {
   "Jaw": [
-   "354ac4a639a931a7",
+   "40932b03571b197e",
    true
   ],
   "JawCrank": [
-   "ff019829cb2d4340",
+   "dad97a87d040d602",
    true
   ],
   "JawLink": [
-   "50d794dff4502515",
+   "d2cc18d2b5fd5435",
    true
   ],
   "JawCrank2": [
-   "0e84083bebbdbde4",
+   "0486f546d0a3cc9d",
    true
   ],
   "JawLink2": [
-   "dba43b392d3e41e2",
+   "b9b06f710def57dc",
    true
   ],
   "Core": [
-   "e12466e1247d44f5",
+   "c1324d859c1f2efb",
    true
   ],
   "Base": [
-   "d9fe0b5df4b69bf2",
+   "989d906c35fbfe09",
    true
   ],
   "Forehead": [
-   "7d18d958894077ec",
+   "656371b1301f87aa",
    true
   ],
   "EyeFrame": [
-   "66912da82ea94e50",
+   "b0ee71553e53e770",
    true
   ],
   "GuideRods": [
@@ -1295,11 +1295,11 @@
    true
   ],
   "Servo_jaw": [
-   "e0607903e9cd2359",
+   "52676ce569f4ac45",
    true
   ],
   "Servo_jaw_b": [
-   "4b339725744f0f0b",
+   "1970c748b85b03de",
    true
   ],
   "Servo_brow": [
@@ -1319,11 +1319,11 @@
    true
   ],
   "Yoke": [
-   "d05eae6e022685fa",
+   "33812de2dc40c4f5",
    true
   ],
   "Eye": [
-   "d5896b41e15bd1a1",
+   "5446c562658ba1ab",
    true
   ],
   "EyeCap": [
@@ -1343,15 +1343,15 @@
    true
   ],
   "TiltRod": [
-   "9d9fd8d6ffb51b1a",
+   "78dab3edf7f4405a",
    true
   ],
   "LidUp": [
-   "34efba49ba20f7be",
+   "59a20c5f5c3d5e51",
    true
   ],
   "LidLow": [
-   "9ea598ba5601a140",
+   "3def384f573940c0",
    true
   ],
   "LidUpRod": [
@@ -1367,7 +1367,7 @@
    true
   ],
   "Cheek": [
-   "96a8f9712c2b074f",
+   "24d6dca0bc934cee",
    true
   ],
   "LipUpArm": [
@@ -1395,11 +1395,11 @@
    true
   ],
   "SmileUp": [
-   "3108439c622d31f8",
+   "6782febf07634232",
    true
   ],
   "SmileLow": [
-   "411abd45ed618ea4",
+   "8918817b077d5da9",
    true
   ],
   "Gum": [
@@ -1407,15 +1407,15 @@
    true
   ],
   "GumUpper": [
-   "95d1b9791c8d0f81",
+   "2f23ee979200dd40",
    true
   ],
   "GumArm": [
-   "758776c24b77d8eb",
+   "0e83253f82bb7e8d",
    true
   ],
   "SmileDrive": [
-   "39c285b5eba6b0d9",
+   "45e0f908fb00e98d",
    true
   ],
   "BrowArm": [
@@ -1451,7 +1451,7 @@
    true
   ],
   "NoseSlider": [
-   "777c2f1429c3d4d5",
+   "b150fe8903d0b254",
    true
   ],
   "Eyebrow": [
@@ -1459,23 +1459,23 @@
    true
   ],
   "EyebrowArm": [
-   "5b8abd1187047791",
+   "155b43961abff4a7",
    true
   ],
   "SmileLink": [
-   "7c975812743285af",
+   "991d6d2990ec69e8",
    true
   ],
   "SmileArm": [
-   "5b8587270562f985",
+   "f64d226cfd2d47d7",
    true
   ],
   "NoseTip": [
-   "c9910109800bc256",
+   "481e55934aab08d6",
    true
   ],
   "NoseBridge": [
-   "e61944f3803b9e8c",
+   "b8dacaa3e3e55f3e",
    true
   ],
   "HW_Pins_Base": [
@@ -1483,11 +1483,11 @@
    true
   ],
   "HW_Pins_Jaw": [
-   "fa25662b7851bd77",
+   "0a0ddf3d9b191d43",
    true
   ],
   "HW_Pins_EyeFrame": [
-   "d6cf0628effbb21b",
+   "794909967776720f",
    true
   ],
   "HW_Pins_TieBar": [
@@ -1527,11 +1527,11 @@
    true
   ],
   "HW_Pins_JawCrank": [
-   "af729bf2e8d2bba8",
+   "8fec54ce679b6e17",
    true
   ],
   "HW_Pins_JawCrank2": [
-   "cfaa00b23a93d2a5",
+   "fd367a261d1d2240",
    true
   ],
   "HW_Pins_SmileUp": [
@@ -1599,7 +1599,7 @@
    true
   ],
   "Cortex": [
-   "23b61388d0db1bf8",
+   "befad67cab831ff1",
    true
   ]
  },
@@ -1710,12 +1710,12 @@
    0,
    0
   ],
-  "tiny": 40,
-  "faces": 246,
+  "tiny": 42,
+  "faces": 252,
   "bodies_final": 1,
   "safe": false
  },
- "NoseSlider#s": 13.5,
+ "NoseSlider#s": 13.1,
  "NoseSlider#pol": true,
  "Eyebrow_L": {
   "bodies": 1,
@@ -1756,38 +1756,38 @@
  "EyebrowArm_L": {
   "bodies": 1,
   "blend": [
-   4,
+   2,
    0,
    0
   ],
   "brk": [
-   16,
+   14,
    0,
    0
   ],
-  "tiny": 8,
-  "faces": 28,
+  "tiny": 0,
+  "faces": 22,
   "bodies_final": 1,
   "safe": false
  },
  "EyebrowArm_R": {
   "bodies": 1,
   "blend": [
-   4,
+   2,
    0,
    0
   ],
   "brk": [
-   16,
+   14,
    0,
    0
   ],
-  "tiny": 8,
-  "faces": 28,
+  "tiny": 0,
+  "faces": 22,
   "bodies_final": 1,
   "safe": false
  },
- "EyebrowArm#s": 2.7,
+ "EyebrowArm#s": 5.3,
  "EyebrowArm#pol": true,
  "SmileLink_L": {
   "bodies": 1,
@@ -1823,43 +1823,43 @@
   "bodies_final": 1,
   "safe": false
  },
- "SmileLink#s": 1.0,
+ "SmileLink#s": 1.4,
  "SmileLink#pol": true,
  "SmileArm_L": {
   "bodies": 1,
   "blend": [
-   4,
+   11,
    0,
    0
   ],
   "brk": [
-   15,
+   34,
    0,
    0
   ],
-  "tiny": 0,
-  "faces": 32,
+  "tiny": 4,
+  "faces": 56,
   "bodies_final": 1,
   "safe": false
  },
  "SmileArm_R": {
   "bodies": 1,
   "blend": [
-   4,
+   11,
    0,
    0
   ],
   "brk": [
-   15,
+   34,
    0,
    0
   ],
-  "tiny": 0,
-  "faces": 32,
+  "tiny": 4,
+  "faces": 56,
   "bodies_final": 1,
   "safe": false
  },
- "SmileArm#s": 2.6,
+ "SmileArm#s": 15.1,
  "SmileArm#pol": true,
  "NoseTip": {
   "bodies": 1,
@@ -1869,35 +1869,35 @@
    0
   ],
   "brk": [
-   16,
+   15,
    7,
-   0
+   4
   ],
   "tiny": 8,
-  "faces": 90,
+  "faces": 89,
   "bodies_final": 1,
   "safe": false
  },
- "NoseTip#s": 49.5,
+ "NoseTip#s": 66.3,
  "NoseTip#pol": true,
  "NoseBridge": {
-  "bodies": 2,
+  "bodies": 1,
   "blend": [
-   6,
+   14,
    0,
    0
   ],
   "brk": [
-   12,
-   12,
-   28
+   2,
+   6,
+   74
   ],
-  "tiny": 0,
-  "faces": 63,
-  "bodies_final": 2,
+  "tiny": 1,
+  "faces": 69,
+  "bodies_final": 1,
   "safe": false
  },
- "NoseBridge#s": 18.8,
+ "NoseBridge#s": 102.8,
  "NoseBridge#pol": true,
  "HW_Pins_Base": {
   "bodies_final": 2,
@@ -1909,7 +1909,7 @@
   "bodies_final": 3,
   "safe": false
  },
- "HW_Pins_Jaw#s": 0.9,
+ "HW_Pins_Jaw#s": 0.3,
  "HW_Pins_Jaw#pol": true,
  "HW_Pins_EyeFrame_L": {
   "bodies_final": 3,
@@ -1919,7 +1919,7 @@
   "bodies_final": 3,
   "safe": false
  },
- "HW_Pins_EyeFrame#s": 0.9,
+ "HW_Pins_EyeFrame#s": 1.4,
  "HW_Pins_EyeFrame#pol": true,
  "HW_Pins_TieBar": {
   "bodies_final": 3,
@@ -2011,7 +2011,7 @@
   "bodies_final": 1,
   "safe": false
  },
- "HW_Pins_JawCrank2#s": 0.2,
+ "HW_Pins_JawCrank2#s": 0.4,
  "HW_Pins_JawCrank2#pol": true,
  "HW_Pins_SmileUp_L": {
   "bodies_final": 1,
@@ -2146,23 +2146,10 @@
  "HW_Pins_NoseTip#s": 0.3,
  "HW_Pins_NoseTip#pol": true,
  "Cortex": {
-  "bodies": 10,
-  "blend": [
-   0,
-   0,
-   770
-  ],
-  "brk": [
-   90,
-   0,
-   3546
-  ],
-  "tiny": 100,
-  "faces": 1444,
   "bodies_final": 1,
   "safe": false
  },
- "Cortex#s": 1217.1,
+ "Cortex#s": 50.8,
  "Cortex#pol": true,
  "Jaw#pol": true,
  "Core#pol": true,
@@ -2183,7 +2170,9 @@
  "Servo_smile#pol": true,
  "SmileDrive#pol": true,
  "_failed": {
-  "NoseTip": "Traceback (most recent call last):\n  File \"<string>\", line 76, in rebuild_changed\n  File \"<string>\", line 107, in build_next\n  File \"<string>\", line 337, in build_part\n  File \"<string>\", line 316, in _post_solids\n  File \"<string>\", line 122, in run_op\nValueError: max() iterable argument is empty\n"
+  "NoseTip": "Traceback (most recent call last):\n  File \"<string>\", line 76, in rebuild_changed\n  File \"<string>\", line 107, in build_next\n  File \"<string>\", line 337, in build_part\n  File \"<string>\", line 316, in _post_solids\n  File \"<string>\", line 122, in run_op\nValueError: max() iterable argument is empty\n",
+  "GumUpper": "in build_next\n  File \"<string>\", line 340, in build_part\n  File \"<string>\", line 133, in run_op\n  File \"<string>\", line 116, in _sweep\n  File \"/Users/ajeet/Library/Application Support/Autodesk/webdeploy/production/706d85ffddacde41bd2ba6b0349f67f75dd94d65/Autodesk Fusion.app/Contents/Api/Python/packages/adsk/fusion.py\", line 85308, in add\n    return _fusion.SweepFeatures_add(self, input)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\nRuntimeError: 3 : ASM_SELF_INTER -   The body would intersect itself.\n    Try reducing the taper angle, or removing regions of high curvature from the profile.\n",
+  "Cortex": "recent call last):\n  File \"<string>\", line 76, in rebuild_changed\n  File \"<string>\", line 107, in build_next\n  File \"<string>\", line 334, in build_part\n  File \"<string>\", line 123, in run_op\n  File \"<string>\", line 59, in _extrude\n  File \"/Users/ajeet/Library/Application Support/Autodesk/webdeploy/production/706d85ffddacde41bd2ba6b0349f67f75dd94d65/Autodesk Fusion.app/Contents/Api/Python/packages/adsk/fusion.py\", line 43617, in add\n    return _fusion.ExtrudeFeatures_add(self, input)\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\nRuntimeError: 3 : No target body found to cut or intersect!\n"
  },
  "JawCrank#pol": true,
  "JawLink#pol": true,
@@ -2195,5 +2184,9 @@
  "LidLow#pol": true,
  "LidUpRod#pol": true,
  "LidLowRod#pol": true,
- "LidUpArm#pol": true
+ "LidUpArm#pol": true,
+ "Servo_jaw#pol": true,
+ "Servo_jaw_b#pol": true,
+ "TiltRod#pol": true,
+ "Yoke#pol": true
 }

@@ -8,6 +8,7 @@ from mathutils import Vector, Matrix
 from bpy_extras.object_utils import world_to_camera_view
 from common import *
 SK = {o.name: o for o in bpy.data.collections['Skeleton'].objects if o.type == 'MESH' and not o.name.startswith('_')}
+print_meshes(SK); detailed_servos(SK)
 JAW = ['Jaw', 'Servo_lip_c', 'Servo_gum_L', 'Servo_gum_R', 'LipCArm', 'LipCRod', 'LipCLever', 'GumArm_L', 'GumArm_R']
 BASE = ['Base', 'Servo_jaw', 'Servo_jaw_b', 'JawCrank', 'JawLink', 'JawCrank2', 'JawLink2']
 CORE = ['Core', 'Servo_eye_pan', 'Servo_eye_tilt', 'Servo_nose', 'PanArm', 'TiltCrank', 'NoseSlider', 'NoseArm', 'NoseLink']
@@ -36,6 +37,12 @@ for f in json.load(open(os.path.join(OUT, 'fasteners.json'))):
         ITEMS.append(dict(kind='screw', parts=parts, at=b, d=-u, a=b + u * 10.0, b=b)); ITEMS.append(dict(kind='insert', parts=parts, at=b + u * 7.5, d=-u, a=b + u * 5.0, b=b + u * 10.0))
     elif f['kind'] == 'servo ear screw':
         p, d = Vector(f['p']), Vector(f['d']).normalized(); ITEMS.append(dict(kind='servo screw', parts=list(f['parts']), at=p, d=d, a=p - d * 8.0, b=p))
+ACC = [(Vector(a_['p']), a_) for a_ in json.load(open(os.path.join(OUT, 'access.json')))] if os.path.exists(os.path.join(OUT, 'access.json')) else []   # tool room per fastener (blender/access_check.py)
+def acc_note(pt):
+    """' - TIGHT ...' for a fastener that a straight driver cannot simply reach (left side measured; the right is its mirror)"""
+    best = min(ACC, key=lambda q: min((q[0] - pt).length, (Vector((-q[0].x, q[0].y, q[0].z)) - pt).length), default=None)
+    if best is None or min((best[0] - pt).length, (Vector((-best[0].x, best[0].y, best[0].z)) - pt).length) > 3.5 or best[1]['rating'] == 'open': return ''
+    return f" - {best[1]['rating'].upper()}: {best[1]['free']:.0f} mm tool room"
 CUT = []                                                          # cut lengths as listed in the guide (out/pins.json: includes the washer allowance)
 for g, L_ in json.load(open(os.path.join(OUT, 'pins.json'))).items():
     for e in L_:
@@ -104,8 +111,8 @@ for key, title, old, new in STEPS:
                 off = it.get('pull') or it['d'] * 13.0; o = rod(it['a'] + off, it['b'] + off, 2.3, 'ins'); lab = 'heat-set insert' + (', ' + it['note'] if it.get('note') else ' (melt in first)')
             elif kd == 'bearing': off = it['pull']; o = rod(it['a'] + off, it['b'] + off, 4.0, 'brg', head=4.9); lab = 'F693ZZ bearing, flange outside'
             elif kd == 'axle': off = it['pull']; o = rod(it['a'] + off, it['b'] + off, 1.5, 'scr', head=2.75); lab = 'M3x12 axle screw (snug only)'
-            elif kd == 'screw': off = it['d'] * (GAP + 22.0); o = rod(it['a'] + off, it['b'] + off, 1.5, 'scr', head=2.75); lab = 'M3 screw through ' + it['clear'].replace('_L', '').replace('_R', '')
-            elif kd == 'servo screw': off = it['d'] * 16.0; o = rod(it['a'] + off, it['b'] + off, 1.0, 'ssc', head=1.9); lab = 'servo screw'
+            elif kd == 'screw': off = it['d'] * (GAP + 22.0); o = rod(it['a'] + off, it['b'] + off, 1.5, 'scr', head=2.75); lab = 'M3 screw through ' + it['clear'].replace('_L', '').replace('_R', '') + acc_note(it['b'])
+            elif kd == 'servo screw': off = it['d'] * 16.0; o = rod(it['a'] + off, it['b'] + off, 1.0, 'ssc', head=1.9); lab = 'servo screw (from the body side)' + acc_note(it['at'])
             else:
                 sg = 1.0 if it['d'].dot(dv) >= 0 else -1.0; off = it['d'] * sg * (it['L'] + 22.0); o = rod(it['a'] + off, it['b'] + off, it['r'], 'pin')
                 lab = f"{'3' if it['r'] > 1.2 else '2'} mm pin, {it['L']} mm" + (f", glue in {it['glue'].replace('_L', '').replace('_R', '')}" if it['glue'] else '')

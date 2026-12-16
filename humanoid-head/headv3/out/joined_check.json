@@ -1,0 +1,37 @@
+{
+ "swing": {
+  "SmileDrive_L on SmileArm_L": {
+   "max": 21.2,
+   "at": "grid2"
+  },
+  "SmileDrive_L on SmileUp_L": {
+   "max": 10.8,
+   "at": "grid2"
+  },
+  "TiltRod_L on TiltCrank": {
+   "max": 1.6,
+   "at": "range41"
+  },
+  "TiltRod_L on Eye_L": {
+   "max": 21.1,
+   "at": "grid6+2/3"
+  },
+  "SmileDrive_R on SmileArm_R": {
+   "max": 21.2,
+   "at": "grid2"
+  },
+  "SmileDrive_R on SmileUp_R": {
+   "max": 10.8,
+   "at": "grid2"
+  },
+  "TiltRod_R on TiltCrank": {
+   "max": 1.8,
+   "at": "grid4"
+  },
+  "TiltRod_R on Eye_R": {
+   "max": 23.3,
+   "at": "range43"
+  }
+ },
+ "hits": {}
+}

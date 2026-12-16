@@ -1,0 +1,1747 @@
+[
+ {
+  "kind": "M3 screw",
+  "parts": [
+   "Base",
+   "Core"
+  ],
+  "module": "core",
+  "bench": false,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   25.2,
+   -129.6,
+   -57.8
+  ],
+  "d": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "M3 screw",
+  "parts": [
+   "Base",
+   "Core"
+  ],
+  "module": "core",
+  "bench": false,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   25.2,
+   -110.4,
+   -57.8
+  ],
+  "d": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "M3 screw",
+  "parts": [
+   "Base",
+   "Core"
+  ],
+  "module": "core",
+  "bench": false,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   -25.2,
+   -129.6,
+   -57.8
+  ],
+  "d": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "M3 screw",
+  "parts": [
+   "Base",
+   "Core"
+  ],
+  "module": "core",
+  "bench": false,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   -25.2,
+   -110.4,
+   -57.8
+  ],
+  "d": [
+   0.0,
+   0.0,
+   -1.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "M3 screw",
+  "parts": [
+   "Core",
+   "Forehead"
+  ],
+  "module": "forehead",
+  "bench": false,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   28.2,
+   -131.4,
+   98.8
+  ],
+  "d": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "M3 screw",
+  "parts": [
+   "Core",
+   "Forehead"
+  ],
+  "module": "forehead",
+  "bench": false,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   28.2,
+   -96.6,
+   98.8
+  ],
+  "d": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "M3 screw",
+  "parts": [
+   "Core",
+   "Forehead"
+  ],
+  "module": "forehead",
+  "bench": false,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   -28.2,
+   -131.4,
+   98.8
+  ],
+  "d": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "M3 screw",
+  "parts": [
+   "Core",
+   "Forehead"
+  ],
+  "module": "forehead",
+  "bench": false,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   -28.2,
+   -96.6,
+   98.8
+  ],
+  "d": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "M3 screw",
+  "parts": [
+   "Core",
+   "Cortex"
+  ],
+  "module": "cortex",
+  "bench": false,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   -24.0,
+   -144.1,
+   0.0
+  ],
+  "d": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "M3 screw",
+  "parts": [
+   "Core",
+   "Cortex"
+  ],
+  "module": "cortex",
+  "bench": false,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   24.0,
+   -144.1,
+   0.0
+  ],
+  "d": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "M3 screw",
+  "parts": [
+   "Core",
+   "Cortex"
+  ],
+  "module": "cortex",
+  "bench": false,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   -24.0,
+   -144.1,
+   48.0
+  ],
+  "d": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "M3 screw",
+  "parts": [
+   "Core",
+   "Cortex"
+  ],
+  "module": "cortex",
+  "bench": false,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   24.0,
+   -144.1,
+   48.0
+  ],
+  "d": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "servo ear screw",
+  "parts": [
+   "Core",
+   "Servo_eye_pan"
+  ],
+  "module": "core",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   0.0,
+   -1.2,
+   -9.2
+  ],
+  "d": [
+   -0.0,
+   -0.0,
+   -1.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "servo ear screw",
+  "parts": [
+   "Core",
+   "Servo_eye_pan"
+  ],
+  "module": "core",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   0.0,
+   -28.6,
+   -9.2
+  ],
+  "d": [
+   -0.0,
+   -0.0,
+   -1.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "servo ear screw",
+  "parts": [
+   "Core",
+   "Servo_eye_tilt"
+  ],
+  "module": "core",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   4.0,
+   -45.5,
+   -31.2
+  ],
+  "d": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "servo ear screw",
+  "parts": [
+   "Core",
+   "Servo_eye_tilt"
+  ],
+  "module": "core",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   4.0,
+   -73.0,
+   -31.2
+  ],
+  "d": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "servo ear screw",
+  "parts": [
+   "Core",
+   "Servo_nose"
+  ],
+  "module": "nose",
+  "bench": false,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   -10.0,
+   -8.4,
+   37.8
+  ],
+  "d": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "servo ear screw",
+  "parts": [
+   "Core",
+   "Servo_nose"
+  ],
+  "module": "nose",
+  "bench": false,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   -10.0,
+   -35.9,
+   37.8
+  ],
+  "d": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "M3 screw",
+  "parts": [
+   "Core",
+   "EyeFrame_L"
+  ],
+  "module": "eye",
+  "bench": false,
+  "free": 65.0,
+  "rating": "short tool",
+  "blocked_by": [
+   "Core"
+  ],
+  "p": [
+   31.0,
+   -99.0,
+   42.0
+  ],
+  "d": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "x2": true
+ },
+ {
+  "kind": "M3 screw",
+  "parts": [
+   "Core",
+   "EyeFrame_L"
+  ],
+  "module": "eye",
+  "bench": false,
+  "free": 65.0,
+  "rating": "short tool",
+  "blocked_by": [
+   "Core"
+  ],
+  "p": [
+   31.0,
+   -99.0,
+   -26.4
+  ],
+  "d": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "x2": true
+ },
+ {
+  "kind": "M3 screw",
+  "parts": [
+   "Core",
+   "EyeFrame_L"
+  ],
+  "module": "eye",
+  "bench": false,
+  "free": 65.0,
+  "rating": "short tool",
+  "blocked_by": [
+   "Core"
+  ],
+  "p": [
+   31.0,
+   -114.0,
+   -19.2
+  ],
+  "d": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "x2": true
+ },
+ {
+  "kind": "M3 screw",
+  "parts": [
+   "Core",
+   "EyeFrame_L"
+  ],
+  "module": "eye",
+  "bench": false,
+  "free": 65.0,
+  "rating": "short tool",
+  "blocked_by": [
+   "Core"
+  ],
+  "p": [
+   31.0,
+   -114.0,
+   -39.6
+  ],
+  "d": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "x2": true
+ },
+ {
+  "kind": "M3 screw",
+  "parts": [
+   "Base",
+   "Cortex"
+  ],
+  "module": "cortex",
+  "bench": false,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   -14.4,
+   -144.1,
+   -79.2
+  ],
+  "d": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "M3 screw",
+  "parts": [
+   "Base",
+   "Cortex"
+  ],
+  "module": "cortex",
+  "bench": false,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   14.4,
+   -144.1,
+   -79.2
+  ],
+  "d": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "servo ear screw",
+  "parts": [
+   "Base",
+   "Servo_lip_up"
+  ],
+  "module": "base",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   -2.0,
+   1.8,
+   -39.5
+  ],
+  "d": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "servo ear screw",
+  "parts": [
+   "Base",
+   "Servo_lip_up"
+  ],
+  "module": "base",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   -2.0,
+   1.8,
+   -67.0
+  ],
+  "d": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "servo ear screw",
+  "parts": [
+   "Base",
+   "Servo_jaw"
+  ],
+  "module": "base",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   7.5,
+   -82.0,
+   -105.8
+  ],
+  "d": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "servo ear screw",
+  "parts": [
+   "Base",
+   "Servo_jaw"
+  ],
+  "module": "base",
+  "bench": true,
+  "free": 47.0,
+  "rating": "short tool",
+  "blocked_by": [
+   "Base"
+  ],
+  "p": [
+   7.5,
+   -82.0,
+   -95.8
+  ],
+  "d": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "servo ear screw",
+  "parts": [
+   "Base",
+   "Servo_jaw"
+  ],
+  "module": "base",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   7.5,
+   -32.5,
+   -105.8
+  ],
+  "d": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "servo ear screw",
+  "parts": [
+   "Base",
+   "Servo_jaw"
+  ],
+  "module": "base",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   7.5,
+   -32.5,
+   -95.8
+  ],
+  "d": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "servo ear screw",
+  "parts": [
+   "Base",
+   "Servo_jaw_b"
+  ],
+  "module": "base",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   -7.5,
+   -82.0,
+   -74.2
+  ],
+  "d": [
+   1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "servo ear screw",
+  "parts": [
+   "Base",
+   "Servo_jaw_b"
+  ],
+  "module": "base",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   -7.5,
+   -82.0,
+   -84.2
+  ],
+  "d": [
+   1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "servo ear screw",
+  "parts": [
+   "Base",
+   "Servo_jaw_b"
+  ],
+  "module": "base",
+  "bench": true,
+  "free": 51.0,
+  "rating": "short tool",
+  "blocked_by": [
+   "Base"
+  ],
+  "p": [
+   -7.5,
+   -32.5,
+   -74.2
+  ],
+  "d": [
+   1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "servo ear screw",
+  "parts": [
+   "Base",
+   "Servo_jaw_b"
+  ],
+  "module": "base",
+  "bench": true,
+  "free": 51.0,
+  "rating": "short tool",
+  "blocked_by": [
+   "Base"
+  ],
+  "p": [
+   -7.5,
+   -32.5,
+   -84.2
+  ],
+  "d": [
+   1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "servo ear screw",
+  "parts": [
+   "Base",
+   "Servo_smile_L"
+  ],
+  "module": "base",
+  "bench": true,
+  "free": 25.0,
+  "rating": "very tight",
+  "blocked_by": [
+   "Base"
+  ],
+  "p": [
+   41.3,
+   -24.0,
+   -56.3
+  ],
+  "d": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": true
+ },
+ {
+  "kind": "servo ear screw",
+  "parts": [
+   "Base",
+   "Servo_smile_L"
+  ],
+  "module": "base",
+  "bench": true,
+  "free": 25.0,
+  "rating": "very tight",
+  "blocked_by": [
+   "Base"
+  ],
+  "p": [
+   41.3,
+   -24.0,
+   -83.8
+  ],
+  "d": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": true
+ },
+ {
+  "kind": "M3 screw",
+  "parts": [
+   "Base"
+  ],
+  "module": "base",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   44.8,
+   -93.6,
+   -90.0
+  ],
+  "d": [
+   1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "M3 screw",
+  "parts": [
+   "Base"
+  ],
+  "module": "base",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   -44.8,
+   -93.6,
+   -90.0
+  ],
+  "d": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "M3 screw",
+  "parts": [
+   "Cortex",
+   "Forehead"
+  ],
+  "module": "cortex",
+  "bench": false,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   30.0,
+   -26.4,
+   103.5
+  ],
+  "d": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "M3 screw",
+  "parts": [
+   "Cortex",
+   "Forehead"
+  ],
+  "module": "cortex",
+  "bench": false,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   -30.0,
+   -26.4,
+   103.5
+  ],
+  "d": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "servo ear screw",
+  "parts": [
+   "Forehead",
+   "Servo_brow_L"
+  ],
+  "module": "forehead",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   61.7,
+   -35.0,
+   69.3
+  ],
+  "d": [
+   1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": true
+ },
+ {
+  "kind": "servo ear screw",
+  "parts": [
+   "Forehead",
+   "Servo_brow_L"
+  ],
+  "module": "forehead",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   61.7,
+   -62.5,
+   69.3
+  ],
+  "d": [
+   1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": true
+ },
+ {
+  "kind": "servo ear screw",
+  "parts": [
+   "Forehead",
+   "Servo_brow_c"
+  ],
+  "module": "forehead",
+  "bench": true,
+  "free": 36.0,
+  "rating": "short tool",
+  "blocked_by": [
+   "Forehead"
+  ],
+  "p": [
+   20.0,
+   -31.1,
+   85.1
+  ],
+  "d": [
+   1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "servo ear screw",
+  "parts": [
+   "Forehead",
+   "Servo_brow_c"
+  ],
+  "module": "forehead",
+  "bench": true,
+  "free": 36.0,
+  "rating": "short tool",
+  "blocked_by": [
+   "Forehead"
+  ],
+  "p": [
+   20.0,
+   -58.6,
+   85.1
+  ],
+  "d": [
+   1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "M3 screw",
+  "parts": [
+   "Cheek_L",
+   "EyeFrame_L"
+  ],
+  "module": "cheek",
+  "bench": false,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   73.6,
+   -20.4,
+   0.0
+  ],
+  "d": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "x2": true
+ },
+ {
+  "kind": "M3 screw",
+  "parts": [
+   "Cheek_L",
+   "EyeFrame_L"
+  ],
+  "module": "cheek",
+  "bench": false,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   73.6,
+   -12.6,
+   0.0
+  ],
+  "d": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "x2": true
+ },
+ {
+  "kind": "M3 screw",
+  "parts": [
+   "Cortex",
+   "EyeFrame_L"
+  ],
+  "module": "cortex",
+  "bench": false,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   74.6,
+   -36.0,
+   0.0
+  ],
+  "d": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "x2": true
+ },
+ {
+  "kind": "servo ear screw",
+  "parts": [
+   "EyeFrame_L",
+   "Servo_lid_up_L"
+  ],
+  "module": "eye",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   53.0,
+   -63.5,
+   10.8
+  ],
+  "d": [
+   1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": true
+ },
+ {
+  "kind": "servo ear screw",
+  "parts": [
+   "EyeFrame_L",
+   "Servo_lid_up_L"
+  ],
+  "module": "eye",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   53.0,
+   -91.0,
+   10.8
+  ],
+  "d": [
+   1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": true
+ },
+ {
+  "kind": "servo ear screw",
+  "parts": [
+   "Jaw",
+   "Servo_lip_c"
+  ],
+  "module": "jaw",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   -1.4,
+   9.6,
+   -132.6
+  ],
+  "d": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "servo ear screw",
+  "parts": [
+   "Jaw",
+   "Servo_lip_c"
+  ],
+  "module": "jaw",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   -1.4,
+   -17.9,
+   -132.6
+  ],
+  "d": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "servo ear screw",
+  "parts": [
+   "Jaw",
+   "Servo_gum_L"
+  ],
+  "module": "jaw",
+  "bench": true,
+  "free": 37.0,
+  "rating": "short tool",
+  "blocked_by": [
+   "Jaw"
+  ],
+  "p": [
+   17.2,
+   -46.2,
+   -132.6
+  ],
+  "d": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": true
+ },
+ {
+  "kind": "servo ear screw",
+  "parts": [
+   "Jaw",
+   "Servo_gum_L"
+  ],
+  "module": "jaw",
+  "bench": true,
+  "free": 37.0,
+  "rating": "short tool",
+  "blocked_by": [
+   "Jaw"
+  ],
+  "p": [
+   17.2,
+   -73.7,
+   -132.6
+  ],
+  "d": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": true
+ },
+ {
+  "kind": "pin",
+  "parts": [
+   "Base",
+   "LipUpLever"
+  ],
+  "module": "base",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   1.5,
+   19.8,
+   -74.4
+  ],
+  "d": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "pin",
+  "parts": [
+   "Base",
+   "NoseTip"
+  ],
+  "module": "nose",
+  "bench": false,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   7.5,
+   22.8,
+   -57.6
+  ],
+  "d": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "pin",
+  "parts": [
+   "EyeFrame_L",
+   "Yoke_L"
+  ],
+  "module": "eye",
+  "bench": true,
+  "free": 48.0,
+  "rating": "open",
+  "blocked_by": [
+   "EyebrowArm_L"
+  ],
+  "p": [
+   44.9,
+   0.0,
+   4.8
+  ],
+  "d": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "x2": true
+ },
+ {
+  "kind": "pin",
+  "parts": [
+   "EyeFrame_L",
+   "LidLow_L",
+   "LidUp_L"
+  ],
+  "module": "eye",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   70.2,
+   0.0,
+   0.0
+  ],
+  "d": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "x2": true
+ },
+ {
+  "kind": "pin",
+  "parts": [
+   "EyeFrame_L",
+   "LidLow_L",
+   "LidUp_L"
+  ],
+  "module": "eye",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   27.7,
+   0.0,
+   0.0
+  ],
+  "d": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "x2": true
+ },
+ {
+  "kind": "pin",
+  "parts": [
+   "Eye_L",
+   "Yoke_L"
+  ],
+  "module": "eye",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   62.2,
+   0.0,
+   0.0
+  ],
+  "d": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "x2": true
+ },
+ {
+  "kind": "pin",
+  "parts": [
+   "Eye_L",
+   "Yoke_L"
+  ],
+  "module": "eye",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   37.2,
+   0.0,
+   0.0
+  ],
+  "d": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "x2": true
+ },
+ {
+  "kind": "pin",
+  "parts": [
+   "Jaw",
+   "LipCLever"
+  ],
+  "module": "jaw",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   4.5,
+   20.4,
+   -112.8
+  ],
+  "d": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "pin",
+  "parts": [
+   "Jaw",
+   "JawLink"
+  ],
+  "module": "jaw",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   48.6,
+   -103.2,
+   -120.0
+  ],
+  "d": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "pin",
+  "parts": [
+   "Jaw",
+   "JawLink2"
+  ],
+  "module": "jaw",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   -48.6,
+   -79.4,
+   -118.1
+  ],
+  "d": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "horn screw",
+  "parts": [
+   "PanArm"
+  ],
+  "module": "core",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   0.0,
+   -9.6,
+   8.6
+  ],
+  "d": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "horn screw",
+  "parts": [
+   "TiltCrank"
+  ],
+  "module": "core",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   21.8,
+   -54.0,
+   -31.2
+  ],
+  "d": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "horn screw",
+  "parts": [
+   "LidUpArm_L"
+  ],
+  "module": "eye",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   35.2,
+   -72.0,
+   10.8
+  ],
+  "d": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": true
+ },
+ {
+  "kind": "horn screw",
+  "parts": [
+   "LipUpArm"
+  ],
+  "module": "base",
+  "bench": true,
+  "free": 19.0,
+  "rating": "very tight",
+  "blocked_by": [
+   "SmileUp_L"
+  ],
+  "p": [
+   16.9,
+   1.8,
+   -48.0
+  ],
+  "d": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "horn screw",
+  "parts": [
+   "LipCArm"
+  ],
+  "module": "jaw",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   17.5,
+   1.2,
+   -132.6
+  ],
+  "d": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "horn screw",
+  "parts": [
+   "Jaw"
+  ],
+  "module": "jaw",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   48.7,
+   -54.6,
+   -132.6
+  ],
+  "d": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "horn screw",
+  "parts": [
+   "Jaw"
+  ],
+  "module": "jaw",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   -48.7,
+   -54.6,
+   -132.6
+  ],
+  "d": [
+   -1.0,
+   0.0,
+   0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "horn screw",
+  "parts": [
+   "GumArm_L"
+  ],
+  "module": "jaw",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   35.1,
+   -54.6,
+   -132.6
+  ],
+  "d": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "x2": true
+ },
+ {
+  "kind": "horn screw",
+  "parts": [
+   "BrowArm_L"
+  ],
+  "module": "forehead",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   43.9,
+   -43.5,
+   69.3
+  ],
+  "d": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": true
+ },
+ {
+  "kind": "horn screw",
+  "parts": [
+   "BrowCArm"
+  ],
+  "module": "forehead",
+  "bench": true,
+  "free": 58.0,
+  "rating": "short tool",
+  "blocked_by": [
+   "Forehead"
+  ],
+  "p": [
+   2.2,
+   -39.5,
+   85.1
+  ],
+  "d": [
+   -1.0,
+   -0.0,
+   -0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "horn screw",
+  "parts": [
+   "NoseArm"
+  ],
+  "module": "nose",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   7.8,
+   -16.8,
+   37.8
+  ],
+  "d": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "x2": false
+ },
+ {
+  "kind": "horn screw",
+  "parts": [
+   "SmileArm_L"
+  ],
+  "module": "base",
+  "bench": true,
+  "free": 100.0,
+  "rating": "open",
+  "blocked_by": [],
+  "p": [
+   59.2,
+   -24.0,
+   -64.8
+  ],
+  "d": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "x2": true
+ }
+]

@@ -8,15 +8,15 @@ import numpy as np, bpy, bmesh
 import rig_mesh; rig = rig_mesh.rig; HERE = rig_mesh.HERE
 SC = rig.SC; FILL = float(os.environ.get('FILL', 0.8)); PLATE_G = float(os.environ.get('PLATE_G', 3.0))
 ALPHA = float(os.environ.get('ALPHA', 200.0)); FRIC = float(os.environ.get('FRIC', 1.5))
-STALL = {'MICRO': 0.196, 'BIG': 0.92}                       # N m at 4.8 V: MG90S 2.0 kg cm, MG996R 9.4 kg cm
-SERVO_G = {'MICRO': 13.4, 'BIG': 55.0}
+STALL = {'MICRO': 0.196, 'BIG': 2.06}                       # N m: MG90S 2.0 kg cm at 4.8 V, DS3225 21 kg cm at 5 V (25 at 6.8 V)
+SERVO_G = {'MICRO': 13.4, 'BIG': 67.0}
 KIND = lambda n: 'BIG' if n in ('jaw', 'jaw_b') else 'MICRO'
 for o in list(bpy.data.objects): bpy.data.objects.remove(o)
 objs = rig_mesh.build()
 mass, cen = {}, {}
 for n, o in objs.items():
-    bm = bmesh.new(); bm.from_mesh(o.data); vol = abs(bm.calc_volume()) * SC ** 3; bm.free()   # mm3 real
-    V = np.array([v.co[:] for v in o.data.vertices]) * SC
+    bm = bmesh.new(); bm.from_mesh(o.data); vol = abs(bm.calc_volume()); bm.free()   # mm3 real (rig_mesh builds from rig.parts(), already in mm)
+    V = np.array([v.co[:] for v in o.data.vertices])
     mass[n] = vol * 1.24e-3 * FILL; cen[n] = V.mean(0) if len(V) else np.zeros(3)
     if n.startswith('Servo_'): mass[n] = SERVO_G['BIG' if n.startswith(('Servo_jaw',)) else 'MICRO']
 pts = {n: [(mass[n], cen[n])] for n in objs}               # point masses per part (rest frame, real mm)

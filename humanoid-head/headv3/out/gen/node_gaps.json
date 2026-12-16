@@ -241,7 +241,7 @@
   "node": 38,
   "part": "SmileUp_L",
   "plate": "SmileUp_L",
-  "back": -0.0,
+  "back": 0.0,
   "front": 4.0,
   "nearest": 0.0
  },
@@ -249,7 +249,7 @@
   "node": 39,
   "part": "SmileUp_R",
   "plate": "SmileUp_R",
-  "back": -0.0,
+  "back": 0.0,
   "front": 4.0,
   "nearest": 0.0
  },

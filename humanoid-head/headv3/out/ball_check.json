@@ -1,0 +1,138 @@
+{
+ "swing": {
+  "SmileDrive_L on SmileArm_L": {
+   "max": 32.0,
+   "at": "grid4",
+   "sep": 0.0,
+   "over": 3
+  },
+  "SmileDrive_L on SmileUp_L": {
+   "max": 33.8,
+   "at": "grid4",
+   "sep": 0.0,
+   "over": 13
+  },
+  "TiltRod_L on TiltCrank": {
+   "max": 1.6,
+   "at": "grid6",
+   "sep": 0.0,
+   "over": 0
+  },
+  "TiltRod_L on Eye_L": {
+   "max": 21.1,
+   "at": "grid6+5",
+   "sep": 0.0,
+   "over": 0
+  },
+  "SmileDrive_R on SmileArm_R": {
+   "max": 32.0,
+   "at": "grid4",
+   "sep": 0.0,
+   "over": 3
+  },
+  "SmileDrive_R on SmileUp_R": {
+   "max": 33.8,
+   "at": "grid4",
+   "sep": 0.0,
+   "over": 13
+  },
+  "TiltRod_R on TiltCrank": {
+   "max": 1.8,
+   "at": "grid4",
+   "sep": 0.0,
+   "over": 0
+  },
+  "TiltRod_R on Eye_R": {
+   "max": 23.3,
+   "at": "grid7",
+   "sep": 0.0,
+   "over": 0
+  }
+ },
+ "hits": {
+  "SmileDrive_L x SmileUp_L": {
+   "frames": 313,
+   "first": "rest",
+   "worst": 15,
+   "at": "grid2+7",
+   "box": [
+    45.0,
+    -5.5,
+    -58.3,
+    51.5,
+    0.3,
+    -52.8
+   ]
+  },
+  "SmileDrive_R x SmileUp_R": {
+   "frames": 313,
+   "first": "rest",
+   "worst": 17,
+   "at": "grid3",
+   "box": [
+    -54.7,
+    -5.2,
+    -59.7,
+    -45.2,
+    -0.1,
+    -52.2
+   ]
+  },
+  "TiltRod_L x Eye_L": {
+   "frames": 313,
+   "first": "rest",
+   "worst": 85,
+   "at": "grid1",
+   "box": [
+    43.9,
+    -37.3,
+    -14.9,
+    50.1,
+    -24.4,
+    -9.3
+   ]
+  },
+  "TiltRod_L x TiltCrank": {
+   "frames": 313,
+   "first": "rest",
+   "worst": 19,
+   "at": "grid2+3",
+   "box": [
+    44.6,
+    -30.6,
+    -14.9,
+    46.6,
+    -17.6,
+    -10.9
+   ]
+  },
+  "TiltRod_R x Eye_R": {
+   "frames": 313,
+   "first": "rest",
+   "worst": 86,
+   "at": "grid6+7",
+   "box": [
+    -50.2,
+    -37.8,
+    -14.9,
+    -44.1,
+    -24.8,
+    -9.3
+   ]
+  },
+  "TiltRod_R x TiltCrank": {
+   "frames": 313,
+   "first": "rest",
+   "worst": 17,
+   "at": "tilt_hi",
+   "box": [
+    -46.8,
+    -30.6,
+    -14.9,
+    -44.8,
+    -17.6,
+    -10.9
+   ]
+  }
+ }
+}

@@ -1,2 +1,4 @@
 HIT PAIRS 45
 NEW vs baseline 0
+JOINED ball joints: 8, states 195; pairs hitting: 0; swing within 3 deg of the 31 deg limit: 0
+PIECES parts checked 50, in more than one piece: 0

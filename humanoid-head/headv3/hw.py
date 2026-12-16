@@ -21,8 +21,8 @@ WALL, WALL_MIN = 3.0, 2.4
 ARM_T = {'MICRO': 2.5, 'BIG': 5.0}              # arm thickness on the horn. Torque bends the arm IN its plane, so the
                                                 # width (>= 7) carries it: 2.5 x 7 PLA ~10 MPa at MG90S stall. BIG 5-6 for pin thread.
 LINK_T, LINK_W = 3.0, 7.0
-MG996R_HOLES_V = 5.0                            # ear holes +-5 across the ear (pattern 10.0)
-MG996R_HORN_R = (10.0, 14.0)                    # single-arm horn screw radii (MEASURE the horn you use)
+MG996R_HOLES_V = 5.0                            # big servo (now DS3225): ear holes +-5 across the ear (pattern 10.0 x 49.5)
+MG996R_HORN_R = (18.5, 24.5)                    # slot ends for the 25T metal arm's two M3 holes: sellers list 19-20 and 23.5-24 from the shaft (MEASURE)
 MG996R_HORN_PILOT = 1.8
 M3_TF_PILOT = 2.5                               # M3 thread-forming screw (PT/Delta-PT style) pilot in PLA/PETG
 

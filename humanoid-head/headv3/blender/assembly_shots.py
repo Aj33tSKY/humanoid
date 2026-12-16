@@ -5,6 +5,7 @@ import bpy, json
 from mathutils import Vector
 from common import *
 SK = {o.name: o for o in bpy.data.collections['Skeleton'].objects if o.type == 'MESH' and not o.name.startswith('_')}
+print_meshes(SK); detailed_servos(SK)
 PL = [o for o in bpy.data.collections['Plates'].objects if o.type == 'MESH']
 def pick(*pre): return [n for n in SK if any(n == p or n.startswith(p) for p in pre)]
 F, R = (0.8, 1.0, 0.45), (-0.9, -1.0, 0.45)             # view directions: front three-quarter, rear inboard
