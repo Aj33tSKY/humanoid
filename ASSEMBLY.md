@@ -20,9 +20,10 @@ Exploded views for every step are below the table, followed by a picture of the 
 | M3x6 socket screws, crank plates onto the servo arms | 4 |
 | Micro servo (MG90S class) | 14 |
 | M3 socket screws, skeleton | 32: Base-Core 4, Core-eye frames 8, Core-Forehead 4, cheeks 4, Cortex 10, plus 2 M3x12 jaw axles |
+| M3x8 socket screws + M3 washers, jaw servo ears | 8 + 8 |
 | M3x8 countersunk, face plates | 51 |
-| M3 heat-set inserts | one per M3 screw above |
-| Servo ear screws / horn screws | 36 / 16 |
+| M3 heat-set inserts | one per M3 screw above (the 4 crank screws excepted: they go into the metal servo arms) |
+| Servo ear screws (supplied self-tappers, micro servos only) / horn screws | 28 / 16 |
 | F693ZZ flanged bearing 3 x 8 x 4 | 2 |
 | Stick-on felt or silicone pad, 0.5 mm, about 6 x 8 mm (closed-mouth rests) | 2 |
 | 2 mm dowel pins | 62 (6 - 17 mm, cut from rod) |
@@ -36,7 +37,7 @@ Exploded views for every step are below the table, followed by a picture of the 
 |---|---|---|---|---|---|
 | 0 | Fit coupon | `humanoid-head/headv3/out/print/00_FitCoupon.stl` | one of each pin, insert, bearing, servo | Try every fit; report the hole that works in each ladder | Sizes updated and parts re-exported |
 | 1 | Jaw sub-assembly | Jaw, LipCArm, LipCLever, LipCRod, GumArm L/R | 3 micro servos, 2 bearings, pins 8 / 14 / 8 / 7 / 7 mm | Press a bearing into each jaw wall from outside, flange out. Screw in the centre-lip and two gum servos (gum servo screws: 37 mm of driver room, use the stubby driver). Fit the arms, the lip lever and its rod | Lip lever and gum arms swing freely by hand |
-| 2 | Base sub-assembly | Base, JawCrank, JawCrank2, JawLink, JawLink2 | 2 DS3225 with their metal arms, 4 M3x6, 2 inserts in the hangers, 3 mm pins 2 x 11 mm | Inserts into the hangers from the inboard side. Screw both servos in (47 - 51 mm of driver room: stubby driver). Centre each servo, clamp its metal arm on the spline pointing down and back, then bolt the printed crank onto the arm with 2 M3x6 through the slot (heads sink flush). Glue the crank pins, hang the links on them | Cranks turn the links without rubbing |
+| 2 | Base sub-assembly | Base, JawCrank, JawCrank2, JawLink, JawLink2 | 2 DS3225 with their metal arms, 8 M3x8, 4 M3x6, 8 inserts in the servo plates, 2 inserts in the hangers, 3 mm pins 2 x 11 mm | Inserts into the hangers from the inboard side. Melt the 8 inserts into the two servo plates from the face the servo ears sit against, flush. Fit both servos with 4 M3x8 each, a washer under every head (the ear holes are larger than the screw), through the ears into those inserts (47 - 51 mm of tool room: use the L-key); these come out and go back as often as needed. Centre each servo, clamp its metal arm on the spline pointing down and back, then bolt the printed crank onto the arm with 2 M3x6 through the slot (heads sink flush). Glue the crank pins, hang the links on them | Cranks turn the links without rubbing |
 | 3 | Jaw onto Base | the two sub-assemblies | 2 x M3x12, 3 mm pins 2 x 17 mm | Lift the jaw between the hangers. One M3x12 through each bearing into the hanger, snug only. Glue the long pins through the links into the jaw lugs. Stick a 0.5 mm felt or silicone pad on each rest pad (the flat on the inside of each jaw wall, under the foot on the hanger) | Jaw swings its full travel with no binding; closed, both pads touch their feet together |
 | 4 | Lower face | LipUpArm / Rod / Lever, SmileArm, SmileDrive, SmileLink, SmileUp, SmileLow, Gum, GumUpper (L and R) | 3 micro servos, pins 8 - 16 mm | Upper-lip servo, lever and rod; fit its horn screw **before** the smile bars go on (afterwards only 19 mm of room). Both smile servos and arms: their ear screws have only 25 mm of driver room, the tightest in the head, so use the right-angle holder. Snap the smile drives onto their balls. Pin the smile bars and links, then the gum crescents | Each side moves on its own; nothing touches the jaw |
 | 5 | Core sub-assembly | Core, PanArm, TiltCrank, NoseSlider, NoseArm, NoseLink | 3 micro servos, nose guide rods, pins 8 - 17 mm | Inserts into the Core. Pan, tilt and nose servos in. Press the nose rods in, slide the carriage on, fit the nose arm and link | Nose carriage slides end to end |
@@ -58,8 +59,8 @@ Tool room was measured at every screw and pin at the moment it is fitted (`blend
 | 2 | 4 | Smile servo ear screws, 2 per side | 25 mm | Base | Right-angle bit holder or offset driver; fit before the smile arm |
 | 3 | 10 | Centre brow servo ear screws, 2 | 36 mm | Forehead | Stubby driver |
 | 4 | 1 | Gum servo ear screws, 2 per side | 37 mm | Jaw wall | Stubby driver |
-| 5 | 2 | Rear jaw servo ear screw, 1 | 47 mm | Base | Stubby driver |
-| 6 | 2 | Front jaw servo ear screws, 2 | 51 mm | Base | Stubby driver |
+| 5 | 2 | Rear jaw servo ear screw (M3x8), 1 | 47 mm | Base | L-key |
+| 6 | 2 | Front jaw servo ear screws (M3x8), 2 | 51 mm | Base | L-key |
 | 7 | 10 | Centre brow horn screw (BrowCArm) | 58 mm | Forehead | Stubby driver |
 | 8 | 9 | Core to eye frame M3, 4 per side | 65 mm | opposite Core wall | Inside the spine box: L-key through the front windows. The side windows do not line up with these screws |
 
@@ -89,7 +90,7 @@ Ratings used, M3 screws: **open** = 80 mm or more, **short tool** = 45 - 80, **L
 | brass | M3 heat-set insert | Melt it into its hole with the soldering iron before anything else, flush with the surface. It always sits in the part the screw does *not* pass through |
 | red | M3 screw | Passes through the part named in the label and threads into the insert in the other part. The two parts are drawn lifted apart so you can see the insert between them |
 | blue | steel dowel pin | Push through the loose hole, glue into the tight hole of the part named. Lengths are the cut lengths |
-| green | servo screw | From the servo-body side, through the ear into the pilot hole in the bracket plate above it |
+| green | servo screw | From the servo-body side, through the ear into the bracket plate above it. Micro servos: the supplied self-tapper into a printed pilot hole. Jaw servos: M3x8 into a heat-set insert |
 | grey | bearing | Press in from outside, flange outside |
 
 Left-side parts are shown; the right side is a mirror image. Horn screws and push-on washers are not drawn.
@@ -119,11 +120,11 @@ Shown: servo screw (from the body side) - SHORT TOOL: 37 mm tool room.
 #### Close-ups
 ![](humanoid-head/headv3/out/print/img/detail_02_1.jpg)
 
-Shown: 3 x servo screw (from the body side); servo screw (from the body side) - SHORT TOOL: 47 mm tool room; 3 mm pin, 10 mm, glue in JawCrank.
+Shown: 3 x M3x8 screw through the servo ear into a heat-set insert (from the body side); M3x8 screw through the servo ear into a heat-set insert (from the body side) - SHORT TOOL: 47 mm tool room; 3 mm pin, 10 mm, glue in JawCrank.
 
 ![](humanoid-head/headv3/out/print/img/detail_02_2.jpg)
 
-Shown: 2 x servo screw (from the body side); 2 x servo screw (from the body side) - SHORT TOOL: 51 mm tool room; 3 mm pin, 11 mm, glue in JawCrank2.
+Shown: 2 x M3x8 screw through the servo ear into a heat-set insert (from the body side); 2 x M3x8 screw through the servo ear into a heat-set insert (from the body side) - SHORT TOOL: 51 mm tool room; 3 mm pin, 11 mm, glue in JawCrank2.
 
 
 ### Step 3 Jaw onto Base

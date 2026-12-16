@@ -277,11 +277,12 @@ def bracket_ops(name):
     ops += [
            plate(fr, t, seg_rect(a0 - 0.3, a1 + 0.3, -k['W'] / 2 - 0.3, k['W'] / 2 + 0.3), cut=True),
            ]
-    if big:                                                     # MG996R: 4x M3x12 thread-forming screws through the ears into 2.5 pilots
+    if big:                                                     # DS3225 (v4m): 4x M3x8 machine screws through the ears into heat-set inserts (jaw servos come out for service;
+                                                                # thread-forming screws in PLA only survive a few refits). Bore right through the 5 mm plate, insert melted in from the ear side
         eh = (k['hole_span'] - k['L']) / 2                      # ear holes 49.5 apart: 4.75 outside the case ends
         for a in (a0 - eh, a1 + eh):
             for b in (-HW.MG996R_HOLES_V, HW.MG996R_HOLES_V):
-                ops += HW.pilot(add(add(S, mul(w, t[0])), add(mul(u, a), mul(v, b))), mul(w, -1.0), t[1] - t[0], HW.M3_TF_PILOT)
+                ops += HW.insert(add(add(S, mul(w, t[0])), add(mul(u, a), mul(v, b))), mul(w, -1.0), t[1] - t[0])
     else:                                                       # MG90S: the supplied self-tappers, 1.7 pilot through the plate
         ops += [HW.through(fr, (t[0], t[1] + opt.get('pilot_deep', 0.0)), [(a0 - e / 2, 0.0, HW.SERVO_PILOT), (a1 + e / 2, 0.0, HW.SERVO_PILOT)])]
     tm = t[1] + 1.5 if opt.get('start') == 'horn' else sum(t) / 2
@@ -1285,7 +1286,7 @@ def coupon_ops():
          plate(XY, (-0.1, 5.1), seg_rect(W / 2 - B['L'] / 2 - 0.3, W / 2 + B['L'] / 2 + 0.3, y2 + 13.0 - B['W'] / 2 - 0.3, y2 + 13.0 + B['W'] / 2 + 0.3), cut=True),
          holes(XY, (-0.1, 3.1), [(W / 2 + sx * (k['ear_span'] / 2 - (k['ear_span'] - k['L']) / 4), y1 + 13.0, 1.7) for sx in (-1, 1)])]
     for xa in (W / 2 - B['hole_span'] / 2, W / 2 + B['hole_span'] / 2):                              # DS3225 ear holes 49.5 x 10
-        for i, dy in enumerate((-5.0, 5.0)): o += [holes(XY, (-0.1, 5.1), [(xa, y2 + 13.0 + dy, (2.4, 2.5, 2.6, 2.7)[i + 2 * (xa > W / 2)])])]   # M3 thread-forming pilots
+        for i, dy in enumerate((-5.0, 5.0)): o += [holes(XY, (-0.1, 5.1), [(xa, y2 + 13.0 + dy, (3.9, 4.0, 4.1, 4.2)[i + 2 * (xa > W / 2)])])]   # heat-set insert bores (v4m: jaw servos on inserts)
     lad = lambda a: [round(a + 0.05 * i, 2) for i in range(15)]
     y3 = y2 + 26.0
     o += [plate(XY, (0.0, 4.8), seg_rect(0.0, W, y3, y3 + 14.0)), holes(XY, (-0.1, 4.9), [(10.0 + 12.0 * i, y3 + 7.0, round(7.90 + 0.05 * i, 2)) for i in range(6)])]

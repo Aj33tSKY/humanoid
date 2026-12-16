@@ -24,7 +24,7 @@ LINK_T, LINK_W = 3.0, 7.0
 MG996R_HOLES_V = 5.0                            # big servo (now DS3225): ear holes +-5 across the ear (pattern 10.0 x 49.5)
 MG996R_HORN_R = (18.5, 24.5)                    # slot ends for the 25T metal arm's two M3 holes: sellers list 19-20 and 23.5-24 from the shaft (MEASURE)
 MG996R_HORN_PILOT = 1.8
-M3_TF_PILOT = 2.5                               # M3 thread-forming screw (PT/Delta-PT style) pilot in PLA/PETG
+M3_TF_PILOT = 2.5                               # M3 thread-forming screw pilot in PLA/PETG (unused since v4m: the jaw servo ears screw into heat-set inserts)
 
 R = None                                        # set by rig.py on import (Fusion loads rig without sys.modules)
 def _rig():

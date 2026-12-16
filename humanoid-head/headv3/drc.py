@@ -296,12 +296,18 @@ def fasteners(pins):
         parts = sorted({x for x, _ in grp}); ks = {y['k'] for _, y in grp}
         w = h['w']; L = [dot(sub(e, h['p0']), w) for _, y in grp for e in (y['p0'], y['p1'])]
         a, b = add(h['p0'], mul(w, min(L))), add(h['p0'], mul(w, max(L)))
-        if ks <= {'m2-pilot', 'm3-tf'}:                                  # servo ear screw: tool comes down the shaft side
+        ear_ins = False
+        if ks == {'insert'} and len(parts) == 1:                         # v4m: big-servo ears screw into heat-set inserts (M3x8): an insert on the servo's ear-hole pattern
+            s = min(srv, key=lambda k: norm(sub(srv[k][0], h['p0']))); base = s[6:-2] if s[-2:] in ('_L', '_R') else s[6:]; kk = rig.SERVO_KIND.get(base)
+            if kk is not None and 'hole_span' in kk and abs(dot(w, srv[s][1])) > 0.99:
+                S0, w0, u0, v0 = rig.servo_frame_mm(base); q = sub(h['p0'], S0); ua, va = dot(q, u0), dot(q, v0); eh = (kk['hole_span'] - kk['L']) / 2 * rig.SC
+                ear_ins = abs(abs(va) - hw.MG996R_HOLES_V) < 0.6 and min(abs(ua - (-kk['shaft_off'] * rig.SC - eh)), abs(ua - ((kk['L'] - kk['shaft_off']) * rig.SC + eh))) < 0.6
+        if ks <= {'m2-pilot', 'm3-tf'} or ear_ins:                       # servo ear screw: tool comes down the shaft side
             s = min(srv, key=lambda k: norm(sub(srv[k][0], h['p0'])))
             if norm(sub(srv[s][0], h['p0'])) > 45: continue
             S_, sw = srv[s]; base = s[6:-2] if s[-2:] in ('_L', '_R') else s[6:]; ew = rig.SERVO_KIND.get(base, rig.MICRO)['ear_w'][0] * rig.SC
             e = add(a, mul(sw, dot(sub(S_, a), sw) + ew))                # v4l: the bracket plate lies on the shaft side of the ears (bracket_ops), so the screw goes in through the
-            out.append(dict(kind='servo ear screw', p=e, d=mul(sw, -1.0), r=2.0, L=50.0, need=30.0, parts=parts + [s], both=False))   # ear from the BODY side: head on the ear's underside, driver alongside the body (was drawn / tested from the shaft side)
+            out.append(dict(kind='servo ear screw', p=e, d=mul(sw, -1.0), r=2.0, L=50.0, need=30.0, parts=parts + [s], both=False, insert=ear_ins))   # ear from the BODY side: head on the ear's underside, driver alongside the body (was drawn / tested from the shaft side)
         elif 'm3-cb' in ks or 'm3-clr' in ks:
             cb = [y for _, y in grp if y['k'] == 'm3-cb']
             if cb: e = cb[0]['p1']; d = cb[0]['w']; both = False

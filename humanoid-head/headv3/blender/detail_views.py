@@ -36,7 +36,7 @@ for f in json.load(open(os.path.join(OUT, 'fasteners.json'))):
             ITEMS.append(dict(kind='axle', parts=parts, at=P_(48.6), d=X1, a=P_(36.6), b=P_(48.6), pull=X1 * 40.0)); continue
         ITEMS.append(dict(kind='screw', parts=parts, at=b, d=-u, a=b + u * 10.0, b=b)); ITEMS.append(dict(kind='insert', parts=parts, at=b + u * 7.5, d=-u, a=b + u * 5.0, b=b + u * 10.0))
     elif f['kind'] == 'servo ear screw':
-        p, d = Vector(f['p']), Vector(f['d']).normalized(); ITEMS.append(dict(kind='servo screw', parts=list(f['parts']), at=p, d=d, a=p - d * 8.0, b=p))
+        p, d = Vector(f['p']), Vector(f['d']).normalized(); ITEMS.append(dict(kind='servo screw', parts=list(f['parts']), at=p, d=d, a=p - d * 8.0, b=p, ins=bool(f.get('insert'))))
 ACC = [(Vector(a_['p']), a_) for a_ in json.load(open(os.path.join(OUT, 'access.json')))] if os.path.exists(os.path.join(OUT, 'access.json')) else []   # tool room per fastener (blender/access_check.py)
 def acc_note(pt):
     """' - TIGHT ...' for a fastener that a straight driver cannot simply reach (left side measured; the right is its mirror)"""
@@ -112,7 +112,7 @@ for key, title, old, new in STEPS:
             elif kd == 'bearing': off = it['pull']; o = rod(it['a'] + off, it['b'] + off, 4.0, 'brg', head=4.9); lab = 'F693ZZ bearing, flange outside'
             elif kd == 'axle': off = it['pull']; o = rod(it['a'] + off, it['b'] + off, 1.5, 'scr', head=2.75); lab = 'M3x12 axle screw (snug only)'
             elif kd == 'screw': off = it['d'] * (GAP + 22.0); o = rod(it['a'] + off, it['b'] + off, 1.5, 'scr', head=2.75); lab = 'M3 screw through ' + it['clear'].replace('_L', '').replace('_R', '') + acc_note(it['b'])
-            elif kd == 'servo screw': off = it['d'] * 16.0; o = rod(it['a'] + off, it['b'] + off, 1.0, 'ssc', head=1.9); lab = 'servo screw (from the body side)' + acc_note(it['at'])
+            elif kd == 'servo screw': off = it['d'] * 16.0; o = rod(it['a'] + off, it['b'] + off, 1.0, 'ssc', head=1.9); lab = ('M3x8 screw through the servo ear into a heat-set insert (from the body side)' if it.get('ins') else 'servo screw (from the body side)') + acc_note(it['at'])
             else:
                 sg = 1.0 if it['d'].dot(dv) >= 0 else -1.0; off = it['d'] * sg * (it['L'] + 22.0); o = rod(it['a'] + off, it['b'] + off, it['r'], 'pin')
                 lab = f"{'3' if it['r'] > 1.2 else '2'} mm pin, {it['L']} mm" + (f", glue in {it['glue'].replace('_L', '').replace('_R', '')}" if it['glue'] else '')

@@ -427,6 +427,7 @@
    "Servo_eye_pan"
   ],
   "both": false,
+  "insert": false,
   "module": 2,
   "bench": true,
   "side": null
@@ -451,6 +452,7 @@
    "Servo_eye_pan"
   ],
   "both": false,
+  "insert": false,
   "module": 2,
   "bench": true,
   "side": null
@@ -475,6 +477,7 @@
    "Servo_eye_tilt"
   ],
   "both": false,
+  "insert": false,
   "module": 2,
   "bench": true,
   "side": null
@@ -499,6 +502,7 @@
    "Servo_eye_tilt"
   ],
   "both": false,
+  "insert": false,
   "module": 2,
   "bench": true,
   "side": null
@@ -523,6 +527,7 @@
    "Servo_nose"
   ],
   "both": false,
+  "insert": false,
   "module": 4,
   "bench": false,
   "side": null
@@ -547,6 +552,7 @@
    "Servo_nose"
   ],
   "both": false,
+  "insert": false,
   "module": 4,
   "bench": false,
   "side": null
@@ -1241,6 +1247,7 @@
    "Servo_lip_up"
   ],
   "both": false,
+  "insert": false,
   "module": 1,
   "bench": true,
   "side": null
@@ -1265,6 +1272,7 @@
    "Servo_lip_up"
   ],
   "both": false,
+  "insert": false,
   "module": 1,
   "bench": true,
   "side": null
@@ -1289,6 +1297,7 @@
    "Servo_jaw"
   ],
   "both": false,
+  "insert": true,
   "module": 1,
   "bench": true,
   "side": null
@@ -1313,6 +1322,7 @@
    "Servo_jaw"
   ],
   "both": false,
+  "insert": true,
   "module": 1,
   "bench": true,
   "side": null
@@ -1337,6 +1347,7 @@
    "Servo_jaw"
   ],
   "both": false,
+  "insert": true,
   "module": 1,
   "bench": true,
   "side": null
@@ -1361,6 +1372,7 @@
    "Servo_jaw"
   ],
   "both": false,
+  "insert": true,
   "module": 1,
   "bench": true,
   "side": null
@@ -1385,6 +1397,7 @@
    "Servo_jaw_b"
   ],
   "both": false,
+  "insert": true,
   "module": 1,
   "bench": true,
   "side": null
@@ -1409,6 +1422,7 @@
    "Servo_jaw_b"
   ],
   "both": false,
+  "insert": true,
   "module": 1,
   "bench": true,
   "side": null
@@ -1433,6 +1447,7 @@
    "Servo_jaw_b"
   ],
   "both": false,
+  "insert": true,
   "module": 1,
   "bench": true,
   "side": null
@@ -1457,6 +1472,7 @@
    "Servo_jaw_b"
   ],
   "both": false,
+  "insert": true,
   "module": 1,
   "bench": true,
   "side": null
@@ -1481,6 +1497,7 @@
    "Servo_smile_L"
   ],
   "both": false,
+  "insert": false,
   "module": 1,
   "bench": true,
   "side": "_L"
@@ -1505,6 +1522,7 @@
    "Servo_smile_L"
   ],
   "both": false,
+  "insert": false,
   "module": 1,
   "bench": true,
   "side": "_L"
@@ -1529,6 +1547,7 @@
    "Servo_smile_R"
   ],
   "both": false,
+  "insert": false,
   "module": 1,
   "bench": true,
   "side": "_R"
@@ -1553,6 +1572,7 @@
    "Servo_smile_R"
   ],
   "both": false,
+  "insert": false,
   "module": 1,
   "bench": true,
   "side": "_R"
@@ -1843,6 +1863,7 @@
    "Servo_brow_L"
   ],
   "both": false,
+  "insert": false,
   "module": 5,
   "bench": true,
   "side": "_L"
@@ -1867,6 +1888,7 @@
    "Servo_brow_L"
   ],
   "both": false,
+  "insert": false,
   "module": 5,
   "bench": true,
   "side": "_L"
@@ -1891,6 +1913,7 @@
    "Servo_brow_R"
   ],
   "both": false,
+  "insert": false,
   "module": 5,
   "bench": true,
   "side": "_R"
@@ -1915,6 +1938,7 @@
    "Servo_brow_R"
   ],
   "both": false,
+  "insert": false,
   "module": 5,
   "bench": true,
   "side": "_R"
@@ -1939,6 +1963,7 @@
    "Servo_brow_c"
   ],
   "both": false,
+  "insert": false,
   "module": 5,
   "bench": true,
   "side": null
@@ -1963,6 +1988,7 @@
    "Servo_brow_c"
   ],
   "both": false,
+  "insert": false,
   "module": 5,
   "bench": true,
   "side": null
@@ -2157,6 +2183,7 @@
    "Servo_lid_up_L"
   ],
   "both": false,
+  "insert": false,
   "module": 3,
   "bench": true,
   "side": "_L"
@@ -2181,6 +2208,7 @@
    "Servo_lid_up_L"
   ],
   "both": false,
+  "insert": false,
   "module": 3,
   "bench": true,
   "side": "_L"
@@ -2239,6 +2267,7 @@
    "Servo_lid_up_R"
   ],
   "both": false,
+  "insert": false,
   "module": 3,
   "bench": true,
   "side": "_R"
@@ -2263,6 +2292,7 @@
    "Servo_lid_up_R"
   ],
   "both": false,
+  "insert": false,
   "module": 3,
   "bench": true,
   "side": "_R"
@@ -2287,6 +2317,7 @@
    "Servo_lip_c"
   ],
   "both": false,
+  "insert": false,
   "module": 0,
   "bench": true,
   "side": null
@@ -2311,6 +2342,7 @@
    "Servo_lip_c"
   ],
   "both": false,
+  "insert": false,
   "module": 0,
   "bench": true,
   "side": null
@@ -2335,6 +2367,7 @@
    "Servo_gum_L"
   ],
   "both": false,
+  "insert": false,
   "module": 0,
   "bench": true,
   "side": "_L"
@@ -2359,6 +2392,7 @@
    "Servo_gum_L"
   ],
   "both": false,
+  "insert": false,
   "module": 0,
   "bench": true,
   "side": "_L"
@@ -2383,6 +2417,7 @@
    "Servo_gum_R"
   ],
   "both": false,
+  "insert": false,
   "module": 0,
   "bench": true,
   "side": "_R"
@@ -2407,6 +2442,7 @@
    "Servo_gum_R"
   ],
   "both": false,
+  "insert": false,
   "module": 0,
   "bench": true,
   "side": "_R"
