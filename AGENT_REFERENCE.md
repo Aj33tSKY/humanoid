@@ -73,9 +73,9 @@ Fusion (via MCP): calls time out at ~60 s but Fusion keeps working; scripts writ
 Servo speed, not torque, may limit the jaw and the blink: check loaded speed on the bench before trusting these.
 
 ## 7. Electronics outline (not designed; all 16 servos are now PWM)
-- One controller (ESP32-S3 class) driving a 16-channel PWM board (PCA9685). The 9 Dec plan assumed bus servos for the jaw; the built design uses DS3225 PWM servos, so no servo bus is needed. Run the jaw pair from its own 6.8 V rail (micro servos stay at 5-6 V).
-- Separate rails: servo power (about 6 V) and logic 5 V, common ground at one point. Size the servo rail for the stall current of every servo that can move at once, and fuse it in groups of four or fewer.
-- Bulk capacitor (about 2200 uF) per servo group. 18 AWG trunks, 22-24 AWG branches, strain relief.
+- Chosen 16 Dec 2026 (exact list in `BUILD_PLAN.md`, "Electronics"): one ESP32-S3-DevKitC-1 on its own USB power; three PCA9685 boards (7 + 7 micro servos, jaw pair) with logic at 3.3 V. No servo bus: the jaw uses DS3225 PWM servos.
+- Two regulated mains adapters, no converters: 5 V 10 A for the micro servos, 6 V 5 A for the jaw pair. Positives separate, all negatives at one point, both adapters on one switched strip. Torque margins were computed at 5 V stall figures.
+- Each board keeps its fitted 1000 uF capacitor; power enters by the V+ header pins. No discrete fuses (optional 5 A PPTC per board). 18 AWG trunks, 22-26 AWG branches, strain relief.
 - The Mac is the host: it owns audio, vision and the dialogue system and sends targets over USB.
 - Firmware loop: fixed rate; targets in at 60 Hz; per-axis speed and acceleration limits; clamp to soft limits; write. States: boot (outputs off) -> handshake -> calibrated -> armed -> run, with safe-rest and fault.
 - Watchdog: host silent for 250 ms -> glide to neutral over 1 s; silent for 2 s -> outputs off.

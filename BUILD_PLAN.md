@@ -142,7 +142,47 @@ Cut pins within +/- 0.3 mm and deburr. Each pin is glued into the part named and
 
 **Tools:** soldering iron for the inserts, 2.5 mm hex key, small cross-head driver, CA glue or epoxy, flush cutters, a servo tester.
 
-**Not chosen yet:** servo controller, power supply, wiring. See stage 4 in the reference file before buying.
+### Electronics (stage 4)
+
+Two mains adapters, one per servo rail, no voltage converters. Three PWM boards share out the servo power. Fuse ratings, stall currents and lead lengths below are estimates, not measured.
+
+| Item | Exact spec | Qty | Use |
+|---|---|---|---|
+| Controller | ESP32-S3-DevKitC-1, N16R8 (16 MB flash, 8 MB PSRAM) | 2 | One in use, one spare. Powered by its own USB lead from the host |
+| PWM board | PCA9685, 16-channel, 12-bit (clone boards are fine), with a 1000 uF capacitor fitted | 4 | Three in use, one spare |
+| Micro servo adapter | 5 V, 10 A, regulated (switching), 5.5 x 2.1 mm centre-positive plug | 1 | Boards 1 and 2 |
+| Jaw adapter | 6 V, 5 A, regulated (switching), 5.5 x 2.1 mm centre-positive plug | 1 | Board 3 |
+| Barrel socket to screw terminal | female, 5.5 x 2.1 mm | 1 | Jaw adapter only |
+| Switched power strip | any | 1 | Both adapters plug in here; its switch is the stop switch |
+| Lever connector, 5-way | Wago 221 style, takes 18 AWG | 1 | The one ground point |
+| Lever connector, 3-way | Wago 221 style, takes 18 AWG | 1 | Splits 5 V positive to boards 1 and 2 |
+| Trunk wire | 18 AWG stranded silicone, red and black | 2 m each | Adapters to boards, ground links |
+| Branch wire | 22 AWG stranded silicone, red, black and one signal colour | 5 m each | Lead repairs and extensions made by hand |
+| Servo extension leads | 3-pin, 2.54 mm, 26 AWG: 15 cm x 8 and 30 cm x 10 | 18 | Lengths not measured in the model; adjust after a dry fit |
+| Jumper wires | female-to-female, 2.54 mm, 20 cm | 1 pack of 40 | ESP32 to the boards |
+| USB data cable | to suit the controller's socket | 1 | Host to ESP32 |
+| Heat-shrink tubing, cable ties | 2 - 6 mm assorted; 2.5 x 100 mm | 1 pack each | Joints and strain relief |
+| Optional: resettable fuse | PPTC, through-hole, 5 A hold, 16 V or more | 3 | In the positive wire to each board |
+| Optional: capacitor | 2200 uF, 16 V electrolytic | 2 | Only if servos twitch or the controller resets |
+
+**Which servo goes where**
+
+| Board | Address pad | Servos | Power |
+|---|---|---|---|
+| 1 | none bridged | 7 micro servos | 5 V adapter |
+| 2 | A0 bridged | 7 micro servos | 5 V adapter |
+| 3 | A1 bridged | 2 jaw servos (DS3225) | 6 V adapter |
+
+**Wiring rules**
+
+- Feed servo power into each board through the V+ and GND header pins, not the screw terminal: on some clone boards the terminal is limited to about 0.5 A.
+- 5 V adapter: test it with the plug on, then cut the plug off (a barrel plug is only good for about 5 A) and clamp the wires into the lever connectors. Find positive with a multimeter, not by wire colour.
+- 5 V positive goes to the 3-way connector, then one 18 AWG wire to each of boards 1 and 2. The 6 V positive goes from the screw-terminal socket straight to board 3. The two positives never touch.
+- Every negative meets at the 5-way connector: 5 V adapter, 6 V adapter, and one 18 AWG wire to the GND of each board. The ESP32 ground reaches it through the boards' logic wires.
+- Board logic: VCC from the ESP32's 3.3 V pin, plus GND, SDA and SCL, shared by all three boards.
+- Before connecting any servo, measure both adapters: under 6.0 V on the micro rail, under 6.8 V on the jaw rail.
+- Check the capacitor on each board is marked 10 V or more; replace a 6.3 V one on board 3 with a 16 V one, stripe to GND.
+- If a board feels warm after a few minutes of motion, move some of its servos to the spare board.
 
 ## Where to find things
 
@@ -160,7 +200,7 @@ Cut pins within +/- 0.3 mm and deburr. Each pin is glued into the part named and
 - **Locating pegs between modules.** Modules are held by screws only. Pegs would make them self-locate; they need a per-joint design before stage 3.
 - **One lid servo for both eyes.** Possible with a cross shaft, saving one servo but losing the wink. Parked.
 - **RGB iris light.** Wanted; not designed.
-- **Controller and power.** To be chosen at stage 4.
+- **Jaw speed at 6 V.** The jaw servos run at 6 V, not their 6.8 V maximum. If speech looks slow on the bench, give the jaw pair a 6.8 V supply.
 
 ## History
 
